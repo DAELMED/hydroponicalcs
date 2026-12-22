@@ -24,8 +24,12 @@
   let lang = 'fr';
   let unitSys = 'us';
   let currentTab = 'wt';
+  let themePref = 'dark';
   let circCount = 1;
   const LAST = {}; // last successful result per calculator (for copy button)
+  const STORE_KEY = 'hc-prefs-v1';
+  const THEME_KEY = 'hc-theme';
+  const canStore = (() => { try { const k='__hc__'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; } catch (_) { return false; } })();
 
   /* ---------- Static i18n ---------- */
   const META = {
@@ -182,14 +186,74 @@
     }
   }
 
-  /* ---------- Language & units ---------- */
-  function syncUrlLang() {
+  /* ---------- Theme ---------- */
+  function systemTheme() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  function resolveTheme(pref) { return pref === 'auto' ? systemTheme() : (pref === 'light' ? 'light' : 'dark'); }
+  function applyTheme(pref, persist = true) {
+    themePref = (pref === 'light' || pref === 'auto') ? pref : 'dark';
+    const resolved = resolveTheme(themePref);
+    document.documentElement.setAttribute('data-theme', resolved);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f4f8f6' : '#22c55e');
+    qsa('.theme-btn').forEach((b) => {
+      const active = b.dataset.theme === themePref;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    if (persist && canStore) try { localStorage.setItem(THEME_KEY, themePref); } catch (_) {}
+  }
+  function initTheme() {
+    let pref = 'dark';
+    try { pref = localStorage.getItem(THEME_KEY) || 'dark'; } catch (_) {}
+    applyTheme(pref, false);
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      const onChange = () => { if (themePref === 'auto') applyTheme('auto', false); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+    }
+  }
+
+  /* ---------- Preferences & URL state ---------- */
+  function readPrefs() {
+    if (!canStore) return null;
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (_) { return null; }
+  }
+  function writePrefs() {
+    if (!canStore) return;
+    try {
+      const values = {};
+      qsa('[data-recalc]').forEach((el) => { if (el.id && !el.readOnly) values[el.id] = el.value; });
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, lang, unitSys, tab: currentTab, values }));
+    } catch (_) {}
+  }
+  let saveTimer = null;
+  function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(writePrefs, 250); }
+  function restorePrefs(prefs) {
+    if (!prefs || prefs.v !== 1) return;
+    if (prefs.unitSys === 'us' || prefs.unitSys === 'eu') unitSys = prefs.unitSys;
+    if (prefs.tab && $('s-' + prefs.tab)) currentTab = prefs.tab;
+    if (prefs.values && typeof prefs.values === 'object') {
+      Object.entries(prefs.values).forEach(([id, val]) => {
+        const el = $(id);
+        if (el && !el.readOnly && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) el.value = String(val);
+      });
+    }
+  }
+
+  function syncUrlState() {
     try {
       const url = new URL(window.location.href);
       url.searchParams.set('lang', lang);
-      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      url.searchParams.set('tab', currentTab);
+      url.searchParams.set('unit', unitSys);
+      url.searchParams.set('theme', themePref);
+      window.history.replaceState(null, '', url.pathname + '?' + url.searchParams.toString() + url.hash);
     } catch (_) { /* file:// or restricted context */ }
   }
+
+  /* ---------- Language & units ---------- */
 
   function applyStaticI18n() {
     qsa('[data-fr]').forEach((el) => {
@@ -265,7 +329,8 @@
     lang = l;
     applyStaticI18n();
     applyUnitLabels();
-    if (updateUrl) syncUrlLang();
+    if (updateUrl) syncUrlState();
+    scheduleSave();
   }
 
   function setUnits(sys) {
@@ -278,6 +343,8 @@
     });
     applyUnitLabels();
     recalcUnits();
+    syncUrlState();
+    scheduleSave();
   }
 
   function recalcUnits() {
@@ -290,7 +357,7 @@
   }
 
   /* ---------- Tabs ---------- */
-  function show(id) {
+  function show(id, opts = {}) {
     const tab = $('t-' + id);
     const panel = $('s-' + id);
     if (!tab || !panel) return;
@@ -309,6 +376,7 @@
     });
     const d = TAB_DESC[id];
     if (d) setTxt('hsub', d[lang] || d.fr);
+    if (opts.sync !== false) { syncUrlState(); scheduleSave(); }
   }
 
   /* ---------- Helpers ---------- */
@@ -591,6 +659,7 @@
 
   /* ---------- Event delegation ---------- */
   const ACTIONS = {
+    theme: (el) => applyTheme(el.dataset.theme),
     lang: (el) => setLang(el.dataset.lang),
     unit: (el) => setUnits(el.dataset.unit),
     tab: (el) => show(el.dataset.tab),
@@ -632,10 +701,12 @@
   document.addEventListener('input', (ev) => {
     const fn = RECALC[ev.target.dataset.recalc];
     if (fn) fn();
+    if (ev.target.matches('input,select,textarea')) scheduleSave();
   });
   document.addEventListener('change', (ev) => {
     const fn = RECALC[ev.target.dataset.recalc];
     if (fn) fn();
+    if (ev.target.matches('input,select,textarea')) scheduleSave();
   });
   document.addEventListener('keydown', (ev) => {
     const tab = ev.target.closest('[role="tab"]');
@@ -654,6 +725,7 @@
   });
 
   /* ---------- Init ---------- */
+  initTheme();
   setTxt('copy-year', String(new Date().getFullYear()));
   $('circ-devices').innerHTML = deviceRow(1);
   // Copy buttons on each result card
@@ -669,12 +741,29 @@
     btn.textContent = COPY_I18N[lang].label;
     card.appendChild(btn);
   });
-  const initialLang = new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'fr';
-  lang = initialLang;
+
+  const params = new URLSearchParams(window.location.search);
+  const prefs = readPrefs();
+  if (prefs) restorePrefs(prefs);
+  const qLang = params.get('lang');
+  const qUnit = params.get('unit');
+  const qTab = params.get('tab');
+  const qTheme = params.get('theme');
+  if (qLang === 'ar' || qLang === 'fr') lang = qLang;
+  if (qUnit === 'us' || qUnit === 'eu') unitSys = qUnit;
+  if (qTab && $('s-' + qTab)) currentTab = qTab;
+  if (qTheme === 'light' || qTheme === 'dark' || qTheme === 'auto') applyTheme(qTheme, false);
+
   applyStaticI18n();
   applyUnitLabels();
-  show('wt');
+  qsa('.unit-btn').forEach((b) => {
+    const active = b.dataset.unit === unitSys;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+  show(currentTab, { sync: false });
   recalcAll();
+  syncUrlState();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
