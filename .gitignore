@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local env / secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# Build / logs
+node_modules/
+dist/
+build/
+*.log
+
+# Never commit tenders, contracts, quotes or customer documents
+*.pdf
+*.docx
+*.xlsx
+contrats/
+appels_d_offres/

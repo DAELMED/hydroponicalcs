@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydroponicalcs DAELMED® | Calculateurs Hydroponiques Professionnels au Maroc</title>
+<meta name="description" content="Outils professionnels pour calculer volume de réservoir, CO₂, ventilation CFM, éclairage LED, coût électricité et capacité circuit pour serres hydroponiques au Maroc.">
+<meta name="keywords" content="hydroponie Maroc, calculateur hydroponique, serre indoor Maroc, ventilation CFM serre, CO2 culture indoor, éclairage LED culture, agriculture contrôlée Maroc, DAELMED">
+<meta name="author" content="DAELMED SARL">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#22c55e">
+<link rel="canonical" href="https://app.daelmed.ma/">
+<link rel="alternate" hreflang="fr" href="https://app.daelmed.ma/?lang=fr">
+<link rel="alternate" hreflang="ar" href="https://app.daelmed.ma/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://app.daelmed.ma/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://daelmed.ma https://www.daelmed.ma; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta property="og:title" content="Hydroponicalcs DAELMED® — Outils Hydroponiques Professionnels">
+<meta property="og:description" content="Plateforme professionnelle de calcul pour serres hydroponiques : CO₂, éclairage, ventilation, électricité et gestion énergétique.">
+<meta property="og:url" content="https://app.daelmed.ma/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://app.daelmed.ma/assets/og-image.png">
+<meta property="og:image:width" content="633">
+<meta property="og:image:height" content="558">
+<meta property="og:image:alt" content="Hydroponicalcs par DAELMED">
+<meta property="og:site_name" content="DAELMED®">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:locale:alternate" content="ar_MA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hydroponicalcs DAELMED® — Calculateur Hydroponique Maroc">
+<meta name="twitter:description" content="Outils professionnels pour dimensionner votre serre hydroponique au Maroc.">
+<meta name="twitter:image" content="https://app.daelmed.ma/assets/og-image.png">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hydroponicalcs by DAELMED®",
+  "operatingSystem": "Web",
+  "applicationCategory": "AgricultureApplication",
+  "description": "Professional hydroponic calculation dashboard for greenhouse and indoor farming management in Morocco.",
+  "url": "https://app.daelmed.ma/",
+  "inLanguage": ["fr", "ar"],
+  "publisher": {
+    "@type": "Organization",
+    "name": "DAELMED SARL",
+    "url": "https://daelmed.ma",
+    "logo": "https://app.daelmed.ma/assets/logo.jpg"
+  }
+}
+</script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Aller au contenu / الانتقال إلى المحتوى</a>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="#main" class="logo" aria-label="DAELMED — Hydroponicalcs">
+        <img src="assets/logo.jpg" alt="DAELMED" class="logo-img" width="49" height="49">
+      </a>
+      <div class="header-right">
+        <div class="unit-toggle">
+          <button type="button" class="unit-btn active" id="ubtn-us" data-action="unit" data-unit="us" aria-pressed="true">US</button>
+          <button type="button" class="unit-btn" id="ubtn-eu" data-action="unit" data-unit="eu" aria-pressed="false">EU</button>
+        </div>
+        <div class="lang-toggle">
+          <button type="button" class="lang-btn active" data-action="lang" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-action="lang" data-lang="ar" aria-pressed="false">AR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="container">
+  <div class="hero">
+    <div class="hero-badge" id="hbadge">Hydroponicalcs — Maroc</div>
+    <h1 id="htitle">Calculateurs<br><em>Hydroponiques</em></h1>
+    <p class="hero-sub" id="hsub">Outils de calcul professionnels pour la gestion de votre serre intérieure — éclairage, CO₂, électricité, humidité et plus.</p>
+  </div>
+
+  <div class="tabs-wrap" role="tablist" aria-label="Calculateurs hydroponiques / الحاسبات">
+    <button type="button" role="tab" class="tab active" id="t-wt" aria-selected=true aria-controls="s-wt" tabindex=0 data-action="tab" data-tab="wt"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span class="tl" data-fr="Réservoir" data-ar="الخزان">Réservoir</span></button>
+    <button type="button" role="tab" class="tab" id="t-co2" aria-selected=false aria-controls="s-co2" tabindex=-1 data-action="tab" data-tab="co2"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20"/><path d="M15 2v2.789a4 4 0 0 0 .672 2.219l.656.984A4 4 0 0 1 17 10.212V20"/><path d="M7 20h10"/></svg></span><span class="tl" data-fr="CO₂" data-ar="ثاني أكسيد الكربون">CO₂</span></button>
+    <button type="button" role="tab" class="tab" id="t-humif" aria-selected=false aria-controls="s-humif" tabindex=-1 data-action="tab" data-tab="humif"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6 10 4 14.5 4 17a8 8 0 0 0 16 0c0-2.5-2-7-8-15z"/></svg></span><span class="tl" data-fr="Déshumidificateur" data-ar="مزيل الرطوبة">Déshumidificateur</span></button>
+    <button type="button" role="tab" class="tab" id="t-air" aria-selected=false aria-controls="s-air" tabindex=-1 data-action="tab" data-tab="air"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span><span class="tl" data-fr="Ventilation CFM" data-ar="تغيير الهواء">Ventilation CFM</span></button>
+    <button type="button" role="tab" class="tab" id="t-sup" aria-selected=false aria-controls="s-sup" tabindex=-1 data-action="tab" data-tab="sup"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><span class="tl" data-fr="Surface Salle" data-ar="مساحة الغرفة">Surface Salle</span></button>
+    <button type="button" role="tab" class="tab" id="t-lum" aria-selected=false aria-controls="s-lum" tabindex=-1 data-action="tab" data-tab="lum"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><span class="tl" data-fr="Luminaire" data-ar="الإضاءة">Luminaire</span></button>
+    <button type="button" role="tab" class="tab" id="t-elec" aria-selected=false aria-controls="s-elec" tabindex=-1 data-action="tab" data-tab="elec"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span class="tl" data-fr="Coût Électricité" data-ar="تكلفة الكهرباء">Coût Électricité</span></button>
+    <button type="button" role="tab" class="tab" id="t-circuit" aria-selected=false aria-controls="s-circuit" tabindex=-1 data-action="tab" data-tab="circuit"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span><span class="tl" data-fr="Capacité Circuit" data-ar="سعة الدائرة">Capacité Circuit</span></button>
+    <button type="button" role="tab" class="tab" id="t-watts" aria-selected=false aria-controls="s-watts" tabindex=-1 data-action="tab" data-tab="watts"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></span><span class="tl" data-fr="Watts → BTU" data-ar="واط إلى وحدة حرارية">Watts → BTU</span></button>
+  </div>
+
+  <!-- ============================
+       1. RÉSERVOIR
+  ============================= -->
+  <div role="tabpanel" class="section active" id="s-wt" aria-labelledby="t-wt" aria-hidden="false" >
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span> <span class="tl" data-fr="Volume de Réservoir" data-ar="حجم الخزان">Volume de Réservoir</span></h2>
+      <p class="tl" data-fr="Trouvez la capacité totale de votre réservoir en litres ou gallons." data-ar="احسب السعة الكاملة لخزانك بالليترات أو الغالونات.">Trouvez la capacité totale de votre réservoir en litres ou gallons.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label tl" data-fr="DIMENSIONS (POUCES)" data-ar="الأبعاد (بوصة)" id="wt-dim-head">DIMENSIONS (POUCES)</div>
+        <div class="fg">
+          <label for="wt-l"><span class="tl" data-fr="Longueur" data-ar="الطول">Longueur</span> <span class="u wt-unit-lbl">po</span></label>
+          <div class="iw"><input type="number" id="wt-l" placeholder="48" min="1" max="999" data-recalc="wt" value="48"><span class="ub wt-unit-lbl">po</span></div>
+        </div>
+        <div class="fg">
+          <label for="wt-w"><span class="tl" data-fr="Largeur" data-ar="العرض">Largeur</span> <span class="u wt-unit-lbl">po</span></label>
+          <div class="iw"><input type="number" id="wt-w" placeholder="24" min="1" max="999" data-recalc="wt" value="24"><span class="ub wt-unit-lbl">po</span></div>
+        </div>
+        <div class="fg">
+          <label for="wt-h"><span class="tl" data-fr="Profondeur" data-ar="العمق">Profondeur</span> <span class="u wt-unit-lbl">po</span></label>
+          <div class="iw"><input type="number" id="wt-h" placeholder="18" min="1" max="999" data-recalc="wt" value="18"><span class="ub wt-unit-lbl">po</span></div>
+        </div>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="wt">🛢️ <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
+        <button type="button" class="btn-reset" data-action="reset" data-section="wt"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="RÉSULTAT" data-ar="النتيجة">RÉSULTAT</div>
+        <div class="res-val" id="wt-res" aria-live="polite">—</div>
+        <div class="res-unit" id="wt-res-unit">Litres</div>
+        <hr class="div">
+        <div class="bk-list">
+          <div class="bk-row"><span class="bk-lbl" id="wt-alt-label">En gallons US</span><span class="bk-val g" id="wt-gal">—</span></div>
+          <div class="bk-row"><span class="bk-lbl" id="wt-dim-label">Volume (po³)</span><span class="bk-val" id="wt-in3">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Plantes (petites, ½ gal)" data-ar="نباتات صغيرة (½ غالون)">Petites plantes (½ gal)</span><span class="bk-val b" id="wt-ps">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Plantes (moyennes, 1.5 gal)" data-ar="نباتات متوسطة (1.5 غالون)">Moyennes (1.5 gal)</span><span class="bk-val a" id="wt-pm">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Plantes (grandes, 2.5 gal)" data-ar="نباتات كبيرة (2.5 غالون)">Grandes (2.5 gal)</span><span class="bk-val r" id="wt-pl">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="formula-icon">📐</div>
+      <div>
+        <div class="formula-code" id="wt-formula-code">Volume = L × l × h (po³) ÷ 231 = Gallons US × 3.785 = Litres</div>
+        <div class="formula-desc tl" data-fr="Règle hydroponique : petites plantes ½ gal, moyennes 1½ gal, grandes 2½ gal par plante." data-ar="قاعدة الزراعة المائية: نباتات صغيرة ½ غالون، متوسطة 1½، كبيرة 2½ غالون لكل نبتة.">Règle hydroponique : petites plantes ½ gal, moyennes 1½ gal, grandes 2½ gal par plante.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       2. CO2
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-co2" aria-labelledby="t-co2" aria-hidden="true" hidden>
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20"/><path d="M15 2v2.789a4 4 0 0 0 .672 2.219l.656.984A4 4 0 0 1 17 10.212V20"/><path d="M7 20h10"/></svg></span> <span class="tl" data-fr="Temps de Fonctionnement CO₂" data-ar="وقت تشغيل مولد CO₂">Temps de Fonctionnement CO₂</span></h2>
+      <p class="tl" data-fr="Calculez le temps de fonctionnement de votre générateur CO₂ selon la capacité du réservoir de propane." data-ar="احسب وقت تشغيل مولد CO₂ بناءً على سعة خزان البروبان.">Calculez le temps de fonctionnement de votre générateur CO₂ selon la capacité du réservoir de propane.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label tl" data-fr="PARAMÈTRES" data-ar="المعلمات">PARAMÈTRES</div>
+        <div class="fg">
+          <label for="co2-res"><span class="tl" data-fr="Capacité réservoir propane" data-ar="سعة خزان البروبان">Capacité réservoir propane</span> <span class="u">lbs</span></label>
+          <div class="iw"><input type="number" id="co2-res" placeholder="5" min="1" max="99999" value="5" data-recalc="co2"><span class="ub">lbs</span></div>
+        </div>
+        <div class="fg">
+          <label for="co2-gen"><span class="tl" data-fr="Puissance générateur CO₂" data-ar="قدرة مولد CO₂">Puissance générateur CO₂</span> <span class="u">BTU</span></label>
+          <div class="iw"><input type="number" id="co2-gen" placeholder="10000" min="1" max="9999999" value="10000" data-recalc="co2"><span class="ub">BTU</span></div>
+        </div>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="co2">🌫️ <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
+        <button type="button" class="btn-reset" data-action="reset" data-section="co2"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="RÉSULTAT" data-ar="النتيجة">RÉSULTAT</div>
+        <div class="res-val" id="co2-res-val" aria-live="polite">—</div>
+        <div class="res-unit tl" data-fr="heures de fonctionnement" data-ar="ساعات التشغيل">heures de fonctionnement</div>
+        <hr class="div">
+        <div class="bk-list">
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="En jours" data-ar="بالأيام">En jours</span><span class="bk-val g" id="co2-days">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Propane utilisé (lbs/BTU)" data-ar="بروبان مستهلك (رطل/BTU)">Propane (lbs → kBTU)</span><span class="bk-val b" id="co2-kbtu">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Intensité (BTU/h)" data-ar="كثافة الاستخدام">Intensité</span><span class="bk-val a" id="co2-intens">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="formula-icon">🔬</div>
+      <div>
+        <div class="formula-code">Temps (h) = (Réservoir_lbs × 21 548) ÷ BTU_générateur</div>
+        <div class="formula-desc tl" data-fr="1 lb de propane ≈ 21 548 BTU. Évitez de manquer de propane : calculez toujours avant de remplir votre salle." data-ar="1 رطل بروبان ≈ 21,548 وحدة حرارية. احسب دائماً قبل بدء الدورة لتجنب نقص البروبان.">1 lb propane ≈ 21 548 BTU. Calculez toujours avant de débuter votre cycle de culture.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       3. DÉSHUMIDIFICATEUR
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-humif" aria-labelledby="t-humif" aria-hidden="true" hidden>
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6 10 4 14.5 4 17a8 8 0 0 0 16 0c0-2.5-2-7-8-15z"/></svg></span> <span class="tl" data-fr="Taille Déshumidificateur" data-ar="حجم مزيل الرطوبة">Taille Déshumidificateur</span></h2>
+      <p class="tl" data-fr="Estimez la quantité d'humidité journalière et le nombre d'unités nécessaires." data-ar="احسب كمية الرطوبة اليومية وعدد أجهزة إزالة الرطوبة المطلوبة.">Estimez la quantité d'humidité journalière et le nombre d'unités nécessaires.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label tl" data-fr="PARAMÈTRES SERRE" data-ar="معلمات البيئة">PARAMÈTRES SERRE</div>
+        <div class="fg">
+          <label for="hum-plants"><span class="tl" data-fr="Nombre de plantes" data-ar="عدد النباتات">Nombre de plantes</span></label>
+          <div class="iw"><input type="number" id="hum-plants" placeholder="10" min="1" value="10" data-recalc="humif"><span class="ub">🌱</span></div>
+        </div>
+        <div class="fg">
+          <label for="hum-water-l"><span class="tl" data-fr="Eau par plante/jour" data-ar="ماء لكل نبتة/يوم">Eau par plante/jour</span> <span class="u">L</span></label>
+          <div class="iw"><input type="number" id="hum-water-l" placeholder="2" min="0" step="0.1" value="2"><span class="ub">L</span></div>
+        </div>
+        <div class="fg">
+          <label for="hum-runoff"><span class="tl" data-fr="Écoulement (runoff)" data-ar="نسبة التدفق">Écoulement</span></label>
+          <div class="iw"><input type="number" id="hum-runoff" placeholder="10" min="0" max="100" value="10" data-recalc="humif"><span class="ub">%</span></div>
+        </div>
+        <div class="fg">
+          <label for="hum-hvac">CVAC / HVAC</label>
+          <div class="iw"><input type="number" id="hum-hvac" placeholder="25" min="0" max="100" value="25" data-recalc="humif"><span class="ub">%</span></div>
+        </div>
+        <div class="fg">
+          <label for="hum-sweat"><span class="tl" data-fr="Transpiration plantes" data-ar="تعرق النبات">Transpiration</span></label>
+          <div class="iw"><input type="number" id="hum-sweat" placeholder="97" min="0" max="100" value="97" data-recalc="humif"><span class="ub">%</span></div>
+        </div>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="humif">💧 <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
+        <button type="button" class="btn-reset" data-action="reset" data-section="humif"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="RÉSULTAT" data-ar="النتيجة">RÉSULTAT</div>
+        <div class="res-val" id="hum-res" aria-live="polite">—</div>
+        <div class="res-unit tl" data-fr="pintes/jour à retirer" data-ar="باينت/يوم للإزالة">pintes/jour à retirer</div>
+        <hr class="div">
+        <div class="card-label tl" data-fr="UNITÉS NÉCESSAIRES" data-ar="الوحدات المطلوبة">UNITÉS NÉCESSAIRES</div>
+        <div class="model-grid">
+          <div class="model-box"><div class="model-name">Modèle A70</div><div class="model-val" id="hum-a70">—</div><div class="model-unit tl" data-fr="unités" data-ar="وحدة">unités</div></div>
+          <div class="model-box"><div class="model-name">Modèle A95</div><div class="model-val" id="hum-a95">—</div><div class="model-unit tl" data-fr="unités" data-ar="وحدة">unités</div></div>
+          <div class="model-box"><div class="model-name">Modèle A130</div><div class="model-val" id="hum-a130">—</div><div class="model-unit tl" data-fr="unités" data-ar="وحدة">unités</div></div>
+          <div class="model-box"><div class="model-name">Modèle A210</div><div class="model-val" id="hum-a210">—</div><div class="model-unit tl" data-fr="unités" data-ar="وحدة">unités</div></div>
+          <div class="model-box"><div class="model-name">A320v1/v3</div><div class="model-val" id="hum-a320">—</div><div class="model-unit tl" data-fr="unités" data-ar="وحدة">unités</div></div>
+          <div class="model-box"><div class="model-name tl" data-fr="Total eau (L)" data-ar="إجمالي الماء (L)">Total eau (L)</div><div class="model-val g" id="hum-total-water">—</div><div class="model-unit">L/j</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="formula-icon">💧</div>
+      <div>
+        <div class="formula-code">Pintes = (Eau × plantes × 1.75975) × (1 - runoff%) × (1 - HVAC%) × transpiration%</div>
+        <div class="formula-desc tl" data-fr="Modèles : A70=70 pintes/j, A95=95, A130=130, A210=210, A320=320. Choisissez selon vos pintes calculées." data-ar="الطرازات: A70=70 باينت/يوم، A95=95، A130=130، A210=210، A320=320.">Modèles : A70=70 pintes/j, A95=95, A130=130, A210=210, A320=320 pintes/jour.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       4. VENTILATION CFM
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-air" aria-labelledby="t-air" aria-hidden="true" hidden>
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span> <span class="tl" data-fr="Changements d'Air CFM" data-ar="تغيير الهواء CFM">Changements d'Air CFM</span></h2>
+      <p class="tl" data-fr="Calculez les pieds cubes par minute (CFM) nécessaires pour renouveler l'air de votre salle de culture." data-ar="احسب الأقدام المكعبة في الدقيقة (CFM) اللازمة لتجديد هواء غرفة النمو.">Calculez les pieds cubes par minute (CFM) nécessaires pour renouveler l'air de votre salle de culture.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label air-dim-label" id="air-dim-label">DIMENSIONS SALLE (pieds)</div>
+        <div class="fg">
+          <label for="air-l"><span class="tl" data-fr="Longueur" data-ar="الطول">Longueur</span> <span class="u air-unit-lbl">ft</span></label>
+          <div class="iw"><input type="number" id="air-l" placeholder="10" min="1" data-recalc="air" value="10"><span class="ub air-unit-lbl">ft</span></div>
+        </div>
+        <div class="fg">
+          <label for="air-w"><span class="tl" data-fr="Largeur" data-ar="العرض">Largeur</span> <span class="u air-unit-lbl">ft</span></label>
+          <div class="iw"><input type="number" id="air-w" placeholder="10" min="1" data-recalc="air" value="10"><span class="ub air-unit-lbl">ft</span></div>
+        </div>
+        <div class="fg">
+          <label for="air-h"><span class="tl" data-fr="Hauteur" data-ar="الارتفاع">Hauteur</span> <span class="u air-unit-lbl">ft</span></label>
+          <div class="iw"><input type="number" id="air-h" placeholder="8" min="1" data-recalc="air" value="8"><span class="ub air-unit-lbl">ft</span></div>
+        </div>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="air">🌬️ <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
+        <button type="button" class="btn-reset" data-action="reset" data-section="air"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="RÉSULTAT" data-ar="النتيجة">RÉSULTAT</div>
+        <div class="res-val" id="air-res" aria-live="polite">—</div>
+        <div class="res-unit" id="air-res-unit"><span id="air-res-code">CFM</span> <span class="res-unit-note tl" data-fr="(minimum requis)" data-ar="(الحد الأدنى المطلوب)">(minimum requis)</span></div>
+        <hr class="div">
+        <div class="bk-list">
+          <div class="bk-row"><span class="bk-lbl" id="air-vol-label">Volume salle (pi³)</span><span class="bk-val g" id="air-vol">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="+25% résistance gaine" data-ar="+25% مقاومة القناة">+25% résistance gaine</span><span class="bk-val b" id="air-cfm25">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="+25% filtre carbone / coudes" data-ar="+25% فلتر كربون / منعطفات">+25% filtre carbone / coudes</span><span class="bk-val a" id="air-cfm50">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Renouvellement toutes les 5 min" data-ar="تجديد كل 5 دقائق">Renouvellement / 5 min</span><span class="bk-val r" id="air-freq">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="formula-icon">🌬️</div>
+      <div>
+        <div class="formula-code">CFM_min = Volume (pi³) ÷ 5 min &nbsp;|&nbsp; +25% gaine &nbsp;|&nbsp; +50% filtre + coudes</div>
+        <div class="formula-desc tl" data-fr="L'air doit être renouvelé au minimum toutes les 5 minutes. Ajoutez 25% pour la résistance de la gaine, 25% de plus pour filtre à charbon et coudes ≥30°." data-ar="يجب تجديد الهواء كل 5 دقائق على الأقل. أضف 25% لمقاومة القناة و25% إضافية لفلتر الكربون والانحناءات.">L'air doit être renouvelé toutes les 5 min. +25% gaine, +25% filtre carbone + coudes ≥30°.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       5. SUPERFICIE SALLE
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-sup" aria-labelledby="t-sup" aria-hidden="true" hidden>
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span> <span class="tl" data-fr="Superficie de Salle de Culture" data-ar="مساحة غرفة النمو">Superficie de Salle de Culture</span></h2>
+      <p class="tl" data-fr="Calculez la superficie et le volume de votre salle de culture." data-ar="احسب المساحة والحجم الإجمالي لغرفة النمو.">Calculez la superficie et le volume de votre salle de culture.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label tl" data-fr="DIMENSIONS" data-ar="الأبعاد">DIMENSIONS</div>
+        <div class="fg">
+          <label for="sup-w"><span class="tl" data-fr="Largeur" data-ar="العرض">Largeur</span> <span class="u sup-unit-lbl"></span></label>
+          <div class="iw"><input type="number" id="sup-w" placeholder="10" min="1" max="10000" value="10" data-recalc="sup"><span class="ub sup-unit-lbl"></span></div>
+        </div>
+        <div class="fg">
+          <label for="sup-l"><span class="tl" data-fr="Longueur" data-ar="الطول">Longueur</span> <span class="u sup-unit-lbl"></span></label>
+          <div class="iw"><input type="number" id="sup-l" placeholder="10" min="1" max="10000" value="10" data-recalc="sup"><span class="ub sup-unit-lbl"></span></div>
+        </div>
+        <div class="fg">
+          <label for="sup-h"><span class="tl" data-fr="Hauteur" data-ar="الارتفاع">Hauteur</span> <span class="u sup-unit-lbl"></span></label>
+          <div class="iw"><input type="number" id="sup-h" placeholder="8" min="1" max="10000" value="8" data-recalc="sup"><span class="ub sup-unit-lbl"></span></div>
+        </div>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="sup">📐 <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
+        <button type="button" class="btn-reset" data-action="reset" data-section="sup"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="RÉSULTAT" data-ar="النتيجة">RÉSULTAT</div>
+        <div class="res-val" id="sup-area" aria-live="polite">—</div>
+        <div class="res-unit" id="sup-area-unit">Surface (unités²)</div>
+        <hr class="div">
+        <div class="bk-list">
+          <div class="bk-row"><span class="bk-lbl" id="sup-vol-label">Volume salle</span><span class="bk-val g" id="sup-vol">—</span></div>
+          <div class="bk-row"><span class="bk-lbl" id="sup-peri-label">Périmètre base</span><span class="bk-val b" id="sup-peri">—</span></div>
+          <div class="bk-row"><span class="bk-lbl" id="sup-walls-label">Surface murs + sol</span><span class="bk-val a" id="sup-walls">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="formula-icon">📐</div>
+      <div>
+        <div class="formula-code">Superficie = L × l &nbsp;|&nbsp; Volume = L × l × h &nbsp;|&nbsp; Périmètre = 2×(L+l)</div>
+        <div class="formula-desc tl" data-fr="Utilisez la même unité pour toutes les dimensions (pieds, mètres, etc.). Les résultats seront dans l'unité correspondante." data-ar="استخدم نفس الوحدة لجميع الأبعاد. ستكون النتائج بنفس الوحدة.">Utilisez la même unité pour toutes les dimensions (pi, m, etc.).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       6. LUMINAIRE
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-lum" aria-labelledby="t-lum" aria-hidden="true" hidden>
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span> <span class="tl" data-fr="Couverture Luminaire" data-ar="تغطية الإضاءة">Couverture Luminaire</span></h2>
+      <p class="tl" data-fr="Calculez le nombre de luminaires nécessaires pour couvrir toute votre zone de culture." data-ar="احسب عدد المصابيح اللازمة لتغطية كامل منطقة الزراعة.">Calculez le nombre de luminaires nécessaires pour couvrir toute votre zone de culture.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label tl" data-fr="DIMENSIONS TABLE" data-ar="أبعاد طاولة الزراعة">DIMENSIONS TABLE</div>
+        <div class="fg">
+          <label for="lum-unit"><span class="tl" data-fr="Unité de mesure" data-ar="وحدة القياس">Unité de mesure</span></label>
+          <select class="form-select" id="lum-unit" data-recalc="lum">
+            <option value="po" data-fr="Pouces (po)" data-ar="بوصة">Pouces (po)</option>
+            <option value="pi" data-fr="Pieds (pi)" data-ar="قدم">Pieds (pi)</option>
+            <option value="m" data-fr="Mètres (m)" data-ar="متر">Mètres (m)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="lum-w"><span class="tl" data-fr="Largeur table" data-ar="عرض الطاولة">Largeur table</span></label>
+          <div class="iw"><input type="number" id="lum-w" placeholder="36" min="1" max="10000" value="36" data-recalc="lum"><span class="ub lum-ubl">po</span></div>
+        </div>
+        <div class="fg">
+          <label for="lum-l"><span class="tl" data-fr="Longueur table" data-ar="طول الطاولة">Longueur table</span></label>
+          <div class="iw"><input type="number" id="lum-l" placeholder="36" min="1" max="10000" value="36" data-recalc="lum"><span class="ub lum-ubl">po</span></div>
+        </div>
+        <div class="fg">
+          <label for="lum-trays"><span class="tl" data-fr="Nombre de tables" data-ar="عدد الطاولات">Nombre de tables</span></label>
+          <div class="iw"><input type="number" id="lum-trays" placeholder="1" min="1" max="10000" value="1" data-recalc="lum"><span class="ub">×</span></div>
+        </div>
+        <div class="fg">
+          <label for="lum-total"><span class="tl" data-fr="Superficie totale" data-ar="المساحة الكلية">Superficie totale</span></label>
+          <div class="iw"><input type="number" id="lum-total" readonly><span class="ub lum-ubft">pi²</span></div>
+        </div>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="lum">💡 <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="LUMINAIRES REQUIS" data-ar="المصابيح المطلوبة">LUMINAIRES REQUIS</div>
+        <p id="lum-sqft-label" class="lum-intro">Pour <strong id="lum-sqft">0</strong> <span class="lum-ubft2">pi²</span></p>
+        <table class="lum-table">
+          <thead><tr>
+            <th class="tl" data-fr="Puissance" data-ar="القدرة">Puissance</th>
+            <th class="tl" data-fr="Minimum" data-ar="الحد الأدنى">Minimum</th>
+            <th class="tl" data-fr="Optimal" data-ar="الأمثل">Optimal</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="watt">315W</td><td class="min-val" id="l315">—</td><td class="opt-val" id="l315o">—</td></tr>
+            <tr><td class="watt">400W</td><td class="min-val" id="l400">—</td><td class="opt-val" id="l400o">—</td></tr>
+            <tr><td class="watt">600W</td><td class="min-val" id="l600">—</td><td class="opt-val" id="l600o">—</td></tr>
+            <tr><td class="watt">630W</td><td class="min-val" id="l630">—</td><td class="opt-val" id="l630o">—</td></tr>
+            <tr><td class="watt">750W</td><td class="min-val" id="l750">—</td><td class="opt-val" id="l750o">—</td></tr>
+            <tr><td class="watt">1000W</td><td class="min-val" id="l1000">—</td><td class="opt-val" id="l1000o">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="formula-icon">☀️</div>
+      <div>
+        <div class="formula-code">Minimum = Superficie × 30W/pi² &nbsp;|&nbsp; Optimal = Superficie × 50W/pi²</div>
+        <div class="formula-desc tl" data-fr="Ampoule en position horizontale. 30W/pi² minimum pour la croissance, 50W/pi² pour un rendement optimal en floraison." data-ar="المصباح في وضع أفقي. 30 واط/قدم² للحد الأدنى، 50 واط/قدم² لأمثل إنتاج في مرحلة الإزهار.">Ampoule horizontale. 30W/pi² = croissance minimum, 50W/pi² = rendement optimal en floraison.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       7. COÛT ÉLECTRICITÉ
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-elec" aria-labelledby="t-elec" aria-hidden="true" hidden>
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span> <span class="tl" data-fr="Coût d'Électricité" data-ar="تكلفة الكهرباء">Coût d'Électricité</span></h2>
+      <p class="tl" data-fr="Calculez le coût total de l'électricité de votre installation hydroponique en MAD." data-ar="احسب التكلفة الكاملة للكهرباء في منظومتك المائية بالدرهم المغربي.">Calculez le coût total de l'électricité de votre installation hydroponique en MAD.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label tl" data-fr="PARAMÈTRES" data-ar="المعلمات">PARAMÈTRES</div>
+        <div class="fg">
+          <label for="el-type"><span class="tl" data-fr="Type d'éclairage" data-ar="نوع الإضاءة">Type d'éclairage</span></label>
+          <select class="form-select" id="el-type" data-recalc="elec">
+            <option value="">-- Choisir / اختر --</option>
+            <option value="50">40W tube néon</option>
+            <option value="60">55W tube néon</option>
+            <option value="125">125W ampoule néon</option>
+            <option value="200">200W ampoule néon</option>
+            <option value="310">250W ballast magnétique</option>
+            <option value="255">250W ballast électronique</option>
+            <option value="491">400W ballast magnétique</option>
+            <option value="410">400W ballast électronique</option>
+            <option value="549">430W ballast magnétique</option>
+            <option value="740">600W ballast magnétique</option>
+            <option value="630" selected>600W ballast électronique</option>
+            <option value="1150">1000W ballast magnétique</option>
+            <option value="1050">1000W ballast électronique</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="el-lamps"><span class="tl" data-fr="Nombre d'ampoules" data-ar="عدد المصابيح">Nombre d'ampoules</span></label>
+          <div class="iw"><input type="number" id="el-lamps" placeholder="1" min="1" max="999" value="1" data-recalc="elec"><span class="ub">×</span></div>
+        </div>
+        <div class="fg">
+          <label for="el-hours"><span class="tl" data-fr="Heures/jour allumées" data-ar="ساعات التشغيل/يوم">Heures/jour allumées</span></label>
+          <div class="iw"><input type="number" id="el-hours" placeholder="12" min="1" max="24" value="12" data-recalc="elec"><span class="ub">h</span></div>
+        </div>
+        <div class="fg">
+          <label for="el-days"><span class="tl" data-fr="Nombre de jours" data-ar="عدد الأيام">Nombre de jours</span></label>
+          <div class="iw"><input type="number" id="el-days" placeholder="30" min="1" max="365" value="30" data-recalc="elec"><span class="ub">j</span></div>
+        </div>
+        <div class="fg">
+          <label for="el-rate"><span class="tl" data-fr="Coût du kWh (MAD)" data-ar="سعر الكيلوواط/ساعة (درهم)">Coût du kWh</span></label>
+          <div class="iw"><input type="number" id="el-rate" placeholder="0.0901" min="0" step="0.0001" value="0.0901" data-recalc="elec"><span class="ub">MAD</span></div>
+        </div>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="elec">⚡ <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
+        <button type="button" class="btn-reset" data-action="reset" data-section="elec"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="RÉSULTAT" data-ar="النتيجة">RÉSULTAT</div>
+        <div class="res-val" id="el-total" aria-live="polite">—</div>
+        <div class="res-unit">MAD <span class="tl" data-fr="(période calculée)" data-ar="(للفترة المحسوبة)">(période)</span></div>
+        <hr class="div">
+        <div class="bk-list">
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="kWh consommés" data-ar="كيلوواط·ساعة المستهلكة">kWh consommés</span><span class="bk-val g" id="el-kwh">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par jour" data-ar="التكلفة اليومية">Coût par jour</span><span class="bk-val b" id="el-day">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par mois (30.44j)" data-ar="التكلفة الشهرية">Coût par mois</span><span class="bk-val a" id="el-month">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par an (365.25j)" data-ar="التكلفة السنوية">Coût par an</span><span class="bk-val r" id="el-year">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="formula-icon">💡</div>
+      <div>
+        <div class="formula-code">kWh = Watt_lampe × heures × jours × nb_lampes ÷ 1000 &nbsp;|&nbsp; Coût = kWh × tarif</div>
+        <div class="formula-desc tl" data-fr="Tarif par défaut : 0.0901 DH/kWh (ONEE basse tension résidentiel). Mettez à jour selon votre facture réelle." data-ar="التعريفة الافتراضية: 0.0901 درهم/كيلوواط·ساعة (المكتب الوطني للكهرباء). حدّثها حسب فاتورتك الفعلية.">Tarif défaut : 0.0901 MAD/kWh (ONEE basse tension). Ajustez selon votre facture réelle.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       8. CAPACITÉ CIRCUIT
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-circuit" aria-labelledby="t-circuit" aria-hidden="true" hidden>
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span> <span class="tl" data-fr="Capacité de Charge de Circuit" data-ar="سعة تحميل الدائرة الكهربائية">Capacité de Charge de Circuit</span></h2>
+      <p class="tl" data-fr="Calculez la taille du disjoncteur nécessaire pour votre installation (règle des 80%)." data-ar="احسب حجم القاطع الكهربائي المطلوب لمنظومتك (قاعدة 80%).">Calculez la taille du disjoncteur nécessaire pour votre installation (règle des 80%).</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label tl" data-fr="APPAREILS ÉLECTRIQUES" data-ar="الأجهزة الكهربائية">APPAREILS ÉLECTRIQUES</div>
+        <div class="fg">
+          <label for="circ-volt"><span class="tl" data-fr="Voltage du circuit" data-ar="جهد الدائرة">Voltage du circuit</span></label>
+          <select class="form-select" id="circ-volt" data-recalc="circuit">
+            <option value="110">110 V</option>
+            <option value="115">115 V</option>
+            <option value="120" selected>120 V</option>
+            <option value="127">127 V</option>
+            <option value="208">208 V</option>
+            <option value="220">220 V</option>
+            <option value="230">230 V</option>
+            <option value="240">240 V</option>
+            <option value="277">277 V</option>
+            <option value="347">347 V</option>
+            <option value="480">480 V</option>
+          </select>
+        </div>
+        <div id="circ-devices">
+          <div class="circ-device">
+            <div class="circ-title">Appareil 1</div>
+            <div class="circ-fields">
+              <div class="fg fg-tight">
+                <label class="circ-lbl" for="circ-qty-1"><span class="tl" data-fr="Quantité" data-ar="الكمية">Quantité</span></label>
+                <input type="number" class="circ-qty" id="circ-qty-1" value="4" min="1" max="9999" data-recalc="circuit">
+              </div>
+              <div class="fg fg-tight">
+                <label class="circ-lbl" for="circ-watts-1"><span class="tl" data-fr="Watts max" data-ar="واط أقصى">Watts max</span></label>
+                <input type="number" class="circ-watts" id="circ-watts-1" value="600" min="1" max="100000" data-recalc="circuit">
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" data-action="calc" data-calc="add-device" class="btn-add-device">
+          + <span class="tl" data-fr="Ajouter un appareil" data-ar="إضافة جهاز">Ajouter un appareil</span>
+        </button>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="circuit">🔌 <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
+        <button type="button" class="btn-reset" data-action="calc" data-calc="reset-circuit"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="RÉSULTAT" data-ar="النتيجة">RÉSULTAT</div>
+        <div class="res-val" id="circ-breaker" aria-live="polite">—</div>
+        <div class="res-unit tl" data-fr="A — Disjoncteur recommandé" data-ar="أمبير — القاطع الموصى به">A — Disjoncteur recommandé</div>
+        <hr class="div">
+        <div class="bk-list">
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Total Watts" data-ar="إجمالي الواط">Total Watts</span><span class="bk-val g" id="circ-watts">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Ampères à 100%" data-ar="أمبير (100%)">Ampères 100%</span><span class="bk-val b" id="circ-amp100">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Disjoncteur min. (80%)" data-ar="قاطع أدنى (غير موصى به)">Disjoncteur min.</span><span class="bk-val r" id="circ-ampmin">— A</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="formula-icon">⚠️</div>
+      <div>
+        <div class="formula-code">AMPS_100% = Watts ÷ V &nbsp;|&nbsp; Disjoncteur min. = (Watts × 1.25) ÷ V &nbsp;|&nbsp; Disjoncteur retenu = taille standard supérieure</div>
+        <div class="formula-desc tl" data-fr="Règle des 80% : un disjoncteur ne doit pas dépasser 80% de sa charge nominale en continu. Faites toujours effectuer les installations par un électricien agréé." data-ar="قاعدة 80%: لا يجب تجاوز 80% من سعة القاطع باستمرار. يجب أن يقوم كهربائي مرخص بالتركيبات دائماً.">⚠️ Règle 80% : ne dépassez jamais 80% de la charge nominale. Faites appel à un électricien agréé.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       9. WATTS → BTU
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-watts" aria-labelledby="t-watts" aria-hidden="true" hidden>
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></span> <span class="tl" data-fr="Convertisseur Watts → BTU/h" data-ar="محول واط → وحدة حرارية/ساعة">Convertisseur Watts → BTU/h</span></h2>
+      <p class="tl" data-fr="Convertissez la puissance de vos ampoules de culture en BTU/heure pour dimensionner votre climatisation." data-ar="حوّل قدرة مصابيح الزراعة من واط إلى BTU/ساعة لتحديد سعة تكييف الهواء المطلوبة.">Convertissez la puissance de vos ampoules en BTU/heure pour dimensionner votre climatisation.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label tl" data-fr="AMPOULES" data-ar="المصابيح">AMPOULES</div>
+        <div class="fg">
+          <label for="btus-watt"><span class="tl" data-fr="Wattage de l'ampoule" data-ar="قدرة المصباح بالواط">Wattage ampoule</span></label>
+          <select class="form-select" id="btus-watt" data-recalc="btu">
+            <option value="100">100 W</option>
+            <option value="315">315 W</option>
+            <option value="400">400 W</option>
+            <option value="600">600 W</option>
+            <option value="630">630 W</option>
+            <option value="750">750 W</option>
+            <option value="1000" selected>1000 W</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="btus-n"><span class="tl" data-fr="Nombre d'ampoules" data-ar="عدد المصابيح">Nombre d'ampoules</span></label>
+          <div class="iw"><input type="number" id="btus-n" placeholder="1" min="1" max="100" value="1" data-recalc="btu"><span class="ub">×</span></div>
+        </div>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="btu">🌡️ <span class="tl" data-fr="Convertir" data-ar="حوّل">Convertir</span></button>
+        <button type="button" class="btn-reset" data-action="reset" data-section="watts"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="RÉSULTAT" data-ar="النتيجة">RÉSULTAT</div>
+        <div class="res-val" id="btu-res" aria-live="polite">—</div>
+        <div class="res-unit">BTU/h</div>
+        <hr class="div">
+        <div class="bk-list">
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Total Watts" data-ar="إجمالي الواط">Total Watts</span><span class="bk-val g" id="btu-watts">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="En kWh (par heure)" data-ar="كيلوواط·ساعة (في الساعة)">En kWh/h</span><span class="bk-val b" id="btu-kwh">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Tonnes de réfrigération requises" data-ar="أطنان التبريد المطلوبة">Tonnes réfrigération</span><span class="bk-val a" id="btu-tons">—</span></div>
+          <div class="bk-row"><span class="bk-lbl tl" data-fr="Capacité A/C recommandée" data-ar="سعة التكييف الموصى بها">A/C recommandé</span><span class="bk-val r" id="btu-ac">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="formula-icon">🌡️</div>
+      <div>
+        <div class="formula-code">BTU/h = Watts × 3.41214 &nbsp;|&nbsp; Tonne réfrig. = BTU/h ÷ 12 000</div>
+        <div class="formula-desc tl" data-fr="1 Watt = 3.41214 BTU/h. Dimensionnez toujours votre A/C à 125% des BTU générés par vos lampes pour tenir compte de la chaleur de l'air et des équipements." data-ar="1 واط = 3.41214 وحدة حرارية/ساعة. قم دائماً بتصميم نظام التكييف بسعة 125% من الحرارة الناتجة لمراعاة حرارة الهواء والمعدات.">1W = 3.41214 BTU/h. Dimensionnez votre A/C à 125% des BTU lampes pour les autres sources de chaleur.</div>
+      </div>
+    </div>
+    <div class="tips">
+      <div class="tip"><div class="tip-icon">🌡️</div><div class="tip-title tl" data-fr="Température idéale" data-ar="درجة الحرارة المثالية">Température idéale</div><div class="tip-desc tl" data-fr="Maintenez 20–28°C pour la croissance végétative, 18–26°C pour la floraison." data-ar="حافظ على 20-28°م للنمو الخضري، 18-26°م لمرحلة الإزهار.">Maintenez 20–28°C végétatif, 18–26°C floraison.</div></div>
+      <div class="tip"><div class="tip-icon">🌀</div><div class="tip-title tl" data-fr="Circulation d'air" data-ar="تدوير الهواء">Circulation d'air</div><div class="tip-desc tl" data-fr="Prévoyez un ventilateur par 2–3 m² pour éviter les points chauds sous les lampes HPS/HID." data-ar="ضع مروحة لكل 2-3 م² لتجنب البقع الساخنة تحت مصابيح HPS/HID.">Prévoyez 1 ventilateur / 2–3 m² pour éviter les points chauds HPS/HID.</div></div>
+      <div class="tip"><div class="tip-icon">❄️</div><div class="tip-title tl" data-fr="LED vs HPS" data-ar="LED مقابل HPS">LED vs HPS</div><div class="tip-desc tl" data-fr="Les LED génèrent ~50% moins de chaleur que les HPS/HID pour la même production lumineuse, réduisant considérablement les besoins en climatisation." data-ar="تولّد مصابيح LED حرارة أقل بنسبة 50% من HPS/HID لنفس الإنتاج الضوئي.">Les LED génèrent ~50% moins de chaleur que les HPS pour la même production lumineuse.</div></div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>© <span id="copy-year"></span> <span>daelmed.ma</span> · Hydroponicalcs · Maroc 🇲🇦</p>
+  </div>
+</footer>
+
+
+</body>
+</html>
