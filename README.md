@@ -2,93 +2,109 @@
 
 [Français](#français) | [العربية](#العربية)
 
+[![CI](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml)
+[![Deploy](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml)
+
+Live: https://daelmed.github.io/hydroponicalcs/ · Production: https://app.daelmed.ma/
+
 ---
 
 ## Français
 
-**Hydroponicalcs** est une application web statique (HTML/CSS/JavaScript pur, sans dépendance ni backend) éditée par **DAELMED SARL** (Maroc 🇲🇦). Elle regroupe 9 calculateurs professionnels pour dimensionner et gérer une serre hydroponique d'intérieur :
+**Hydroponicalcs** est une application web statique (HTML/CSS/JavaScript pur, **sans dépendance, sans build, sans backend**) éditée par **DAELMED SARL** (Maroc 🇲🇦). Elle regroupe 9 calculateurs professionnels pour dimensionner une serre hydroponique / indoor.
 
-| # | Calculateur | Fonction |
-|---|---|---|
-| 1 | Volume de Réservoir | Gallons US / Litres et nombre de plantes selon le volume |
-| 2 | CO₂ | Autonomie du générateur selon le propane (1 lb ≈ 21 548 BTU) |
-| 3 | Déshumidificateur | Pintes/jour et dimensionnement des modèles A70 → A320 |
-| 4 | Ventilation CFM | Renouvellement d'air toutes les 5 min (+25 % gaine, +50 % filtre) |
-| 5 | Surface Salle | Superficie, volume, périmètre et surface murs + sol |
-| 6 | Couverture Luminaire | Nombre de luminaires (30 W/pi² minimum, 50 W/pi² optimal) |
-| 7 | Coût Électricité | kWh et coût journalier / mensuel / annuel en MAD |
-| 8 | Capacité Circuit | Intensité et calibre standard du disjoncteur (règle des 80 %) |
-| 9 | Watts → BTU/h | Conversion puissance thermique, tonnes de réfrigération, kW |
+| # | Calculateur | Formule / constante | Sortie |
+|---|---|---|---|
+| 1 | Volume de Réservoir | US: `L×l×h (po³) ÷ 231 = gal` · EU: `L×l×h (cm³) ÷ 1000 = L` · `1 gal = 3.785411784 L` | Volume + estimation plantes (0.5 / 1.5 / 2.5 gal) |
+| 2 | CO₂ | `Heures = (lbs × 21 548 BTU/lb) ÷ BTU/h` | Heures, jours, kBTU |
+| 3 | Déshumidificateur | `pintes = (Eau×plantes×1.75975) × (1-runoff) × (1-HVAC) × sweat` | pintes/j + modèle recommandé (A70..A320) |
+| 4 | Ventilation CFM | US: `CFM = Volume(ft³) / 5 min` · EU: `m³/h = (Volume(m³)/5)×60` (+25% gaine, +50% filtre) | CFM/m³/h |
+| 5 | Surface Salle | `Aire = L×l`, `Volume = L×l×h`, `Murs+sol = 2(L+l)h + L×l` | m²/pi², m³/pi³ |
+| 6 | Couverture Luminaire | `30 W/ft²` minimum, `50 W/ft²` optimal (entrée po/pi/m convertie en ft²) | nb luminaires 315–1000W |
+| 7 | Coût Électricité | `kWh = W×h×j×n / 1000` · `Coût = kWh × tarif` (défaut 0.0901 MAD/kWh) | jour / mois / an |
+| 8 | Capacité Circuit | `A = W/V` · `min = ceil(A×1.25)` (règle 80%) · calibre = taille standard IEC/NFPA suivante | disjoncteur recommandé |
+| 9 | Watts → BTU/h | `BTU/h = W × 3.412141633` · `tonne = BTU/12 000` · `A/C = 125%` | BTU, kW, kJ/h, tonnes |
 
-**Fonctionnalités** : bascule **FR / AR** (RTL), bascule **US / EU**, tailles de disjoncteur normalisées, sans cookie ni suivi, accessible hors ligne après chargement.
+**Fonctionnalités** : FR/AR (RTL) · US/EU · calcul en direct · validation des entrées (FR/AR) · recommandation de modèle déshumidificateur · copie du résultat · 3 gabarits rapides · PWA hors-ligne (service worker) · polices auto-hébergées · accessible (labels, clavier, contraste) · sans cookie/traceur.
 
 ### Structure
 
 ```text
 hydroponicalcs/
-├── index.html                 # Page unique (balisage sémantique + JSON-LD)
+├── index.html
+├── manifest.webmanifest
+├── sw.js
+├── _headers                        # en-têtes sécurité (Netlify/Cloudflare Pages)
+├── robots.txt  sitemap.xml  LICENSE
 ├── assets/
-│   ├── styles.css             # Feuille de style
-│   ├── app.js                 # Logique des 9 calculateurs (vanilla JS)
-│   ├── logo.jpg               # Logo DAELMED
-│   ├── favicon.png            # Icône du site
-│   └── og-image.png           # Image Open Graph / Twitter
-├── robots.txt
-├── sitemap.xml
-├── LICENSE
-└── .github/workflows/deploy.yml
+│   ├── styles.css
+│   ├── calculators.js              # logique pure (testée, UMD)
+│   ├── app.js                      # UI + i18n + validation
+│   ├── fonts/                      # polices auto-hébergées (woff2)
+│   ├── icons/                      # PWA icons
+│   └── logo.jpg favicon.png og-image.png
+├── tests/calculators.test.js       # tests unitaires (node:test)
+├── scripts/check_static.js         # garde-fous HTML/JS/i18n/assets
+└── .github/workflows/{ci,deploy}.yml
 ```
 
 ### Lancer localement
 
-Aucune installation requise. Ouvrez `index.html` dans un navigateur, ou servez le dossier :
-
-```powershell
+```bash
 python -m http.server 8000
-# puis http://localhost:8000/?lang=fr  ou  http://localhost:8000/?lang=ar
+# http://localhost:8000/?lang=fr  ou  ?lang=ar
 ```
 
-### Déploiement
+### Tests
 
-Le workflow `.github/workflows/deploy.yml` publie le dossier sur **GitHub Pages** à chaque push sur `main`. Pour publier sur `https://app.daelmed.ma/`, déployez le contenu de ce dépôt sur l'hébergement de production et configurez les en-têtes de sécurité (HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy).
+```bash
+node --test tests/calculators.test.js
+node scripts/check_static.js
+```
 
-> ⚠️ Note métier : les résultats sont des estimations d'ingénierie. Pour toute installation électrique ou gaz, faites valider le dimensionnement par un professionnel agréé.
+### Déploiement & sécurité
+
+- `deploy.yml` publie sur **GitHub Pages** à chaque push sur `main`.
+- Pour `https://app.daelmed.ma/` : déployer le contenu du repo et appliquer les en-têtes de `_headers` au niveau serveur (HSTS, `Content-Security-Policy` avec `frame-ancestors 'none'`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control`). `frame-ancestors` ne fonctionne pas via une balise `<meta>`.
+
+> ⚠️ Les résultats sont des estimations d'ingénierie. Toute installation électrique/gaz doit être validée par un professionnel agréé.
 
 ---
 
 ## العربية
 
-**هيدروبونيكالكس DAELMED®** تطبيق ويب ثابت (HTML/CSS/JavaScript بدون خادم أو مكتبات خارجية) من إنتاج شركة **DAELMED SARL** بالمغرب 🇲🇦. يضم 9 حاسبات احترافية لتصميم وإدارة غرفة زراعة مائية داخلية:
+**هيدروبونيكالكس DAELMED®** تطبيق ويب ثابت (HTML/CSS/JavaScript صرف، **بدون مكتبات أو بناء أو خادم**) من إنتاج **DAELMED SARL** (المغرب 🇲🇦). يضم 9 حاسبات لتصميم غرفة زراعة مائية.
 
-| # | الحاسبة | الوظيفة |
-|---|---|---|
-| 1 | حجم الخزان | غالون أمريكي / لتر وعدد النباتات حسب الحجم |
-| 2 | ثاني أكسيد الكربون CO₂ | مدة تشغيل مولّد الغاز حسب كمية البروبان (1 رطل ≈ 21 548 BTU) |
-| 3 | مزيل الرطوبة | كمية البints/يوم ومقاس الجهاز (A70 إلى A320) |
-| 4 | تهوية CFM | تجديد الهواء كل 5 دقائق (+25% مجاري، +50% فلتر) |
-| 5 | مساحة الغرفة | المساحة، الحجم، المحيط ومساحة الجدران والأرضية |
-| 6 | تغطية الإضاءة | عدد المصابيح (30 واط/قدم² أدنى، 50 واط/قدم² أمثل) |
-| 7 | تكلفة الكهرباء | kWh والتكلفة اليومية/الشهرية/السنوية بالدرهم المغربي |
-| 8 | سعة الدائرة الكهربائية | الشدة ومقاس القاطع القياسي حسب قاعدة 80% |
-| 9 | واط → BTU/ساعة | تحويل القدرة الحرارية، أطنان التبريد، kW |
+| # | الحاسبة | الصيغة / الثابت | المخرج |
+|---|---|---|---|
+| 1 | حجم الخزان | US: `L×W×H (in³) ÷ 231 = gal` · EU: `سم³ ÷ 1000 = لتر` · `1 gal = 3.785411784 L` | الحجم + تقدير النباتات |
+| 2 | CO₂ | `الساعات = (lb × 21548 BTU/lb) ÷ BTU/h` | ساعات، أيام، kBTU |
+| 3 | مزيل الرطوبة | `باينت = (ماء×نباتات×1.75975) × (1-runoff) × (1-HVAC) × sweat` | باينت/يوم + الطراز الموصى به |
+| 4 | التهوية | US: `CFM = قدم³ / 5` · EU: `m³/h = (m³/5)×60` (+25% قناة، +50% فلتر) | CFM/m³/h |
+| 5 | مساحة الغرفة | `المساحة = الطول×العرض`، `الحجم = الطول×العرض×الارتفاع` | m²/ft², m³/ft³ |
+| 6 | تغطية الإضاءة | `30 W/ft²` أدنى، `50 W/ft²` أمثل (يُحوَّل المتر إلى قدم²) | عدد المصابيح 315–1000W |
+| 7 | تكلفة الكهرباء | `kWh = W×h×j×n / 1000` · `التكلفة = kWh × التعرفة` (0.0901 درهم/kWh) | يوم/شهر/سنة |
+| 8 | سعة الدائرة | `A = W/V` · `الأدنى = ceil(A×1.25)` (قاعدة 80%) · قاطع قياسي IEC/NFPA | القاطع الموصى به |
+| 9 | واط → BTU | `BTU/h = W × 3.412141633` · `طن تبريد = BTU/12000` · `مكيّف = 125%` | BTU, kW, kJ/h |
 
-**المزايا**: تبديل **الفرنسية / العربية** (اتجاه RTL)، تبديل **النظام الأمريكي / الأوروبي**، مقاسات قواطع قياسية، بدون ملفات تعريف ارتباط أو تتبع، وتعمل دون اتصال بعد التحميل.
+**المزايا**: فرنسية/عربية (RTL) · US/EU · حساب فوري · تحقق من المدخلات · توصية بمزيل الرطوبة · نسخ النتيجة · 3 قوالب جاهزة · يعمل دون اتصال (PWA) · خطوط محلية · إتاحة وصول · بلا تتبع.
 
-### التشغيل محلياً
+### التشغيل والاختبار
 
-افتح `index.html` مباشرة في المتصفح، أو شغّل خادماً محلياً:
-
-```powershell
-python -m http.server 8000
-# ثم: http://localhost:8000/?lang=ar  أو  http://localhost:8000/?lang=fr
+```bash
+python -m http.server 8000   # http://localhost:8000/?lang=ar
+node --test tests/calculators.test.js
+node scripts/check_static.js
 ```
 
-### النشر
+### النشر والأمان
+ينشر `deploy.yml` إلى GitHub Pages عند الدفع إلى `main`. للنشر على `https://app.daelmed.ma/` طبّق ترويسات `_headers` على مستوى الخادم (HSTS، CSP مع `frame-ancestors 'none'`، X-Content-Type-Options، Referrer-Policy، Permissions-Policy، Cache-Control).
 
-ينشر ملف `.github/workflows/deploy.yml` المشروع تلقائياً على GitHub Pages عند كل دفع إلى `main`. للنشر على `https://app.daelmed.ma/`، ارفع محتويات المستودع إلى الاستضافة واضبط ترويسات الأمان (HSTS وCSP وX-Content-Type-Options وX-Frame-Options وReferrer-Policy).
-
-> ⚠️ تنبيه: النتائج تقديرات هندسية؛ يُرجى مراجعة أي تركيب كهربائي أو غازي مع تقني معتمد.
+> ⚠️ النتائج تقديرات هندسية؛ يجب أن يُراجع التركيب الكهربائي/الغازي تقني معتمد.
 
 ---
 
-© <span id="copy-year">2026</span> DAELMED SARL — Maroc. All rights reserved.
+## Contributing / Security
+- [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+
+© 2026 DAELMED SARL — Morocco. All rights reserved.

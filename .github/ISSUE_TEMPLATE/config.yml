@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: DAELMED website
+    url: https://daelmed.ma
+    about: Official DAELMED contact / Contact officiel DAELMED
+  - name: Security vulnerability
+    url: https://github.com/DAELMED/hydroponicalcs/security/advisories/new
+    about: Report a security issue privately / Signaler une faille en privé

@@ -1,0 +1,22 @@
+name: Feature request / Suggestion
+description: Suggest an improvement / Proposer une amélioration
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Need / Besoin
+      description: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / Proposition
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / Contexte
+      description: Calculator, units, language, use case.

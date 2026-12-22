@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="fr" href="https://app.daelmed.ma/?lang=fr">
 <link rel="alternate" hreflang="ar" href="https://app.daelmed.ma/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://app.daelmed.ma/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://daelmed.ma https://www.daelmed.ma; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta property="og:title" content="Hydroponicalcs DAELMED® — Outils Hydroponiques Professionnels">
 <meta property="og:description" content="Plateforme professionnelle de calcul pour serres hydroponiques : CO₂, éclairage, ventilation, électricité et gestion énergétique.">
 <meta property="og:url" content="https://app.daelmed.ma/">
@@ -30,9 +30,9 @@
 <meta name="twitter:description" content="Outils professionnels pour dimensionner votre serre hydroponique au Maroc.">
 <meta name="twitter:image" content="https://app.daelmed.ma/assets/og-image.png">
 <link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 <script type="application/ld+json">
 {
@@ -52,6 +52,7 @@
   }
 }
 </script>
+<script src="assets/calculators.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
 <body>
@@ -84,6 +85,13 @@
     <div class="hero-badge" id="hbadge">Hydroponicalcs — Maroc</div>
     <h1 id="htitle">Calculateurs<br><em>Hydroponiques</em></h1>
     <p class="hero-sub" id="hsub">Outils de calcul professionnels pour la gestion de votre serre intérieure — éclairage, CO₂, électricité, humidité et plus.</p>
+  </div>
+
+  <div class="preset-bar" aria-label="Gabarits rapides / قوالب جاهزة">
+    <span class="preset-label tl" data-fr="Gabarits rapides" data-ar="قوالب جاهزة">Gabarits rapides</span>
+    <button type="button" class="preset-btn" data-action="preset" data-preset="small"><span class="tl" data-fr="Petite serre 10×10 pi · 1000W" data-ar="غرفة صغيرة 10×10 قدم · 1000W">Petite serre 10×10 pi · 1000W</span></button>
+    <button type="button" class="preset-btn" data-action="preset" data-preset="medium"><span class="tl" data-fr="Salle 3×3 m · 4×600W" data-ar="غرفة 3×3 م · 4×600W">Salle 3×3 m · 4×600W</span></button>
+    <button type="button" class="preset-btn" data-action="preset" data-preset="large"><span class="tl" data-fr="Grande salle 20×12 pi · 8×1000W" data-ar="غرفة كبيرة 20×12 قدم · 8×1000W">Grande salle 20×12 pi · 8×1000W</span></button>
   </div>
 
   <div class="tabs-wrap" role="tablist" aria-label="Calculateurs hydroponiques / الحاسبات">
@@ -207,7 +215,7 @@
         </div>
         <div class="fg">
           <label for="hum-water-l"><span class="tl" data-fr="Eau par plante/jour" data-ar="ماء لكل نبتة/يوم">Eau par plante/jour</span> <span class="u">L</span></label>
-          <div class="iw"><input type="number" id="hum-water-l" placeholder="2" min="0" step="0.1" value="2"><span class="ub">L</span></div>
+          <div class="iw"><input type="number" id="hum-water-l" placeholder="2" min="0" step="0.1" value="2" data-recalc="humif"><span class="ub">L</span></div>
         </div>
         <div class="fg">
           <label for="hum-runoff"><span class="tl" data-fr="Écoulement (runoff)" data-ar="نسبة التدفق">Écoulement</span></label>
@@ -238,6 +246,7 @@
           <div class="model-box"><div class="model-name">A320v1/v3</div><div class="model-val" id="hum-a320">—</div><div class="model-unit tl" data-fr="unités" data-ar="وحدة">unités</div></div>
           <div class="model-box"><div class="model-name tl" data-fr="Total eau (L)" data-ar="إجمالي الماء (L)">Total eau (L)</div><div class="model-val g" id="hum-total-water">—</div><div class="model-unit">L/j</div></div>
         </div>
+        <div class="hum-rec" id="hum-rec" aria-live="polite"></div>
       </div>
     </div>
     <div class="formula">

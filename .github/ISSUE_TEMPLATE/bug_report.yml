@@ -1,0 +1,54 @@
+name: Bug report / Signalement de bug
+description: Report a wrong calculation or UI issue / Signaler un calcul incorrect ou un problème d'interface
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci. N'incluez jamais de secrets, contrats ou données personnelles.
+        Thank you. Never include secrets, contracts, or personal data.
+  - type: dropdown
+    id: calculator
+    attributes:
+      label: Calculator / Calculatrice
+      options:
+        - Réservoir / Tank
+        - CO₂
+        - Déshumidificateur / Dehumidifier
+        - Ventilation CFM
+        - Surface Salle / Room
+        - Luminaire / Lighting
+        - Coût Électricité / Electricity cost
+        - Capacité Circuit / Circuit breaker
+        - Watts → BTU
+        - UI / Language / Other
+    validations:
+      required: true
+  - type: input
+    id: inputs
+    attributes:
+      label: Inputs used / Valeurs saisies
+      placeholder: "ex: 48×48×18 po, US, FR"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / Résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result / Résultat obtenu
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & device / Navigateur et appareil
+      placeholder: "Chrome 130 / Android"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot or extra context / Capture ou contexte

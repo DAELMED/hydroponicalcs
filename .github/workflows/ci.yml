@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main, improvements]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests (calculators)
+        run: node --test tests/calculators.test.js
+      - name: Static checks (HTML/JS/i18n/assets/security)
+        run: node scripts/check_static.js
