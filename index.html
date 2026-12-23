@@ -67,13 +67,13 @@
       </a>
       <div class="header-right">
         <div class="theme-toggle" role="group" aria-label="Theme">
-          <button type="button" class="theme-btn" data-action="theme" data-theme="light" aria-pressed="false" title="Mode jour / ??? ??????">
+          <button type="button" class="theme-btn" data-action="theme" data-theme="light" aria-pressed="false" title="Mode jour / وضع النهار">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-            <span class="theme-txt tl" data-fr="Jour" data-ar="????">Jour</span>
+            <span class="theme-txt tl" data-fr="Jour" data-ar="نهار">Jour</span>
           </button>
-          <button type="button" class="theme-btn active" data-action="theme" data-theme="dark" aria-pressed="true" title="Mode nuit / ????? ??????">
+          <button type="button" class="theme-btn active" data-action="theme" data-theme="dark" aria-pressed="true" title="Mode nuit / الوضع الليلي">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <span class="theme-txt tl" data-fr="Nuit" data-ar="???">Nuit</span>
+            <span class="theme-txt tl" data-fr="Nuit" data-ar="ليل">Nuit</span>
           </button>
           <button type="button" class="theme-btn" data-action="theme" data-theme="auto" aria-pressed="false" title="Auto">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
@@ -101,12 +101,35 @@
     <p class="hero-sub" id="hsub">Outils de calcul professionnels pour la gestion de votre serre intérieure — éclairage, CO₂, électricité, humidité et plus.</p>
   </div>
 
-  <div class="preset-bar" aria-label="Gabarits rapides / قوالب جاهزة">
-    <span class="preset-label tl" data-fr="Gabarits rapides" data-ar="قوالب جاهزة">Gabarits rapides</span>
-    <button type="button" class="preset-btn" data-action="preset" data-preset="small"><span class="tl" data-fr="Petite serre 10×10 pi · 1000W" data-ar="غرفة صغيرة 10×10 قدم · 1000W">Petite serre 10×10 pi · 1000W</span></button>
-    <button type="button" class="preset-btn" data-action="preset" data-preset="medium"><span class="tl" data-fr="Salle 3×3 m · 4×600W" data-ar="غرفة 3×3 م · 4×600W">Salle 3×3 m · 4×600W</span></button>
-    <button type="button" class="preset-btn" data-action="preset" data-preset="large"><span class="tl" data-fr="Grande salle 20×12 pi · 8×1000W" data-ar="غرفة كبيرة 20×12 قدم · 8×1000W">Grande salle 20×12 pi · 8×1000W</span></button>
+  <div class="preset-bar" aria-label="Gabarits rapides / قوالب سريعة">
+    <span class="preset-label tl" data-fr="Gabarits rapides" data-ar="قوالب سريعة">Gabarits rapides</span>
+    <button type="button" class="preset-btn" data-action="preset" data-preset="small"><span class="tl" data-fr="Petite serre 10×10 pi · 1000W" data-ar="غرفة صغيرة 10×10 قدم · 1000 واط">Petite serre 10×10 pi · 1000W</span></button>
+    <button type="button" class="preset-btn" data-action="preset" data-preset="medium"><span class="tl" data-fr="Salle 3×3 m · 4×600W" data-ar="غرفة 3×3 م · 4×600 واط">Salle 3×3 m · 4×600W</span></button>
+    <button type="button" class="preset-btn" data-action="preset" data-preset="large"><span class="tl" data-fr="Grande salle 20×12 pi · 8×1000W" data-ar="غرفة كبيرة 20×12 قدم · 8×1000 واط">Grande salle 20×12 pi · 8×1000W</span></button>
+    <span class="preset-sep" aria-hidden="true"></span>
+    <button type="button" class="preset-btn preset-btn-accent" data-action="morocco"><span class="tl" data-fr="🇲🇦 Maroc (220V / 0,90 MAD)" data-ar="🇲🇦 المغرب (220 فولت / 0.90 درهم)">🇲🇦 Maroc (220V / 0,90 MAD)</span></button>
   </div>
+
+  <div class="tool-bar" aria-label="Outils / أدوات">
+    <div class="tool-group">
+      <label class="tool-label tl" for="scenario-select" data-fr="Scénario" data-ar="سيناريو">Scénario</label>
+      <select id="scenario-select" class="tool-select" aria-label="Scénario">
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+      </select>
+      <button type="button" class="preset-btn" data-action="scenario-save"><span class="tl" data-fr="Enregistrer" data-ar="حفظ">Enregistrer</span></button>
+      <button type="button" class="preset-btn" data-action="scenario-load"><span class="tl" data-fr="Charger" data-ar="تحميل">Charger</span></button>
+      <button type="button" class="preset-btn" data-action="scenario-rename"><span class="tl" data-fr="Renommer" data-ar="إعادة تسمية">Renommer</span></button>
+    </div>
+    <div class="tool-group tool-group-actions">
+      <button type="button" class="preset-btn" data-action="share-link" id="btn-share-link"><span class="tl" data-fr="Copier le lien (avec valeurs)" data-ar="نسخ الرابط (مع القيم)">Copier le lien (avec valeurs)</span></button>
+      <button type="button" class="preset-btn" data-action="print"><span class="tl" data-fr="Imprimer / PDF" data-ar="طباعة / PDF">Imprimer / PDF</span></button>
+      <button type="button" class="preset-btn" data-action="toggle-save" id="btn-toggle-save" aria-pressed="true"><span class="tl" data-fr="Sauvegarde auto: ON" data-ar="حفظ تلقائي: تشغيل">Sauvegarde auto: ON</span></button>
+      <button type="button" class="preset-btn preset-btn-danger" data-action="clear-saved"><span class="tl" data-fr="Effacer données locales" data-ar="مسح البيانات المحلية">Effacer données locales</span></button>
+    </div>
+  </div>
+  <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
 
   <div class="tabs-wrap" role="tablist" aria-label="Calculateurs hydroponiques / الحاسبات">
     <button type="button" role="tab" class="tab active" id="t-wt" aria-selected=true aria-controls="s-wt" tabindex=0 data-action="tab" data-tab="wt"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span class="tl" data-fr="Réservoir" data-ar="الخزان">Réservoir</span></button>
@@ -133,15 +156,15 @@
         <div class="card-label tl" data-fr="DIMENSIONS (POUCES)" data-ar="الأبعاد (بوصة)" id="wt-dim-head">DIMENSIONS (POUCES)</div>
         <div class="fg">
           <label for="wt-l"><span class="tl" data-fr="Longueur" data-ar="الطول">Longueur</span> <span class="u wt-unit-lbl">po</span></label>
-          <div class="iw"><input type="number" id="wt-l" placeholder="48" min="1" max="999" data-recalc="wt" value="48"><span class="ub wt-unit-lbl">po</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="wt-l" placeholder="48" min="1" max="999" data-recalc="wt" value="48"><span class="ub wt-unit-lbl">po</span></div>
         </div>
         <div class="fg">
           <label for="wt-w"><span class="tl" data-fr="Largeur" data-ar="العرض">Largeur</span> <span class="u wt-unit-lbl">po</span></label>
-          <div class="iw"><input type="number" id="wt-w" placeholder="24" min="1" max="999" data-recalc="wt" value="24"><span class="ub wt-unit-lbl">po</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="wt-w" placeholder="24" min="1" max="999" data-recalc="wt" value="24"><span class="ub wt-unit-lbl">po</span></div>
         </div>
         <div class="fg">
           <label for="wt-h"><span class="tl" data-fr="Profondeur" data-ar="العمق">Profondeur</span> <span class="u wt-unit-lbl">po</span></label>
-          <div class="iw"><input type="number" id="wt-h" placeholder="18" min="1" max="999" data-recalc="wt" value="18"><span class="ub wt-unit-lbl">po</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="wt-h" placeholder="18" min="1" max="999" data-recalc="wt" value="18"><span class="ub wt-unit-lbl">po</span></div>
         </div>
         <button type="button" class="btn-calc" data-action="calc" data-calc="wt">🛢️ <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
         <button type="button" class="btn-reset" data-action="reset" data-section="wt"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
@@ -182,11 +205,11 @@
         <div class="card-label tl" data-fr="PARAMÈTRES" data-ar="المعلمات">PARAMÈTRES</div>
         <div class="fg">
           <label for="co2-res"><span class="tl" data-fr="Capacité réservoir propane" data-ar="سعة خزان البروبان">Capacité réservoir propane</span> <span class="u">lbs</span></label>
-          <div class="iw"><input type="number" id="co2-res" placeholder="5" min="1" max="99999" value="5" data-recalc="co2"><span class="ub">lbs</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="co2-res" placeholder="5" min="1" max="99999" value="5" data-recalc="co2"><span class="ub">lbs</span></div>
         </div>
         <div class="fg">
           <label for="co2-gen"><span class="tl" data-fr="Puissance générateur CO₂" data-ar="قدرة مولد CO₂">Puissance générateur CO₂</span> <span class="u">BTU</span></label>
-          <div class="iw"><input type="number" id="co2-gen" placeholder="10000" min="1" max="9999999" value="10000" data-recalc="co2"><span class="ub">BTU</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="co2-gen" placeholder="10000" min="1" max="9999999" value="10000" data-recalc="co2"><span class="ub">BTU</span></div>
         </div>
         <button type="button" class="btn-calc" data-action="calc" data-calc="co2">🌫️ <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
         <button type="button" class="btn-reset" data-action="reset" data-section="co2"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
@@ -225,23 +248,23 @@
         <div class="card-label tl" data-fr="PARAMÈTRES SERRE" data-ar="معلمات البيئة">PARAMÈTRES SERRE</div>
         <div class="fg">
           <label for="hum-plants"><span class="tl" data-fr="Nombre de plantes" data-ar="عدد النباتات">Nombre de plantes</span></label>
-          <div class="iw"><input type="number" id="hum-plants" placeholder="10" min="1" value="10" data-recalc="humif"><span class="ub">🌱</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="hum-plants" placeholder="10" min="1" value="10" data-recalc="humif"><span class="ub">🌱</span></div>
         </div>
         <div class="fg">
           <label for="hum-water-l"><span class="tl" data-fr="Eau par plante/jour" data-ar="ماء لكل نبتة/يوم">Eau par plante/jour</span> <span class="u">L</span></label>
-          <div class="iw"><input type="number" id="hum-water-l" placeholder="2" min="0" step="0.1" value="2" data-recalc="humif"><span class="ub">L</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="hum-water-l" placeholder="2" min="0" step="0.1" value="2" data-recalc="humif"><span class="ub">L</span></div>
         </div>
         <div class="fg">
           <label for="hum-runoff"><span class="tl" data-fr="Écoulement (runoff)" data-ar="نسبة التدفق">Écoulement</span></label>
-          <div class="iw"><input type="number" id="hum-runoff" placeholder="10" min="0" max="100" value="10" data-recalc="humif"><span class="ub">%</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="hum-runoff" placeholder="10" min="0" max="100" value="10" data-recalc="humif"><span class="ub">%</span></div>
         </div>
         <div class="fg">
           <label for="hum-hvac">CVAC / HVAC</label>
-          <div class="iw"><input type="number" id="hum-hvac" placeholder="25" min="0" max="100" value="25" data-recalc="humif"><span class="ub">%</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="hum-hvac" placeholder="25" min="0" max="100" value="25" data-recalc="humif"><span class="ub">%</span></div>
         </div>
         <div class="fg">
           <label for="hum-sweat"><span class="tl" data-fr="Transpiration plantes" data-ar="تعرق النبات">Transpiration</span></label>
-          <div class="iw"><input type="number" id="hum-sweat" placeholder="97" min="0" max="100" value="97" data-recalc="humif"><span class="ub">%</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="hum-sweat" placeholder="97" min="0" max="100" value="97" data-recalc="humif"><span class="ub">%</span></div>
         </div>
         <button type="button" class="btn-calc" data-action="calc" data-calc="humif">💧 <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
         <button type="button" class="btn-reset" data-action="reset" data-section="humif"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
@@ -260,7 +283,18 @@
           <div class="model-box"><div class="model-name">A320v1/v3</div><div class="model-val" id="hum-a320">—</div><div class="model-unit tl" data-fr="unités" data-ar="وحدة">unités</div></div>
           <div class="model-box"><div class="model-name tl" data-fr="Total eau (L)" data-ar="إجمالي الماء (L)">Total eau (L)</div><div class="model-val g" id="hum-total-water">—</div><div class="model-unit">L/j</div></div>
         </div>
-        <div class="hum-rec" id="hum-rec" aria-live="polite"></div>
+        
+        <div class="load-meter" aria-label="Capacité / السعة">
+          <div class="load-meter-head"><span class="tl" data-fr="Charge vs capacité recommandée" data-ar="الحمل مقابل السعة الموصى بها">Charge vs capacité recommandée</span><span id="hum-load-pct">—</span></div>
+          <div class="load-meter-track"><div class="load-meter-fill" id="hum-load-fill"></div></div>
+          <div class="load-meter-note" id="hum-load-note"></div>
+        </div>
+
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Charge vs capacité des modèles (pintes/jour)" data-ar="الحمل مقابل سعة الموديلات (باينت/يوم)">Charge vs capacité des modèles (pintes/jour)</div>
+          <div class="chart" id="hum-chart" aria-label="Comparaison modèles déshumidificateur / مقارنة موديلات مزيل الرطوبة"></div>
+        </div>
+<div class="hum-rec" id="hum-rec" aria-live="polite"></div>
       </div>
     </div>
     <div class="formula">
@@ -285,15 +319,15 @@
         <div class="card-label air-dim-label" id="air-dim-label">DIMENSIONS SALLE (pieds)</div>
         <div class="fg">
           <label for="air-l"><span class="tl" data-fr="Longueur" data-ar="الطول">Longueur</span> <span class="u air-unit-lbl">ft</span></label>
-          <div class="iw"><input type="number" id="air-l" placeholder="10" min="1" data-recalc="air" value="10"><span class="ub air-unit-lbl">ft</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="air-l" placeholder="10" min="1" data-recalc="air" value="10"><span class="ub air-unit-lbl">ft</span></div>
         </div>
         <div class="fg">
           <label for="air-w"><span class="tl" data-fr="Largeur" data-ar="العرض">Largeur</span> <span class="u air-unit-lbl">ft</span></label>
-          <div class="iw"><input type="number" id="air-w" placeholder="10" min="1" data-recalc="air" value="10"><span class="ub air-unit-lbl">ft</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="air-w" placeholder="10" min="1" data-recalc="air" value="10"><span class="ub air-unit-lbl">ft</span></div>
         </div>
         <div class="fg">
           <label for="air-h"><span class="tl" data-fr="Hauteur" data-ar="الارتفاع">Hauteur</span> <span class="u air-unit-lbl">ft</span></label>
-          <div class="iw"><input type="number" id="air-h" placeholder="8" min="1" data-recalc="air" value="8"><span class="ub air-unit-lbl">ft</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="air-h" placeholder="8" min="1" data-recalc="air" value="8"><span class="ub air-unit-lbl">ft</span></div>
         </div>
         <button type="button" class="btn-calc" data-action="calc" data-calc="air">🌬️ <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
         <button type="button" class="btn-reset" data-action="reset" data-section="air"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
@@ -333,15 +367,15 @@
         <div class="card-label tl" data-fr="DIMENSIONS" data-ar="الأبعاد">DIMENSIONS</div>
         <div class="fg">
           <label for="sup-w"><span class="tl" data-fr="Largeur" data-ar="العرض">Largeur</span> <span class="u sup-unit-lbl"></span></label>
-          <div class="iw"><input type="number" id="sup-w" placeholder="10" min="1" max="10000" value="10" data-recalc="sup"><span class="ub sup-unit-lbl"></span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="sup-w" placeholder="10" min="1" max="10000" value="10" data-recalc="sup"><span class="ub sup-unit-lbl"></span></div>
         </div>
         <div class="fg">
           <label for="sup-l"><span class="tl" data-fr="Longueur" data-ar="الطول">Longueur</span> <span class="u sup-unit-lbl"></span></label>
-          <div class="iw"><input type="number" id="sup-l" placeholder="10" min="1" max="10000" value="10" data-recalc="sup"><span class="ub sup-unit-lbl"></span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="sup-l" placeholder="10" min="1" max="10000" value="10" data-recalc="sup"><span class="ub sup-unit-lbl"></span></div>
         </div>
         <div class="fg">
           <label for="sup-h"><span class="tl" data-fr="Hauteur" data-ar="الارتفاع">Hauteur</span> <span class="u sup-unit-lbl"></span></label>
-          <div class="iw"><input type="number" id="sup-h" placeholder="8" min="1" max="10000" value="8" data-recalc="sup"><span class="ub sup-unit-lbl"></span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="sup-h" placeholder="8" min="1" max="10000" value="8" data-recalc="sup"><span class="ub sup-unit-lbl"></span></div>
         </div>
         <button type="button" class="btn-calc" data-action="calc" data-calc="sup">📐 <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
         <button type="button" class="btn-reset" data-action="reset" data-section="sup"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
@@ -388,19 +422,19 @@
         </div>
         <div class="fg">
           <label for="lum-w"><span class="tl" data-fr="Largeur table" data-ar="عرض الطاولة">Largeur table</span></label>
-          <div class="iw"><input type="number" id="lum-w" placeholder="36" min="1" max="10000" value="36" data-recalc="lum"><span class="ub lum-ubl">po</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="lum-w" placeholder="36" min="1" max="10000" value="36" data-recalc="lum"><span class="ub lum-ubl">po</span></div>
         </div>
         <div class="fg">
           <label for="lum-l"><span class="tl" data-fr="Longueur table" data-ar="طول الطاولة">Longueur table</span></label>
-          <div class="iw"><input type="number" id="lum-l" placeholder="36" min="1" max="10000" value="36" data-recalc="lum"><span class="ub lum-ubl">po</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="lum-l" placeholder="36" min="1" max="10000" value="36" data-recalc="lum"><span class="ub lum-ubl">po</span></div>
         </div>
         <div class="fg">
           <label for="lum-trays"><span class="tl" data-fr="Nombre de tables" data-ar="عدد الطاولات">Nombre de tables</span></label>
-          <div class="iw"><input type="number" id="lum-trays" placeholder="1" min="1" max="10000" value="1" data-recalc="lum"><span class="ub">×</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="lum-trays" placeholder="1" min="1" max="10000" value="1" data-recalc="lum"><span class="ub">×</span></div>
         </div>
         <div class="fg">
           <label for="lum-total"><span class="tl" data-fr="Superficie totale" data-ar="المساحة الكلية">Superficie totale</span></label>
-          <div class="iw"><input type="number" id="lum-total" readonly><span class="ub lum-ubft">pi²</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="lum-total" readonly><span class="ub lum-ubft">pi²</span></div>
         </div>
         <button type="button" class="btn-calc" data-action="calc" data-calc="lum">💡 <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
       </div>
@@ -465,19 +499,19 @@
         </div>
         <div class="fg">
           <label for="el-lamps"><span class="tl" data-fr="Nombre d'ampoules" data-ar="عدد المصابيح">Nombre d'ampoules</span></label>
-          <div class="iw"><input type="number" id="el-lamps" placeholder="1" min="1" max="999" value="1" data-recalc="elec"><span class="ub">×</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="el-lamps" placeholder="1" min="1" max="999" value="1" data-recalc="elec"><span class="ub">×</span></div>
         </div>
         <div class="fg">
           <label for="el-hours"><span class="tl" data-fr="Heures/jour allumées" data-ar="ساعات التشغيل/يوم">Heures/jour allumées</span></label>
-          <div class="iw"><input type="number" id="el-hours" placeholder="12" min="1" max="24" value="12" data-recalc="elec"><span class="ub">h</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="el-hours" placeholder="12" min="1" max="24" value="12" data-recalc="elec"><span class="ub">h</span></div>
         </div>
         <div class="fg">
           <label for="el-days"><span class="tl" data-fr="Nombre de jours" data-ar="عدد الأيام">Nombre de jours</span></label>
-          <div class="iw"><input type="number" id="el-days" placeholder="30" min="1" max="365" value="30" data-recalc="elec"><span class="ub">j</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="el-days" placeholder="30" min="1" max="365" value="30" data-recalc="elec"><span class="ub">j</span></div>
         </div>
         <div class="fg">
           <label for="el-rate"><span class="tl" data-fr="Coût du kWh (MAD)" data-ar="سعر الكيلوواط/ساعة (درهم)">Coût du kWh</span></label>
-          <div class="iw"><input type="number" id="el-rate" placeholder="0.0901" min="0" step="0.0001" value="0.0901" data-recalc="elec"><span class="ub">MAD</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="el-rate" placeholder="0.0901" min="0" step="0.0001" value="0.0901" data-recalc="elec"><span class="ub">MAD</span></div>
         </div>
         <button type="button" class="btn-calc" data-action="calc" data-calc="elec">⚡ <span class="tl" data-fr="Calculer" data-ar="احسب">Calculer</span></button>
         <button type="button" class="btn-reset" data-action="reset" data-section="elec"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>
@@ -492,6 +526,10 @@
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par jour" data-ar="التكلفة اليومية">Coût par jour</span><span class="bk-val b" id="el-day">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par mois (30.44j)" data-ar="التكلفة الشهرية">Coût par mois</span><span class="bk-val a" id="el-month">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par an (365.25j)" data-ar="التكلفة السنوية">Coût par an</span><span class="bk-val r" id="el-year">—</span></div>
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Coût estimé (MAD)" data-ar="التكلفة المقدرة (درهم)">Coût estimé (MAD)</div>
+          <div class="chart" id="el-chart" aria-label="Graphique coût électricité / رسم تكلفة الكهرباء"></div>
+        </div>
         </div>
       </div>
     </div>
@@ -537,11 +575,11 @@
             <div class="circ-fields">
               <div class="fg fg-tight">
                 <label class="circ-lbl" for="circ-qty-1"><span class="tl" data-fr="Quantité" data-ar="الكمية">Quantité</span></label>
-                <input type="number" class="circ-qty" id="circ-qty-1" value="4" min="1" max="9999" data-recalc="circuit">
+                <input type="number" inputmode="decimal" class="circ-qty" id="circ-qty-1" value="4" min="1" max="9999" data-recalc="circuit">
               </div>
               <div class="fg fg-tight">
                 <label class="circ-lbl" for="circ-watts-1"><span class="tl" data-fr="Watts max" data-ar="واط أقصى">Watts max</span></label>
-                <input type="number" class="circ-watts" id="circ-watts-1" value="600" min="1" max="100000" data-recalc="circuit">
+                <input type="number" inputmode="decimal" class="circ-watts" id="circ-watts-1" value="600" min="1" max="100000" data-recalc="circuit">
               </div>
             </div>
           </div>
@@ -561,6 +599,17 @@
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Total Watts" data-ar="إجمالي الواط">Total Watts</span><span class="bk-val g" id="circ-watts">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Ampères à 100%" data-ar="أمبير (100%)">Ampères 100%</span><span class="bk-val b" id="circ-amp100">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Disjoncteur min. (80%)" data-ar="قاطع أدنى (غير موصى به)">Disjoncteur min.</span><span class="bk-val r" id="circ-ampmin">— A</span></div>
+
+            <div class="load-meter" aria-label="Charge / الحمل">
+              <div class="load-meter-head"><span class="tl" data-fr="Charge sur le disjoncteur" data-ar="الحمل على القاطع">Charge sur le disjoncteur</span><span id="circ-load-pct">—</span></div>
+              <div class="load-meter-track"><div class="load-meter-fill" id="circ-load-fill"></div></div>
+              <div class="load-meter-note" id="circ-load-note"></div>
+            </div>
+
+            <div class="chart-block">
+              <div class="chart-title tl" data-fr="Charge du circuit (A)" data-ar="حمل الدائرة (أمبير)">Charge du circuit (A)</div>
+              <div class="chart" id="circ-chart" aria-label="Graphique charge circuit / رسم حمل الدائرة"></div>
+            </div>
         </div>
       </div>
     </div>
@@ -598,7 +647,7 @@
         </div>
         <div class="fg">
           <label for="btus-n"><span class="tl" data-fr="Nombre d'ampoules" data-ar="عدد المصابيح">Nombre d'ampoules</span></label>
-          <div class="iw"><input type="number" id="btus-n" placeholder="1" min="1" max="100" value="1" data-recalc="btu"><span class="ub">×</span></div>
+          <div class="iw"><input type="number" inputmode="decimal" id="btus-n" placeholder="1" min="1" max="100" value="1" data-recalc="btu"><span class="ub">×</span></div>
         </div>
         <button type="button" class="btn-calc" data-action="calc" data-calc="btu">🌡️ <span class="tl" data-fr="Convertir" data-ar="حوّل">Convertir</span></button>
         <button type="button" class="btn-reset" data-action="reset" data-section="watts"><span class="tl" data-fr="Réinitialiser" data-ar="إعادة ضبط">Réinitialiser</span></button>

@@ -112,7 +112,7 @@ header{
   color:var(--muted);font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;transition:.2s;
   display:inline-flex;align-items:center;gap:5px;
 }
-.lang-btn.active,.theme-btn.active{background:var(--green);color:#fff;}
+.lang-btn.active,.theme-btn.active{background:var(--green);color:var(--on-green);}
 .lang-btn:not(.active):hover,.theme-btn:not(.active):hover{color:var(--text);background:var(--green-bg);}
 .theme-btn svg{flex:0 0 auto;}
 @media(max-width:700px){.theme-txt{display:none;}.theme-btn{padding:7px 9px;}}
@@ -349,17 +349,44 @@ footer span{color:var(--green-text);}
 .btn-add-device:hover{border-color:var(--green);color:var(--green-text);}
 .tips-title-note{color:var(--muted);font-size:14px;}
 
-/* ===== PRESETS ===== */
+/* ===== PRESETS / TOOLBAR ===== */
 .preset-bar{
-  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 26px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;
   background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;
 }
 .preset-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-inline-end:4px;}
 .preset-btn{
-  padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--card);
-  color:var(--text);font-size:12px;cursor:pointer;transition:.2s;
+  padding:7px 11px;border-radius:8px;border:1px solid var(--border);background:var(--card);
+  color:var(--text);font-size:12px;cursor:pointer;transition:.2s;font-family:var(--font);min-height:34px;
 }
 .preset-btn:hover,.preset-btn:focus-visible{border-color:var(--green);color:var(--green-text);}
+.preset-btn-accent{border-color:var(--border-lit);background:var(--green-bg);color:var(--green-text);font-weight:700;}
+.preset-btn-danger:hover,.preset-btn-danger:focus-visible{border-color:var(--red);color:var(--red);}
+.preset-sep{width:1px;height:24px;background:var(--border);margin:0 4px;}
+.tool-bar{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 10px;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;
+}
+.tool-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.tool-group-actions{margin-left:auto;}
+.tool-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.tool-select{
+  padding:7px 34px 7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);
+  font-size:12px;font-family:var(--font);min-height:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238ba7c6' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+}
+.tool-select:focus{outline:none;border-color:var(--green);}
+.tool-status{min-height:1.2em;margin:0 0 18px;color:var(--green-text);font-size:12px;padding:0 4px;}
+.tool-status:empty{min-height:0;margin-bottom:8px;}
+/* circuit/hum gauge */
+.load-meter{margin-top:14px;}
+.load-meter-head{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin-bottom:6px;}
+.load-meter-track{height:10px;background:var(--bg-2);border:1px solid var(--border);border-radius:999px;overflow:hidden;}
+.load-meter-fill{height:100%;width:0%;background:var(--green);border-radius:999px;transition:width .25s ease, background-color .25s ease;}
+.load-meter-fill.warn{background:var(--amber);}
+.load-meter-fill.danger{background:var(--red);}
+.load-meter-note{margin-top:6px;font-size:11px;color:var(--muted);min-height:1.2em;}
 
 /* ===== VALIDATION ERRORS ===== */
 .field-error{
@@ -392,3 +419,99 @@ body.ar .preset-label{letter-spacing:0;text-transform:none;}
 body.ar .formula-code{font-family:var(--ar);}
 body.ar .res-unit,body.ar .bk-val,body.ar .model-val{font-family:var(--mono),var(--ar);}
 body.ar .circ-remove{font-family:var(--font);}
+
+
+/* mobile tool/preset usability */
+@media (max-width: 680px) {
+  .tool-bar { flex-direction: column; align-items: stretch; }
+  .tool-group, .tool-group-actions { width: 100%; margin-left: 0; }
+  .tool-group .preset-btn, .tool-group-actions .preset-btn, .tool-select { flex: 1 1 auto; }
+  .preset-bar { gap: 6px; }
+  .tabs-wrap { position: sticky; top: 0; z-index: 30; background: linear-gradient(180deg, var(--bg) 75%, rgba(0,0,0,0)); padding-top: 8px; padding-bottom: 8px; }
+  .tab-btn { min-height: 42px; padding: 10px 14px; }
+}
+
+/* print / PDF */
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .topbar-right, .preset-bar, .tool-bar, .tool-status, .tabs-wrap, .card-info, .formula, .btn-row, .copy-btn, .circ-del, .calc-btn, .add-device-btn, .reset-btn { display: none !important; }
+  .page { max-width: 100%; padding: 0; }
+  .section { display: none !important; }
+  .section.active { display: block !important; }
+  .card, .card-result, .sup-card, .btu-card { box-shadow: none !important; background: #fff !important; color: #111 !important; border: 1px solid #ccc !important; }
+  .res-val, .sup-val, .btu-val, .model-val, .bk-val, .air-num { color: #111 !important; -webkit-text-fill-color: #111 !important; }
+  .res-label, .res-unit, .sup-label, .btu-label, .field label, .bk-lbl, .air-lbl, .model-name, .model-unit { color: #333 !important; }
+  .field input, .field select { border: 1px solid #999 !important; background: #fff !important; color: #111 !important; }
+  .load-meter-track { background: #eee !important; }
+  .load-meter-fill { background: #444 !important; }
+  a[href]:after { content: ""; }
+}
+
+
+/* ===== Charts ===== */
+.chart-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+.chart-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.chart{display:flex;flex-direction:column;gap:10px;}
+.chart-row{display:flex;flex-direction:column;gap:5px;}
+.chart-row-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;}
+.chart-row-label{color:var(--text);font-weight:600;}
+.chart-row-value{color:var(--muted);font-variant-numeric:tabular-nums;}
+.chart-track{position:relative;height:12px;background:var(--bg-2);border:1px solid var(--border);border-radius:999px;overflow:visible;}
+.chart-fill{height:100%;width:0%;border-radius:999px;background:var(--green);transition:width .25s ease;}
+.chart-fill-blue{background:#4ea1ff;}
+.chart-fill-amber{background:var(--amber);}
+.chart-fill-red{background:var(--red);}
+.chart-fill-muted{background:#7b8da3;}
+.chart-fill-green{background:var(--green);}
+.chart-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text);border-radius:2px;opacity:.75;transform:translateX(-1px);}
+.chart-note{font-size:11px;color:var(--muted);line-height:1.45;}
+.chart-row.is-active .chart-row-label{color:var(--green-text);}
+.chart-row.is-active .chart-track{border-color:color-mix(in srgb, var(--green) 45%, var(--border));}
+@media (max-width: 680px){.chart-row-head{font-size:11px;}}
+@media print{.chart-track{background:#eee !important;border-color:#bbb !important;} .chart-fill{print-color-adjust:exact;-webkit-print-color-adjust:exact;}}
+
+
+/* ===== CSP-safe bar widths & marker positions (no inline styles) ===== */
+.w-0{width:0%;}
+.w-5{width:5%;}
+.w-10{width:10%;}
+.w-15{width:15%;}
+.w-20{width:20%;}
+.w-25{width:25%;}
+.w-30{width:30%;}
+.w-35{width:35%;}
+.w-40{width:40%;}
+.w-45{width:45%;}
+.w-50{width:50%;}
+.w-55{width:55%;}
+.w-60{width:60%;}
+.w-65{width:65%;}
+.w-70{width:70%;}
+.w-75{width:75%;}
+.w-80{width:80%;}
+.w-85{width:85%;}
+.w-90{width:90%;}
+.w-95{width:95%;}
+.w-100{width:100%;}
+.m-0{left:0%;}
+.m-5{left:5%;}
+.m-10{left:10%;}
+.m-15{left:15%;}
+.m-20{left:20%;}
+.m-25{left:25%;}
+.m-30{left:30%;}
+.m-35{left:35%;}
+.m-40{left:40%;}
+.m-45{left:45%;}
+.m-50{left:50%;}
+.m-55{left:55%;}
+.m-60{left:60%;}
+.m-65{left:65%;}
+.m-70{left:70%;}
+.m-75{left:75%;}
+.m-80{left:80%;}
+.m-85{left:85%;}
+.m-90{left:90%;}
+.m-95{left:95%;}
+.m-100{left:100%;}
+.offscreen-ta{position:fixed;left:-9999px;top:0;opacity:0;}

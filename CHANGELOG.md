@@ -2,6 +2,22 @@
 
 All notable changes to Hydroponicalcs by DAELMED® are documented here.
 
+## [1.1.0] - 2026-12-23
+
+### Added
+- **Thème & préférences** : bascule Jour / Nuit / Auto (`prefers-color-scheme`), mémorisation locale, état URL (`lang`, `tab`, `unit`, `theme`) et lien de partage encodant les valeurs saisies (`s`).
+- **Maroc** : préréglage 220 V / 0,90 MAD/kWh (tarif ONEE ajustable) / système EU.
+- **Scénarios locaux** : emplacements A/B/C avec enregistrement, chargement et renommage ; option pour désactiver la sauvegarde auto et effacer toutes les données locales.
+- **Export** : impression / PDF via la feuille de style dédiée.
+- **Indicateurs visuels & graphiques** : jauge de charge du circuit (règle des 80 %) et de capacité du déshumidificateur ; graphiques de barres sans dépendance pour le coût journalier/mensuel/annuel, la comparaison des modèles A70–A320 vs la charge et le courant/calibre du circuit (étiquettes FR/AR).
+- **Mobile** : onglets fixes, raccourcis, `inputmode="decimal"` pour le clavier numérique.
+
+### Fixed
+- Contraste des boutons actifs (Jour/Nuit, langues) en modes sombre et clair : **Lighthouse 100/100/100** en FR sombre et AR clair.
+- Compatibilité CSP stricte (`style-src 'self'`) : largeurs et repères des barres gérés par classes CSS quantifiées, sans aucun style en ligne.
+
+[1.1.0]: https://github.com/DAELMED/hydroponicalcs/releases/tag/v1.1.0
+
 ## [1.0.0] - 2026-12-22
 
 ### Fixed (calculator correctness)

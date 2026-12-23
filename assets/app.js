@@ -29,7 +29,10 @@
   const LAST = {}; // last successful result per calculator (for copy button)
   const STORE_KEY = 'hc-prefs-v1';
   const THEME_KEY = 'hc-theme';
+  const SAVE_KEY = 'hc-save-enabled';
+  const SCENARIO_KEY = 'hc-scenarios-v1';
   const canStore = (() => { try { const k='__hc__'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; } catch (_) { return false; } })();
+  let saveEnabled = true;
 
   /* ---------- Static i18n ---------- */
   const META = {
@@ -122,7 +125,23 @@
   };
   const COPY_I18N = {
     fr: { label: 'Copier le r\u00e9sultat', done: 'Copi\u00e9 !', fail: 'Copie impossible' },
-    ar: { label: 'نسخ النتيجة', done: 'تم النسخ!', fail: 'تعذّر النسخ' }
+    ar: { label: '\u0646\u0633\u062e \u0627\u0644\u0646\u062a\u064a\u062c\u0629', done: '\u062a\u0645 \u0627\u0644\u0646\u0633\u062e!', fail: '\u062a\u0639\u0630\u0631 \u0627\u0644\u0646\u0633\u062e' }
+  };
+  const UI_I18N = {
+    fr: {
+      morocco: 'Pr\u00e9r\u00e9glage Maroc appliqu\u00e9 (220V / 0,90 MAD)', clearSaved: 'Donn\u00e9es locales effac\u00e9es', 
+      share: 'Lien copi\u00e9', shareFail: 'Impossible de copier le lien',
+      print: 'Impression...', saveOn: 'Sauvegarde auto: ON', saveOff: 'Sauvegarde auto: OFF',
+      scenarioSaved: 'Sc\u00e9nario enregistr\u00e9', scenarioLoaded: 'Sc\u00e9nario charg\u00e9', scenarioEmpty: 'Aucun sc\u00e9nario enregistr\u00e9',
+      statusSafe: 'Marge OK', statusWarn: 'Proche de la limite', statusDanger: 'Surcharge'
+    },
+    ar: {
+      morocco: '\u062a\u0645 \u062a\u0637\u0628\u064a\u0642 \u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0645\u063a\u0631\u0628 (220V / 0.90 \u062f\u0631\u0647\u0645)', clearSaved: '\u062a\u0645 \u0645\u0633\u062d \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u062d\u0644\u064a\u0629',
+      share: '\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637', shareFail: '\u062a\u0639\u0630\u0631 \u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637',
+      print: '\u062c\u0627\u0631\u064a \u0627\u0644\u0637\u0628\u0627\u0639\u0629...', saveOn: '\u062d\u0641\u0638 \u062a\u0644\u0642\u0627\u0626\u064a: \u062a\u0634\u063a\u064a\u0644', saveOff: '\u062d\u0641\u0638 \u062a\u0644\u0642\u0627\u0626\u064a: \u0625\u064a\u0642\u0627\u0641',
+      scenarioSaved: '\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u0633\u064a\u0646\u0627\u0631\u064a\u0648', scenarioLoaded: '\u062a\u0645 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0633\u064a\u0646\u0627\u0631\u064a\u0648', scenarioEmpty: '\u0644\u0627 \u064a\u0648\u062c\u062f \u0633\u064a\u0646\u0627\u0631\u064a\u0648 \u0645\u062d\u0641\u0648\u0638',
+      statusSafe: '\u0647\u0627\u0645\u0634 \u0622\u0645\u0646', statusWarn: '\u0642\u0631\u064a\u0628 \u0645\u0646 \u0627\u0644\u062d\u062f', statusDanger: '\u062d\u0645\u0644 \u0632\u0627\u0626\u062f'
+    }
   };
   const ERR_I18N = {
     fr: {
@@ -221,19 +240,41 @@
     try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (_) { return null; }
   }
   function writePrefs() {
-    if (!canStore) return;
+    if (!canStore || !saveEnabled) return;
     try {
       const values = {};
       qsa('[data-recalc]').forEach((el) => { if (el.id && !el.readOnly) values[el.id] = el.value; });
-      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, lang, unitSys, tab: currentTab, values }));
+      const devices = qsa('.circ-device').map((row) => { const q = row.querySelector('[id^="circ-qty-"]'); const w = row.querySelector('[id^="circ-watts-"]'); return [q ? q.value : '1', w ? w.value : '0']; });
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 2, lang, unitSys, tab: currentTab, values, devices }));
     } catch (_) {}
   }
   let saveTimer = null;
   function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(writePrefs, 250); }
+  function setSaveEnabled(on, persist = true) {
+    saveEnabled = !!on;
+    if (persist && canStore) try { localStorage.setItem(SAVE_KEY, saveEnabled ? '1' : '0'); } catch (_) {}
+    const btn = $('btn-toggle-save');
+    if (btn) {
+      const key = saveEnabled ? 'saveOn' : 'saveOff';
+      const t = UI_I18N[lang][key];
+      btn.dataset.fr = UI_I18N.fr[key];
+      btn.dataset.ar = UI_I18N.ar[key];
+      btn.setAttribute('aria-pressed', String(saveEnabled));
+      const span = btn.querySelector('.tl');
+      if (span) { span.dataset.fr = UI_I18N.fr[key]; span.dataset.ar = UI_I18N.ar[key]; span.textContent = t; }
+      else { btn.textContent = t; }
+    }
+    if (!saveEnabled && canStore) try { localStorage.removeItem(STORE_KEY); } catch (_) {}
+  }
+  function showToolStatus(msg) { const el = $('tool-status'); if (!el) return; el.textContent = msg; clearTimeout(showToolStatus._t); showToolStatus._t = setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2200); }
   function restorePrefs(prefs) {
-    if (!prefs || prefs.v !== 1) return;
+    if (!prefs || (prefs.v !== 1 && prefs.v !== 2)) return;
     if (prefs.unitSys === 'us' || prefs.unitSys === 'eu') unitSys = prefs.unitSys;
     if (prefs.tab && $('s-' + prefs.tab)) currentTab = prefs.tab;
+    if (Array.isArray(prefs.devices) && prefs.devices.length) {
+      $('circ-devices').innerHTML = prefs.devices.map((d, i) => deviceRow(i + 1, d[0] ?? 1, d[1] ?? 0)).join('');
+      circCount = prefs.devices.length;
+    }
     if (prefs.values && typeof prefs.values === 'object') {
       Object.entries(prefs.values).forEach(([id, val]) => {
         const el = $(id);
@@ -249,6 +290,7 @@
       url.searchParams.set('tab', currentTab);
       url.searchParams.set('unit', unitSys);
       url.searchParams.set('theme', themePref);
+      url.searchParams.delete('s');
       window.history.replaceState(null, '', url.pathname + '?' + url.searchParams.toString() + url.hash);
     } catch (_) { /* file:// or restricted context */ }
   }
@@ -329,6 +371,7 @@
     lang = l;
     applyStaticI18n();
     applyUnitLabels();
+    recalcAll();
     if (updateUrl) syncUrlState();
     scheduleSave();
   }
@@ -430,19 +473,46 @@
       b.classList.toggle('recommended', Boolean(match));
     });
     const rec = $('hum-rec');
-    if (!rec) return;
-    if (r.recommended) {
-      const units = Math.ceil(r.ratios[r.recommended.id]);
-      rec.innerHTML = lang === 'ar'
-        ? `\u0627\u0644\u0637\u0631\u0627\u0632 \u0627\u0644\u0645\u0648\u0635\u0649 \u0628\u0647: <strong>${r.recommended.id}</strong> (\u0648\u062d\u062f\u0629 ${units}) \u0644\u062a\u062d\u0645\u0644 \u0631\u0637\u0648\u0628\u0629 ${fmt(r.total, 2)} \u0628\u0627\u064a\u0646\u062a/\u064a\u0648\u0645.`
-        : `Mod\u00e8le recommand\u00e9 : <strong>${r.recommended.id}</strong> (${units} unit\u00e9${units > 1 ? 's' : ''}) pour ${fmt(r.total, 2)} pintes/jour.`;
-    } else {
-      const n320 = Math.ceil(r.ratios.A320);
-      rec.innerHTML = lang === 'ar'
-        ? `\u0627\u0644\u0631\u0637\u0648\u0628\u0629 \u062a\u062a\u062c\u0627\u0648\u0632 \u0633\u0639\u0629 \u0623\u0643\u0628\u0631 \u0637\u0631\u0627\u0632 (320): \u064a\u0644\u0632\u0645 <strong>${n320}\u00d7 A320</strong> \u0623\u0648 \u062a\u0643\u062b\u064a\u062f \u0627\u0644\u062a\u0647\u0648\u064a\u0629.`
-        : `Charge sup\u00e9rieure au plus grand mod\u00e8le (320 pt/j) : pr\u00e9voir <strong>${n320}\u00d7 A320</strong> ou renforcer la ventilation.`;
+    if (rec) {
+      if (r.recommended) {
+        const units = Math.ceil(r.ratios[r.recommended.id]);
+        rec.innerHTML = lang === 'ar'
+          ? `الطراز الموصى به: <strong>${r.recommended.id}</strong> (وحدة ${units}) لتحمل رطوبة ${fmt(r.total, 2)} باينت/يوم.`
+          : `Modèle recommandé : <strong>${r.recommended.id}</strong> (${units} unité${units > 1 ? 's' : ''}) pour ${fmt(r.total, 2)} pintes/jour.`;
+      } else {
+        const n320 = Math.ceil(r.ratios.A320);
+        rec.innerHTML = lang === 'ar'
+          ? `الرطوبة تتجاوز سعة أكبر طراز (320): يلزم <strong>${n320}× A320</strong> أو تكثيف التهوية.`
+          : `Charge supérieure au plus grand modèle (320 pt/j) : prévoir <strong>${n320}× A320</strong> ou renforcer la ventilation.`;
+      }
     }
+    const fill = $('hum-load-fill'); const note = $('hum-load-note'); const pctEl = $('hum-load-pct');
+    const cap = r.recommended ? ({ A70: 70, A95: 95, A130: 130, A210: 210, A320: 320 }[r.recommended.id] || 320) : 320;
+    const unitsNeeded = r.recommended ? Math.max(1, Math.ceil(r.ratios[r.recommended.id])) : Math.max(1, Math.ceil(r.ratios.A320));
+    const pctLoad = cap > 0 ? Math.min(180, (r.total / (cap * unitsNeeded)) * 100) : 0;
+    if (fill || note || pctEl) {
+      if (fill) fill.className = 'load-meter-fill ' + widthClass(pctLoad) + (pctLoad > 100 ? ' danger' : pctLoad >= 85 ? ' warn' : '');
+      if (pctEl) pctEl.textContent = fmt(Math.min(pctLoad, 999), 0) + '%';
+      if (note) note.textContent = (lang === 'ar' ? 'السعة المرجعية: ' : 'Capacité de référence : ') + (r.recommended ? r.recommended.id : 'A320') + ' × ' + unitsNeeded + ' · ' + (pctLoad > 100 ? (lang === 'ar' ? 'تحتاج سعة أكبر' : 'Capacité insuffisante') : pctLoad >= 85 ? (lang === 'ar' ? 'قريب من الحد' : 'Proche de la limite') : (lang === 'ar' ? 'ضمن السعة' : 'Dans la capacité'));
+    }
+    const models = [['A70',70],['A95',95],['A130',130],['A210',210],['A320',320]];
+    const need = Number(r.total) || 0;
+    renderBarChart('hum-chart', models.map(([name, capP]) => {
+      const units = Math.max(1, Math.ceil(need / capP));
+      const active = r.recommended ? r.recommended.id === name : name === 'A320';
+      return {
+        label: name,
+        value: capP,
+        tone: active ? (need > capP * units ? 'amber' : 'green') : 'muted',
+        active,
+        valueLabel: capP + ' pt/j',
+        markerPct: (need / 320) * 100,
+        markerLabel: (lang === 'ar' ? 'الحمل المطلوب: ' : 'Charge requise : ') + fmt(need, 2) + ' pt/j',
+        note: (lang === 'ar' ? 'عدد الوحدات المطلوبة: ' : 'Unités nécessaires : ') + units + ' · ' + (lang === 'ar' ? 'التغطية: ' : 'Couverture : ') + fmt(units * capP, 0) + ' pt/j'
+      };
+    }), { max: 320, digits: 0 });
   }
+
   function calcHumif() {
     const ids = ['hum-plants', 'hum-water-l', 'hum-runoff', 'hum-hvac', 'hum-sweat'];
     safe('humif', ids, () => HC.calculateHumidifier({
@@ -488,7 +558,39 @@
     });
   }
 
-  /* ---------- 7. Electricity cost ---------- */
+  /* ---------- Charts (dependency-free horizontal bars) ---------- */
+  function stepPct(pct) { return Math.max(0, Math.min(100, Math.round((Number(pct) || 0) / 5) * 5)); }
+  function widthClass(pct) { return 'w-' + stepPct(pct); }
+  function markerClass(pct) { return 'm-' + stepPct(pct); }
+
+  function renderBarChart(id, items, opts = {}) {
+    const el = $(id);
+    if (!el) return;
+    const max = Math.max(1, ...items.map((it) => Number(it.value) || 0), Number(opts.max) || 0);
+    const unit = opts.unit || '';
+    el.innerHTML = items.map((it) => {
+      const v = Number(it.value) || 0;
+      const pct = Math.max(0, Math.min(100, (v / max) * 100));
+      const cls = it.tone ? ` chart-fill-${it.tone}` : '';
+      const marker = it.markerPct != null
+        ? `<span class="chart-marker ${markerClass(it.markerPct)}" title="${it.markerLabel || ''}"></span>`
+        : '';
+      const val = it.valueLabel != null ? it.valueLabel : (fmt(v, opts.digits ?? 1) + (unit ? ' ' + unit : ''));
+      return `<div class="chart-row${it.active ? ' is-active' : ''}">
+          <div class="chart-row-head">
+            <span class="chart-row-label">${it.label}</span>
+            <span class="chart-row-value">${val}</span>
+          </div>
+          <div class="chart-track" role="img" aria-label="${it.label} ${val}">
+            <div class="chart-fill${cls} ${widthClass(pct)}"></div>
+            ${marker}
+          </div>
+          ${it.note ? `<div class="chart-note">${it.note}</div>` : ''}
+        </div>`;
+    }).join('');
+  }
+
+  /* ---------- 7. Electricity ---------- */
   function calcElec(showErrors = false) {
     const ids = ['el-type', 'el-lamps', 'el-hours', 'el-days', 'el-rate'];
     try {
@@ -503,6 +605,11 @@
       setTxt('el-day', fmt(r.costDay, 2) + ' MAD');
       setTxt('el-month', fmt(r.costMonth, 2) + ' MAD');
       setTxt('el-year', fmt(r.costYear, 2) + ' MAD');
+      renderBarChart('el-chart', [
+        { label: lang === 'ar' ? 'يومي' : 'Jour', value: r.costDay, tone: 'green', valueLabel: fmt(r.costDay, 2) + ' MAD' },
+        { label: lang === 'ar' ? 'شهري' : 'Mois', value: r.costMonth, tone: 'blue', valueLabel: fmt(r.costMonth, 2) + ' MAD' },
+        { label: lang === 'ar' ? 'سنوي' : 'Année', value: r.costYear, tone: 'amber', valueLabel: fmt(r.costYear, 2) + ' MAD' }
+      ], { unit: 'MAD', digits: 2 });
     } catch (err) {
       if (showErrors || err instanceof HC.ValidationError) showError('elec', err instanceof HC.ValidationError ? err : { code: 'generic' }, ids);
     }
@@ -558,6 +665,17 @@
       setTxt('circ-watts', fmt(r.totalW, 0) + ' W');
       setTxt('circ-amp100', fmt(r.amp100, 2) + ' A');
       setTxt('circ-ampmin', r.ampMin + ' A');
+      const pct = r.breaker > 0 ? Math.min(180, (r.amp100 / r.breaker) * 100) : 0;
+      const fill = $('circ-load-fill'); const note = $('circ-load-note'); const pctEl = $('circ-load-pct');
+      if (fill) fill.className = 'load-meter-fill ' + widthClass(pct) + (pct > 100 ? ' danger' : pct >= 80 ? ' warn' : '');
+      if (pctEl) pctEl.textContent = fmt(Math.min(pct, 999), 0) + '%';
+      if (note) note.textContent = pct > 100 ? UI_I18N[lang].statusDanger : pct >= 80 ? UI_I18N[lang].statusWarn : UI_I18N[lang].statusSafe;
+      const scale = Math.max(r.breaker, r.ampMin, r.amp100, 1);
+      renderBarChart('circ-chart', [
+        { label: lang === 'ar' ? 'التيار الفعلي (100%)' : 'Courant réel (100%)', value: r.amp100, tone: pct > 100 ? 'red' : pct >= 80 ? 'amber' : 'green', valueLabel: fmt(r.amp100, 2) + ' A' },
+        { label: lang === 'ar' ? 'الحد الأدنى 125% (تصميم)' : 'Minimum 125% (design)', value: r.ampMin, tone: 'blue', valueLabel: fmt(r.ampMin, 2) + ' A' },
+        { label: lang === 'ar' ? 'القاطع المختار' : 'Disjoncteur retenu', value: r.breaker, tone: 'muted', valueLabel: fmt(r.breaker, 0) + ' A', markerPct: (r.breaker * 0.8 / scale) * 100, markerLabel: (lang === 'ar' ? 'حد 80%: ' : 'Limite 80% : ') + fmt(r.breaker * 0.8, 2) + ' A' }
+      ], { max: scale, digits: 2 });
     });
   }
 
@@ -658,6 +776,53 @@
   }
 
   /* ---------- Event delegation ---------- */
+  function getAllValues() {
+    const values = {};
+    qsa('[data-recalc]').forEach((el) => { if (el.id && !el.readOnly) values[el.id] = el.value; });
+    const devices = qsa('.circ-device').map((row) => { const q = row.querySelector('[id^="circ-qty-"]'); const w = row.querySelector('[id^="circ-watts-"]'); return [q ? q.value : '1', w ? w.value : '0']; });
+    return { fields: values, devices };
+  }
+  function applyValues(payload) {
+    if (!payload || typeof payload !== 'object') return;
+    const values = payload.fields && typeof payload.fields === 'object' ? payload.fields : payload;
+    if (Array.isArray(payload.devices) && payload.devices.length) { $('circ-devices').innerHTML = payload.devices.map((d, i) => deviceRow(i + 1, d[0] ?? 1, d[1] ?? 0)).join(''); circCount = payload.devices.length; }
+    Object.entries(values).forEach(([id, val]) => { const el = $(id); if (el && !el.readOnly && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) el.value = String(val); });
+  }
+  function buildShareUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', lang); url.searchParams.set('tab', currentTab); url.searchParams.set('unit', unitSys); url.searchParams.set('theme', themePref);
+    try { const payload = JSON.stringify({ v: 1, values: getAllValues() }); const encoded = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); url.searchParams.set('s', encoded); } catch (_) {}
+    return url.toString();
+  }
+  function decodeShare(raw) { if (!raw) return null; try { const b64 = raw.replace(/-/g,'+').replace(/_/g,'/') + '==='.slice((raw.length + 3) % 4); return JSON.parse(decodeURIComponent(escape(atob(b64)))); } catch (_) { return null; } }
+  async function shareLink() {
+    const url = buildShareUrl();
+    try { await navigator.clipboard.writeText(url); showToolStatus(UI_I18N[lang].share); }
+    catch (_) { const ta = document.createElement('textarea'); ta.value = url; ta.className='offscreen-ta'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToolStatus(UI_I18N[lang].share); } catch (e) { showToolStatus(UI_I18N[lang].shareFail); } ta.remove(); }
+  }
+  function loadScenarios() { if (!canStore) return {}; try { return JSON.parse(localStorage.getItem(SCENARIO_KEY) || '{}') || {}; } catch (_) { return {}; } }
+  function scenarioLabel(key) { const data = loadScenarios(); return (data[key] && data[key].name) || key; }
+  function refreshScenarioOptions() {
+    const sel = $('scenario-select'); if (!sel) return;
+    qsa('option', sel).forEach((o) => { const k = o.value; o.textContent = scenarioLabel(k); });
+  }
+  function saveScenario() { if (!canStore) { showToolStatus(UI_I18N[lang].shareFail); return; } const key = ($('scenario-select') && $('scenario-select').value) || 'A'; const data = loadScenarios(); const existing = data[key] || {}; data[key] = { v: 2, name: existing.name || key, lang, unitSys, tab: currentTab, theme: themePref, values: getAllValues(), savedAt: new Date().toISOString() }; try { localStorage.setItem(SCENARIO_KEY, JSON.stringify(data)); refreshScenarioOptions(); showToolStatus(UI_I18N[lang].scenarioSaved + ' (' + scenarioLabel(key) + ')'); } catch (_) {} }
+  function loadScenario() { const key = ($('scenario-select') && $('scenario-select').value) || 'A'; const data = loadScenarios(); const sc = data[key]; if (!sc) { showToolStatus(UI_I18N[lang].scenarioEmpty + ' (' + key + ')'); return; } if (sc.lang === 'ar' || sc.lang === 'fr') lang = sc.lang; if (sc.unitSys === 'us' || sc.unitSys === 'eu') unitSys = sc.unitSys; if (sc.tab && $('s-' + sc.tab)) currentTab = sc.tab; if (sc.theme) applyTheme(sc.theme, true); applyValues(sc.values || {}); applyStaticI18n(); applyUnitLabels(); qsa('.unit-btn').forEach((b) => { const active = b.dataset.unit === unitSys; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); }); show(currentTab, { sync: false }); recalcAll(); syncUrlState(); scheduleSave(); showToolStatus(UI_I18N[lang].scenarioLoaded + ' (' + scenarioLabel(key) + ')'); }
+  function renameScenario() {
+    if (!canStore) return;
+    const key = ($('scenario-select') && $('scenario-select').value) || 'A';
+    const data = loadScenarios();
+    const current = (data[key] && data[key].name) || key;
+    const name = window.prompt((lang === 'ar' ? 'اسم السيناريو' : 'Nom du scénario'), current);
+    if (!name) return;
+    data[key] = { ...(data[key] || { v: 2, lang, unitSys, tab: currentTab, theme: themePref, values: getAllValues() }), name: name.trim().slice(0, 40) || key };
+    try { localStorage.setItem(SCENARIO_KEY, JSON.stringify(data)); refreshScenarioOptions(); showToolStatus((lang === 'ar' ? 'تمت إعادة التسمية: ' : 'Renommé : ') + scenarioLabel(key)); } catch (_) {}
+  }
+  function clearSaved() { if (canStore) try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(SCENARIO_KEY); localStorage.removeItem(THEME_KEY); localStorage.removeItem(SAVE_KEY); } catch (_) {} showToolStatus(UI_I18N[lang].clearSaved); }
+  function applyMoroccoPreset() { setUnits('eu'); const v = $('circ-volt'); if (v) v.value = '220'; const rate = $('el-rate'); if (rate) rate.value = '0.90'; recalcAll(); syncUrlState(); scheduleSave(); showToolStatus(UI_I18N[lang].morocco); }
+  function toggleSave() { setSaveEnabled(!saveEnabled, true); showToolStatus(UI_I18N[lang][saveEnabled ? 'saveOn' : 'saveOff']); }
+  function printPage() { window.print(); }
+
   const ACTIONS = {
     theme: (el) => applyTheme(el.dataset.theme),
     lang: (el) => setLang(el.dataset.lang),
@@ -687,7 +852,15 @@
       });
       circCount = qsa('.circ-device').length;
       calcCircuit();
-    }
+    },
+    'share-link': () => shareLink(),
+    print: () => printPage(),
+    'clear-saved': () => clearSaved(),
+    morocco: () => applyMoroccoPreset(),
+    'toggle-save': () => toggleSave(),
+    'scenario-save': () => saveScenario(),
+    'scenario-load': () => loadScenario(),
+    'scenario-rename': () => renameScenario()
   };
   const RECALC = {
     wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup,
@@ -743,16 +916,20 @@
   });
 
   const params = new URLSearchParams(window.location.search);
+  if (canStore) { try { const se = localStorage.getItem(SAVE_KEY); if (se === '0') saveEnabled = false; } catch (_) {} }
   const prefs = readPrefs();
-  if (prefs) restorePrefs(prefs);
+  if (prefs && saveEnabled) restorePrefs(prefs);
   const qLang = params.get('lang');
   const qUnit = params.get('unit');
   const qTab = params.get('tab');
   const qTheme = params.get('theme');
+  const qShare = params.get('s');
   if (qLang === 'ar' || qLang === 'fr') lang = qLang;
   if (qUnit === 'us' || qUnit === 'eu') unitSys = qUnit;
   if (qTab && $('s-' + qTab)) currentTab = qTab;
   if (qTheme === 'light' || qTheme === 'dark' || qTheme === 'auto') applyTheme(qTheme, false);
+  const shared = decodeShare(qShare);
+  if (shared && shared.values) applyValues(shared.values);
 
   applyStaticI18n();
   applyUnitLabels();
@@ -761,6 +938,8 @@
     b.classList.toggle('active', active);
     b.setAttribute('aria-pressed', String(active));
   });
+  setSaveEnabled(saveEnabled, false);
+  refreshScenarioOptions();
   show(currentTab, { sync: false });
   recalcAll();
   syncUrlState();

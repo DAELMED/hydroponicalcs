@@ -25,7 +25,7 @@ Live: https://daelmed.github.io/hydroponicalcs/ · Production: https://app.daelm
 | 8 | Capacité Circuit | `A = W/V` · `min = ceil(A×1.25)` (règle 80%) · calibre = taille standard IEC/NFPA suivante | disjoncteur recommandé |
 | 9 | Watts → BTU/h | `BTU/h = W × 3.412141633` · `tonne = BTU/12 000` · `A/C = 125%` | BTU, kW, kJ/h, tonnes |
 
-**Fonctionnalités** : FR/AR (RTL) · US/EU · calcul en direct · validation des entrées (FR/AR) · recommandation de modèle déshumidificateur · copie du résultat · 3 gabarits rapides · PWA hors-ligne (service worker) · polices auto-hébergées · accessible (labels, clavier, contraste) · sans cookie/traceur.
+**Fonctionnalités** : FR/AR (RTL) · US/EU · calcul en direct · validation des entrées (FR/AR) · thème Jour/Nuit/Auto mémorisé · état partageable par URL (lien avec valeurs encodées) · préréglage Maroc (220 V / tarif ONEE ajustable / EU) · 3 scénarios locaux A/B/C (enregistrer, charger, renommer) · désactivation de la sauvegarde auto et effacement des données locales · impression / PDF · jauges de charge (circuit 80 %, déshumidificateur) · graphiques de données (coût électricité, capacité vs charge des modèles, charge du circuit) · recommandation de modèle déshumidificateur · copie du résultat · 3 gabarits rapides · onglets fixes sur mobile + clavier numérique · PWA hors-ligne (service worker) · polices auto-hébergées · accessible (Lighthouse 100/100/100) · sans cookie/traceur.
 
 ### Structure
 
@@ -87,7 +87,7 @@ node scripts/check_static.js
 | 8 | سعة الدائرة | `A = W/V` · `الأدنى = ceil(A×1.25)` (قاعدة 80%) · قاطع قياسي IEC/NFPA | القاطع الموصى به |
 | 9 | واط → BTU | `BTU/h = W × 3.412141633` · `طن تبريد = BTU/12000` · `مكيّف = 125%` | BTU, kW, kJ/h |
 
-**المزايا**: فرنسية/عربية (RTL) · US/EU · حساب فوري · تحقق من المدخلات · توصية بمزيل الرطوبة · نسخ النتيجة · 3 قوالب جاهزة · يعمل دون اتصال (PWA) · خطوط محلية · إتاحة وصول · بلا تتبع.
+**المزايا**: فرنسية/عربية (RTL) · US/EU · حساب فوري · تحقق من المدخلات · وضع نهار/ليل/تلقائي محفوظ · رابط مشاركة يتضمن القيم المدخلة · إعداد المغرب (220 فولت / تعرفة ONEE قابلة للتعديل / EU) · 3 سيناريوهات محلية A/B/C (حفظ، استرجاع، إعادة تسمية) · إيقاف الحفظ التلقائي ومسح البيانات المحلية · طباعة / PDF · مؤشرات الحمل (الدائرة 80%، مزيل الرطوبة) · رسوم بيانات (تكلفة الكهرباء، سعة الموديلات مقابل الحمل، حمل الدائرة) · توصية بمزيل الرطوبة · نسخ النتيجة · 3 قوالب جاهزة · تبويبات ثابتة على الهاتف ولوحة أرقام · يعمل دون اتصال (PWA) · خطوط محلية · إتاحة وصول 100/100/100 · بلا تتبع.
 
 ### التشغيل والاختبار
 
