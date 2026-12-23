@@ -37,7 +37,7 @@ const required = [
   'assets/fonts/plus-jakarta-sans-latin.woff2', 'assets/fonts/dm-mono-latin.woff2',
   'assets/fonts/dm-mono-latin-500.woff2', 'assets/fonts/noto-kufi-arabic-latin.woff2',
   'assets/fonts/noto-kufi-arabic-arabic.woff2',
-  'assets/logo.jpg', 'assets/favicon.png', 'assets/icons/icon-192.png',
+  'assets/logo-wt.png', 'assets/logo-bk.png', 'assets/favicon.png', 'assets/icons/icon-192.png',
   'assets/icons/icon-512.png', 'manifest.webmanifest', 'sw.js',
   'robots.txt', 'sitemap.xml', 'LICENSE', 'README.md', '_headers',
   '.github/workflows/deploy.yml', '.github/workflows/ci.yml',
