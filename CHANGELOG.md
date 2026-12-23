@@ -11,10 +11,14 @@ All notable changes to Hydroponicalcs by DAELMED® are documented here.
 - **Export** : impression / PDF via la feuille de style dédiée.
 - **Indicateurs visuels & graphiques** : jauge de charge du circuit (règle des 80 %) et de capacité du déshumidificateur ; graphiques de barres sans dépendance pour le coût journalier/mensuel/annuel, la comparaison des modèles A70–A320 vs la charge et le courant/calibre du circuit (étiquettes FR/AR).
 - **Mobile** : onglets fixes, raccourcis, `inputmode="decimal"` pour le clavier numérique.
+- **Identité visuelle DAELMED** : logo officiel `logowt.png` (mode sombre) / `logobk.png` (mode clair) depuis `daelmed.ma/storage/general/`, embarqué localement.
+- **Déploiement cPanel / Apache** : `.htaccess` fourni (en-têtes de sécurité CSP, `frame-ancestors`, cache, MIME types, protection des dotfiles).
 
 ### Fixed
-- Contraste des boutons actifs (Jour/Nuit, langues) en modes sombre et clair : **Lighthouse 100/100/100** en FR sombre et AR clair.
+- Contraste des boutons actifs (Jour/Nuit, langues, onglets, bouton Calculer) en modes sombre et clair : **Lighthouse 100/100/100** en FR/AR × sombre/clair.
+- Le thème choisi est désormais synchronisé avec l'URL (rechargement et partage fidèles).
 - Compatibilité CSP stricte (`style-src 'self'`) : largeurs et repères des barres gérés par classes CSS quantifiées, sans aucun style en ligne.
+- Manifeste PWA : correction des caractères mojibake dans `name` et `description`.
 
 [1.1.0]: https://github.com/DAELMED/hydroponicalcs/releases/tag/v1.1.0
 
