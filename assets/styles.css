@@ -320,7 +320,10 @@ footer span{color:var(--green-text);}
 .res-unit-note{font-size:14px;color:var(--muted);}
 
 /* ===== CLASSES (replacing inline styles) ===== */
-.logo-img{height:40px;width:auto;display:block;}
+.logo-img{height:40px;width:auto;display:block;max-width:100%;}
+.logo-img-light{display:none;}
+[data-theme="light"] .logo-img-dark{display:none;}
+[data-theme="light"] .logo-img-light{display:block;}
 .lum-intro{font-size:12px;color:var(--muted);margin-bottom:14px;}
 .circ-device{
   background:var(--surface);border:1px solid var(--border);border-radius:11px;
