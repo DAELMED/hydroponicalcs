@@ -1,6 +1,6 @@
 ﻿/* Hydroponicalcs DAELMED â€” offline service worker (cache-first for static assets) */
 'use strict';
-const CACHE = 'hydroponicalcs-v5';
+const CACHE = 'hydroponicalcs-v6';
 const ASSETS = [
   './',
   './index.html',

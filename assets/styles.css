@@ -160,7 +160,7 @@ header{
   color:var(--muted);font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:.22s;
 }
 .tab:hover{border-color:var(--green);color:var(--text);}
-.tab.active{background:var(--green);border-color:var(--green);color:#070b10;}
+.tab.active{background:var(--green);border-color:var(--green);color:var(--on-green);}
 .tab-icon{font-size:15px;display:flex;align-items:center;}
 
 /* ===== SECTIONS ===== */
@@ -219,7 +219,7 @@ header{
   width:100%;padding:14px;
   background:linear-gradient(135deg,var(--green),var(--green2));
   border:none;border-radius:12px;
-  color:#070b10;font-family:var(--font);font-size:14px;font-weight:800;
+  color:var(--on-green);font-family:var(--font);font-size:14px;font-weight:800;
   cursor:pointer;transition:.22s;
   display:flex;align-items:center;justify-content:center;gap:7px;
   margin-top:6px;letter-spacing:.2px;

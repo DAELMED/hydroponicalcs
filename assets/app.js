@@ -824,7 +824,7 @@
   function printPage() { window.print(); }
 
   const ACTIONS = {
-    theme: (el) => applyTheme(el.dataset.theme),
+    theme: (el) => { applyTheme(el.dataset.theme); syncUrlState(); },
     lang: (el) => setLang(el.dataset.lang),
     unit: (el) => setUnits(el.dataset.unit),
     tab: (el) => show(el.dataset.tab),
