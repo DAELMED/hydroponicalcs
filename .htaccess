@@ -1,5 +1,10 @@
-# Hydroponicalcs DAELMED - Apache/cPanel compatible headers & caching
+# Hydroponicalcs DAELMED - cPanel subdomain compatible headers & caching
 DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteOptions InheritNone
+</IfModule>
 
 <IfModule mod_mime.c>
   AddType font/woff2 .woff2
