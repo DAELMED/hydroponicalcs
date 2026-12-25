@@ -53,6 +53,7 @@
 }
 </script>
 <script src="assets/calculators.js" defer></script>
+<script src="assets/qr.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
 <body>
@@ -125,6 +126,11 @@
     </div>
     <div class="tool-group tool-group-actions">
       <button type="button" class="preset-btn" data-action="share-link" id="btn-share-link"><span class="tl" data-fr="Copier le lien (avec valeurs)" data-ar="نسخ الرابط (مع القيم)">Copier le lien (avec valeurs)</span></button>
+      <button type="button" class="preset-btn" data-action="qr-link" id="btn-qr-link"><span class="tl" data-fr="QR du lien" data-ar="رمز QR للرابط">QR du lien</span></button>
+      <button type="button" class="preset-btn" data-action="export-json"><span class="tl" data-fr="Exporter JSON" data-ar="تصدير JSON">Exporter JSON</span></button>
+      <button type="button" class="preset-btn" data-action="export-csv"><span class="tl" data-fr="Exporter CSV" data-ar="تصدير CSV">Exporter CSV</span></button>
+      <button type="button" class="preset-btn" data-action="import"><span class="tl" data-fr="Importer" data-ar="استيراد">Importer</span></button>
+      <input type="file" id="import-file" accept=".json,.csv,application/json,text/csv" hidden>
       <button type="button" class="preset-btn" data-action="print"><span class="tl" data-fr="Imprimer / PDF" data-ar="طباعة / PDF">Imprimer / PDF</span></button>
       <button type="button" class="preset-btn" data-action="toggle-save" id="btn-toggle-save" aria-pressed="true"><span class="tl" data-fr="Sauvegarde auto: ON" data-ar="حفظ تلقائي: تشغيل">Sauvegarde auto: ON</span></button>
       <button type="button" class="preset-btn preset-btn-danger" data-action="clear-saved"><span class="tl" data-fr="Effacer données locales" data-ar="مسح البيانات المحلية">Effacer données locales</span></button>
@@ -736,6 +742,16 @@
 </div><!-- /container -->
 
 </main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modal-title"></h3>
+      <button type="button" class="modal-close" data-action="modal-close" aria-label="Fermer / إغلاق">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
 
 <footer>
   <div class="container">

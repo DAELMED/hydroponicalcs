@@ -143,7 +143,8 @@
       print: 'Impression...', saveOn: 'Sauvegarde auto: ON', saveOff: 'Sauvegarde auto: OFF',
       scenarioSaved: 'Sc\u00e9nario enregistr\u00e9', scenarioLoaded: 'Sc\u00e9nario charg\u00e9', scenarioEmpty: 'Aucun sc\u00e9nario enregistr\u00e9',
       statusSafe: 'Marge OK', statusWarn: 'Proche de la limite', statusDanger: 'Surcharge',
-      copied: 'Fiche copiée'
+      copied: 'Fiche copiée', exportOk: 'Export téléchargé', importOk: 'Scénario importé', importFail: 'Fichier invalide',
+      qrTitle: 'QR code du lien de partage', qrHint: 'Scannez pour ouvrir cette configuration sur un autre appareil (généré localement).'
     },
     ar: {
       morocco: '\u062a\u0645 \u062a\u0637\u0628\u064a\u0642 \u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0645\u063a\u0631\u0628 (220V / 0.90 \u062f\u0631\u0647\u0645)', clearSaved: '\u062a\u0645 \u0645\u0633\u062d \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u062d\u0644\u064a\u0629',
@@ -151,7 +152,9 @@
       print: '\u062c\u0627\u0631\u064a \u0627\u0644\u0637\u0628\u0627\u0639\u0629...', saveOn: '\u062d\u0641\u0638 \u062a\u0644\u0642\u0627\u0626\u064a: \u062a\u0634\u063a\u064a\u0644', saveOff: '\u062d\u0641\u0638 \u062a\u0644\u0642\u0627\u0626\u064a: \u0625\u064a\u0642\u0627\u0641',
       scenarioSaved: '\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u0633\u064a\u0646\u0627\u0631\u064a\u0648', scenarioLoaded: '\u062a\u0645 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0633\u064a\u0646\u0627\u0631\u064a\u0648', scenarioEmpty: '\u0644\u0627 \u064a\u0648\u062c\u062f \u0633\u064a\u0646\u0627\u0631\u064a\u0648 \u0645\u062d\u0641\u0648\u0638',
       statusSafe: '\u0647\u0627\u0645\u0634 \u0622\u0645\u0646', statusWarn: '\u0642\u0631\u064a\u0628 \u0645\u0646 \u0627\u0644\u062d\u062f', statusDanger: '\u062d\u0645\u0644 \u0632\u0627\u0626\u062f',
-      copied: '\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0645\u0644\u0641'
+      copied: '\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0645\u0644\u0641',
+      exportOk: '\u062a\u0645 \u062a\u0646\u0632\u064a\u0644 \u0627\u0644\u0645\u0644\u0641', importOk: '\u062a\u0645 \u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0627\u0644\u0633\u064a\u0646\u0627\u0631\u064a\u0648', importFail: '\u0645\u0644\u0641 \u063a\u064a\u0631 \u0635\u0627\u0644\u062d',
+      qrTitle: '\u0631\u0645\u0632 QR \u0644\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629', qrHint: '\u0627\u0645\u0633\u062d \u0627\u0644\u0631\u0645\u0632 \u0644\u0641\u062a\u062d \u0647\u0630\u0647 \u0627\u0644\u062a\u0648\u064a\u0644\u0629 \u0639\u0644\u0649 \u062c\u0647\u0627\u0632 \u0622\u062e\u0631 (\u064a\u064f\u0644\u0648\u0651\u062f \u0645\u062d\u0644\u064a\u0627\u064b).'
     }
   };
   const ERR_I18N = {
@@ -961,6 +964,114 @@
     try { await navigator.clipboard.writeText(url); showToolStatus(UI_I18N[lang].share); }
     catch (_) { const ta = document.createElement('textarea'); ta.value = url; ta.className='offscreen-ta'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToolStatus(UI_I18N[lang].share); } catch (e) { showToolStatus(UI_I18N[lang].shareFail); } ta.remove(); }
   }
+  /* ---------- Scenario export / import & QR ---------- */
+  function scenarioPayload() {
+    return {
+      app: 'Hydroponicalcs DAELMED', v: 2, exportedAt: new Date().toISOString(),
+      lang, unitSys, tab: currentTab, theme: themePref,
+      ...getAllValues()
+    };
+  }
+  function downloadFile(name, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToolStatus(UI_I18N[lang].exportOk);
+  }
+  function exportJson() {
+    downloadFile('hydroponicalcs-scenario.json', JSON.stringify(scenarioPayload(), null, 2), 'application/json;charset=utf-8');
+  }
+  function csvCell(v) {
+    const s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function exportCsv() {
+    const p = scenarioPayload();
+    const rows = [['key', 'value'], ['app', p.app], ['v', p.v], ['lang', p.lang], ['unitSys', p.unitSys], ['tab', p.tab], ['theme', p.theme]];
+    Object.entries(p.fields).forEach(([k, v]) => rows.push([k, v]));
+    (p.devices || []).forEach(([q, w], i) => {
+      rows.push(['device-' + (i + 1) + '-qty', q]);
+      rows.push(['device-' + (i + 1) + '-watts', w]);
+    });
+    downloadFile('hydroponicalcs-scenario.csv', rows.map((r) => r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+  }
+  function parseCsv(text) {
+    const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+    const out = { fields: {}, devices: [] };
+    const devMap = {};
+    for (let i = 1; i < lines.length; i++) {
+      const parts = lines[i].match(/(?:"(?:[^"]|"")*"|[^,]*)(?:,|$)/g) || [];
+      const key = (parts[0] || '').replace(/^"|"$/g, '').trim();
+      const val = (parts.slice(1).join(',') || '').replace(/^"|"$/g, '').replace(/""/g, '"').trim();
+      if (!key) continue;
+      if (['app', 'v', 'exportedAt', 'lang', 'unitSys', 'tab', 'theme'].includes(key)) out[key] = val;
+      else if (/^device-\d+-(qty|watts)$/.test(key)) {
+        const m = key.match(/^device-(\d+)-(qty|watts)$/);
+        const n = Number(m[1]) - 1;
+        if (!devMap[n]) devMap[n] = ['1', '0'];
+        devMap[n][m[2] === 'qty' ? 0 : 1] = val;
+      } else out.fields[key] = val;
+    }
+    out.devices = Object.keys(devMap).sort((a, b) => Number(a) - Number(b)).map((k) => devMap[k]);
+    return out;
+  }
+  function importPayload(data) {
+    if (!data || typeof data !== 'object') return false;
+    const values = data.fields && typeof data.fields === 'object' ? data.fields : data;
+    const known = new Set(qsa('[data-recalc]').map((el) => el.id).filter(Boolean));
+    let matched = 0;
+    Object.entries(values).forEach(([id, val]) => { if (known.has(id)) { const el = $(id); if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) { el.value = String(val); matched++; } } });
+    if (!matched && !(Array.isArray(data.devices) && data.devices.length)) return false;
+    if (data.lang === 'ar' || data.lang === 'fr') lang = data.lang;
+    if (data.unitSys === 'us' || data.unitSys === 'eu') unitSys = data.unitSys;
+    if (data.theme === 'light' || data.theme === 'dark' || data.theme === 'auto') applyTheme(data.theme, true);
+    if (Array.isArray(data.devices) && data.devices.length) { $('circ-devices').innerHTML = data.devices.map((d, i) => deviceRow(i + 1, d[0] ?? 1, d[1] ?? 0)).join(''); circCount = data.devices.length; }
+    applyStaticI18n(); applyUnitLabels();
+    qsa('.unit-btn').forEach((b) => { const active = b.dataset.unit === unitSys; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
+    show(data.tab && $('s-' + data.tab) ? data.tab : currentTab, { sync: false });
+    recalcAll(); syncUrlState(); scheduleSave();
+    showToolStatus(UI_I18N[lang].importOk);
+    return true;
+  }
+  function importFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      let okImport = false;
+      try {
+        const text = String(reader.result || '');
+        const data = /\.json$/i.test(file.name) || text.trim().startsWith('{') ? JSON.parse(text) : parseCsv(text);
+        okImport = importPayload(data);
+      } catch (_) { okImport = false; }
+      if (!okImport) showToolStatus(UI_I18N[lang].importFail);
+    };
+    reader.onerror = () => showToolStatus(UI_I18N[lang].importFail);
+    reader.readAsText(file);
+  }
+  function openModal(title, html) {
+    const m = $('modal'); if (!m) return;
+    setTxt('modal-title', title);
+    $('modal-body').innerHTML = html;
+    m.hidden = false;
+    m.querySelector('.modal-close')?.focus();
+  }
+  function closeModal() { const m = $('modal'); if (m) m.hidden = true; }
+  function showQrModal() {
+    if (!window.HCQR) return;
+    const url = buildShareUrl();
+    const svg = window.HCQR.toSvg(window.HCQR.encode(url));
+    const t = UI_I18N[lang];
+    openModal(t.qrTitle, `<div class="qr-box">
+      <div class="qr-frame">${svg}</div>
+      <p>${t.qrHint}</p>
+      <p class="qr-link">${url.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>
+      <div class="modal-actions"><button type="button" class="preset-btn" data-action="share-link"><span class="tl" data-fr="Copier le lien" data-ar="نسخ الرابط">Copier le lien</span></button></div>
+    </div>`);
+  }
+
   function loadScenarios() { if (!canStore) return {}; try { return JSON.parse(localStorage.getItem(SCENARIO_KEY) || '{}') || {}; } catch (_) { return {}; } }
   function scenarioLabel(key) { const data = loadScenarios(); return (data[key] && data[key].name) || key; }
   function refreshScenarioOptions() {
@@ -1016,6 +1127,11 @@
       calcCircuit();
     },
     'share-link': () => shareLink(),
+    'qr-link': () => showQrModal(),
+    'export-json': () => exportJson(),
+    'export-csv': () => exportCsv(),
+    import: () => $('import-file')?.click(),
+    'modal-close': () => closeModal(),
     'copy-sheet': () => copySheet(),
     print: () => printPage(),
     'clear-saved': () => clearSaved(),
@@ -1032,6 +1148,7 @@
   };
 
   document.addEventListener('click', (ev) => {
+    if (ev.target && ev.target.id === 'modal') { closeModal(); return; }
     const el = ev.target.closest('[data-action]');
     if (el && ACTIONS[el.dataset.action]) ACTIONS[el.dataset.action](el);
   });
@@ -1045,7 +1162,11 @@
     if (fn) fn();
     if (ev.target.matches('input,select,textarea')) scheduleSave();
   });
+  document.addEventListener('change', (ev) => {
+    if (ev.target && ev.target.id === 'import-file') { importFile(ev.target.files && ev.target.files[0]); ev.target.value = ''; }
+  });
   document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && $('modal') && !$('modal').hidden) { closeModal(); return; }
     const tab = ev.target.closest('[role="tab"]');
     if (!tab) return;
     const tabs = qsa('[role="tab"]');
