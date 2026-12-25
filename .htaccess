@@ -1,10 +1,8 @@
 # Hydroponicalcs DAELMED - cPanel subdomain compatible headers & caching
 DirectoryIndex index.html
 
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteOptions InheritNone
-</IfModule>
+# Note: no mod_rewrite here. On LiteSpeed/cPanel subdomains, RewriteOptions InheritNone
+# can conflict with inherited parent rules and trigger 500 errors; this is a pure static site.
 
 <IfModule mod_mime.c>
   AddType font/woff2 .woff2

@@ -58,6 +58,21 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8765/';
   assert.strictEqual(await qrSvg.locator('[style]').count(), 0, 'inline style in QR SVG');
   await page.click('[data-action="modal-close"]');
 
+  // Live instrument strip, grouped tabs, status chips and gauges
+  assert.notStrictEqual((await page.textContent('#live-vol')).trim(), '\u2014', 'live reservoir empty');
+  assert.notStrictEqual((await page.textContent('#live-breaker')).trim(), '\u2014', 'live breaker empty');
+  assert.strictEqual(await page.locator('.tab-group').count(), 3, 'expected 3 tab groups');
+  assert.strictEqual(await page.locator('.tab-row[role="tablist"]').count(), 3, 'expected 3 tablists');
+
+  await page.click('#t-circuit');
+  assert.strictEqual(await page.locator('#circuit-chip').isVisible(), true, 'missing circuit status chip');
+  assert.strictEqual(await page.locator('#gauge-circuit').isVisible(), true, 'missing circuit gauge');
+  assert.ok(await page.locator('#gauge-circuit-fill').getAttribute('class').then((c) => /w-\d+/.test(c)), 'gauge width not quantized');
+
+  // Secondary tools live in a collapsible drawer
+  await page.click('#tool-drawer summary');
+  assert.strictEqual(await page.locator('#tool-drawer').getAttribute('open'), '', 'tool drawer did not open');
+
   // JSON export
   const [download] = await Promise.all([
     page.waitForEvent('download'),

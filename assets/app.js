@@ -180,6 +180,34 @@
       generic: () => 'يرجى التحقق من القيم المدخلة.'
     }
   };
+  const DESIGN_I18N = {
+    fr: {
+      chipPass: 'Marge OK', chipWarn: 'À surveiller', chipFail: 'Dépassement',
+      statusPass: 'Conforme', statusWarn: 'Alertes', statusFail: 'Hors seuil',
+      gaugeRes: 'Plantes / capacité réservoir', gaugeHumif: 'Charge déshumidificateur',
+      gaugeAir: 'Renouvellement d\'air', gaugeElec: 'Coût mensuel / budget',
+      gaugeCircuit: 'Charge sur le disjoncteur', gaugeCool: 'A/C installée / requise',
+      noteOk: 'Dans la plage recommandée', noteWarn: 'Proche de la limite', noteFail: 'Dépasse le seuil',
+      range: (min, max) => ` (plage autorisée : ${min} à ${max})`,
+      fixPositive: ' (saisissez une valeur > 0)', fixNonNegative: ' (saisissez une valeur ≥ 0)',
+      fixPercent: ' (saisissez une valeur entre 0 et 100)'
+    },
+    ar: {
+      chipPass: 'هامش آمن', chipWarn: 'يُراقَب', chipFail: 'تجاوز',
+      statusPass: 'مطابق', statusWarn: 'تحذيرات', statusFail: 'غير مطابق',
+      gaugeRes: 'النباتات / سعة الخزان', gaugeHumif: 'حمل مزيل الرطوبة',
+      gaugeAir: 'تجديد الهواء', gaugeElec: 'التكلفة الشهرية / الميزانية',
+      gaugeCircuit: 'الحمل على القاطع', gaugeCool: 'التكييف المركّب / المطلوب',
+      noteOk: 'ضمن المدى الموصى به', noteWarn: 'قريب من الحد', noteFail: 'يتجاوز الحد',
+      range: (min, max) => ` (المدى المسموح: ${min} إلى ${max})`,
+      fixPositive: ' (أدخل قيمة أكبر من 0)', fixNonNegative: ' (أدخل قيمة ≥ 0)',
+      fixPercent: ' (أدخل نسبة بين 0 و 100)'
+    }
+  };
+  const CHIP_MAP = {
+    wt: 'reservoir', humif: 'dehumidifier', air: 'ventilation', lum: 'lighting',
+    elec: 'tariff', circuit: 'circuit', btu: 'cooling', check: '__overall__'
+  };
   const FIELD_LABELS = HC.FIELD_LABELS;
 
   const SHEET_I18N = {
@@ -328,7 +356,18 @@
     }
     const f = FIELD_LABELS[lang][err.field] || err.field || '';
     const dict = ERR_I18N[lang];
-    box.textContent = (dict[err.code] || dict.generic)(f);
+    const d = DESIGN_I18N[lang];
+    const el = ids.map($).find(Boolean);
+    const min = el && el.getAttribute('min');
+    const max = el && el.getAttribute('max');
+    let hint = (min && max) ? d.range(min, max) : '';
+    if (!hint) {
+      const spec = HC.SCHEMA && HC.SCHEMA[err.field];
+      if (spec && spec.kind === 'percent') hint = d.fixPercent;
+      else if (spec && spec.kind === 'positive') hint = d.fixPositive;
+      else if (spec && spec.kind === 'non_negative') hint = d.fixNonNegative;
+    }
+    box.textContent = (dict[err.code] || dict.generic)(f) + hint;
     box.hidden = false;
     ids.forEach((id) => { const el = $(id); if (el) el.setAttribute('aria-invalid', 'true'); });
   }
@@ -363,7 +402,7 @@
     const resolved = resolveTheme(themePref);
     document.documentElement.setAttribute('data-theme', resolved);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', resolved === 'light' ? '#f4f8f6' : '#22c55e');
+    if (meta) meta.setAttribute('content', resolved === 'light' ? '#eef3f1' : '#0e141b');
     qsa('.theme-btn').forEach((b) => {
       const active = b.dataset.theme === themePref;
       b.classList.toggle('active', active);
@@ -487,6 +526,7 @@
     });
     // Re-render localized validation messages if visible
     if (LAST.humif) renderHumif(LAST.humif);
+    refreshIndicators();
     if (doRecalc) recalcAll();
   }
 
@@ -568,6 +608,97 @@
     reverseElec(); reverseCirc();
     recalcChecks();
     recalcSheet();
+    refreshIndicators();
+  }
+
+  /* ---------- Instrument indicators (live strip, status chips, gauges, compact hero) ---------- */
+  let heroCompact = false;
+  function updateHeroCompact() {
+    document.body.classList.toggle('compact-hero', heroCompact || (window.scrollY > 60));
+  }
+  function statusWord(status) {
+    return DESIGN_I18N[lang]['status' + status.charAt(0).toUpperCase() + status.slice(1)] || DESIGN_I18N[lang].statusWarn;
+  }
+  function noteWord(status) {
+    return DESIGN_I18N[lang]['note' + status.charAt(0).toUpperCase() + status.slice(1)] || DESIGN_I18N[lang].noteOk;
+  }
+  function setChip(key, status) {
+    const chip = $(key + '-chip');
+    if (!chip) return;
+    const d = DESIGN_I18N[lang];
+    const map = { pass: ['chipPass', 'chip-pass'], warn: ['chipWarn', 'chip-warn'], fail: ['chipFail', 'chip-fail'] };
+    const m = map[status];
+    if (!m) { chip.hidden = true; return; }
+    chip.hidden = false;
+    chip.className = 'status-chip ' + m[1];
+    setTxt(key + '-chip', d[m[0]]);
+  }
+  function setGauge(key, cfg) {
+    const g = $('gauge-' + key);
+    if (!g) return;
+    g.hidden = !cfg.visible;
+    if (!cfg.visible) return;
+    const status = cfg.status || 'pass';
+    setTxt('gauge-' + key + '-label', cfg.label || '');
+    setTxt('gauge-' + key + '-val', cfg.value || '');
+    setTxt('gauge-' + key + '-note', cfg.note || noteWord(status));
+    const fill = $('gauge-' + key + '-fill');
+    if (fill) fill.className = 'mini-gauge-fill ' + widthClass(cfg.pct || 0) + ' chip-' + status;
+  }
+  function refreshIndicators() {
+    const d = DESIGN_I18N[lang];
+    const comp = currentCompliance();
+    LAST.compliance = comp;
+    const wt = LAST.wt, air = LAST.air, circ = LAST.circuit, hum = LAST.humif, el = LAST.elec, btu = LAST.btu;
+    setTxt('live-vol', wt ? fmt(wt.primary, 0) : '\u2014');
+    setTxt('live-vol-unit', WT_LABELS[lang][unitSys].res);
+    setTxt('live-breaker', circ ? fmt(circ.breaker, 0) : '\u2014');
+    setTxt('live-air', air ? fmt(air.cfm, 0) : '\u2014');
+    setTxt('live-air-unit', AIR_LABELS[lang][unitSys].code);
+    const lst = $('live-status');
+    if (lst) {
+      lst.className = 'live-val mono-ltr chip-' + comp.status;
+      setTxt('live-status', statusWord(comp.status));
+    }
+    Object.entries(CHIP_MAP).forEach(([key, checkId]) => {
+      const ch = checkId === '__overall__' ? { status: comp.status } : comp.checks.find((c) => c.id === checkId);
+      setChip(key, ch ? ch.status : null);
+    });
+    if (wt) {
+      const pct = (num('hum-plants') / Math.max(1, wt.plantsMedium)) * 100;
+      setGauge('wt', { visible: true, pct, label: d.gaugeRes, value: fmt(pct, 0) + '%',
+        status: pct <= 100 ? 'pass' : pct <= 125 ? 'warn' : 'fail' });
+    } else setGauge('wt', { visible: false });
+    if (hum) {
+      const cap = hum.recommended ? ({ A70: 70, A95: 95, A130: 130, A210: 210, A320: 320 }[hum.recommended.id] || 320) : 320;
+      const units = hum.recommended ? Math.max(1, Math.ceil(hum.ratios[hum.recommended.id])) : Math.max(1, Math.ceil(hum.ratios.A320));
+      const pct = cap > 0 ? (hum.total / (cap * units)) * 100 : 0;
+      setGauge('humif', { visible: true, pct, label: d.gaugeHumif, value: fmt(Math.min(pct, 999), 0) + '%',
+        status: pct > 100 ? 'fail' : pct >= 85 ? 'warn' : 'pass' });
+    } else setGauge('humif', { visible: false });
+    if (air) {
+      const pct = air.freq > 0 ? (CFG.AIR_CHANGE_MIN / air.freq) * 100 : 0;
+      const status = air.freq <= CFG.AIR_CHANGE_MIN ? 'pass' : air.freq <= CFG.AIR_CHANGE_MIN * 1.6 ? 'warn' : 'fail';
+      setGauge('air', { visible: true, pct, label: d.gaugeAir, value: fmt(air.freq, 1) + ' min', status });
+    } else setGauge('air', { visible: false });
+    if (circ) {
+      const pct = circ.breaker > 0 ? (circ.amp100 / circ.breaker) * 100 : 0;
+      const status = pct <= 80 ? 'pass' : pct <= 90 ? 'warn' : 'fail';
+      setGauge('circuit', { visible: true, pct, label: d.gaugeCircuit, value: fmt(Math.min(pct, 999), 0) + '%', status,
+        note: status === 'fail' ? UI_I18N[lang].statusDanger : status === 'warn' ? UI_I18N[lang].statusWarn : UI_I18N[lang].statusSafe });
+    } else setGauge('circuit', { visible: false });
+    const budget = num('rev-budget');
+    if (el && budget > 0) {
+      const pct = (el.costMonth / budget) * 100;
+      setGauge('elec', { visible: true, pct, label: d.gaugeElec, value: fmt(el.costMonth, 2) + ' MAD',
+        status: pct <= 100 ? 'pass' : pct <= 120 ? 'warn' : 'fail' });
+    } else setGauge('elec', { visible: false });
+    const acBtu = num('chk-ac-btu');
+    if (btu && acBtu > 0) {
+      const pct = btu.btuAC > 0 ? (acBtu / btu.btuAC) * 100 : 0;
+      setGauge('btu', { visible: true, pct, label: d.gaugeCool, value: fmt(pct, 0) + '%',
+        status: pct >= 100 ? 'pass' : pct >= 90 ? 'warn' : 'fail' });
+    } else setGauge('btu', { visible: false });
   }
 
   /* ---------- Tabs ---------- */
@@ -592,7 +723,8 @@
     if (d) setTxt('hsub', d[lang] || d.fr);
     if (id === 'check') recalcChecks();
     if (id === 'sheet') recalcSheet();
-    if (opts.sync !== false) { syncUrlState(); scheduleSave(); }
+    refreshIndicators();
+    if (opts.sync !== false) { heroCompact = true; updateHeroCompact(); syncUrlState(); scheduleSave(); }
   }
 
   /* ---------- Helpers ---------- */
@@ -967,6 +1099,7 @@
     const t = SHEET_I18N[lang];
     const stamp = $('sheet-stamp');
     if (stamp) stamp.textContent = `${t.status[complianceStatus(sheet)]} · ${new Date().toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-MA')}`;
+    setTxt('sheet-print-date', new Date().toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-MA'));
     const grid = $('sheet-grid');
     if (!grid) return;
     const rows = {
@@ -1340,16 +1473,16 @@
   document.addEventListener('click', (ev) => {
     if (ev.target && ev.target.id === 'modal') { closeModal(); return; }
     const el = ev.target.closest('[data-action]');
-    if (el && ACTIONS[el.dataset.action]) ACTIONS[el.dataset.action](el);
+    if (el && ACTIONS[el.dataset.action]) { ACTIONS[el.dataset.action](el); refreshIndicators(); }
   });
   document.addEventListener('input', (ev) => {
     const fn = RECALC[ev.target.dataset.recalc];
-    if (fn) fn();
+    if (fn) { fn(); refreshIndicators(); }
     if (ev.target.matches('input,select,textarea')) scheduleSave();
   });
   document.addEventListener('change', (ev) => {
     const fn = RECALC[ev.target.dataset.recalc];
-    if (fn) fn();
+    if (fn) { fn(); refreshIndicators(); }
     if (ev.target.matches('input,select,textarea')) scheduleSave();
   });
   document.addEventListener('change', (ev) => {
@@ -1379,19 +1512,64 @@
   initTheme();
   setTxt('copy-year', String(new Date().getFullYear()));
   $('circ-devices').innerHTML = deviceRow(1);
-  // Copy buttons on each result card
-  qsa('.card-result').forEach((card) => {
-    const panel = card.closest('.section');
-    const key = panel ? panel.id.replace('s-', '').replace('watts', 'btu') : '';
-    if (!key) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn-copy';
-    btn.dataset.action = 'copy';
-    btn.dataset.copy = key;
-    btn.textContent = COPY_I18N[lang].label;
-    card.appendChild(btn);
-  });
+  // Status chips, compact gauges and copy buttons on each result card
+  function initResultCards() {
+    const gaugeKeys = ['wt', 'humif', 'air', 'elec', 'circuit', 'btu'];
+    qsa('.card-result').forEach((card) => {
+      const panel = card.closest('.section');
+      const key = panel ? panel.id.replace('s-', '').replace('watts', 'btu') : '';
+      if (!key) return;
+      const label = card.querySelector(':scope > .card-label');
+      if (label) {
+        const head = document.createElement('div');
+        head.className = 'card-result-head';
+        label.parentNode.insertBefore(head, label);
+        head.appendChild(label);
+        const chip = document.createElement('span');
+        chip.className = 'status-chip';
+        chip.id = key + '-chip';
+        chip.hidden = true;
+        head.appendChild(chip);
+      }
+      const unit = card.querySelector(':scope > .res-unit');
+      if (unit && gaugeKeys.includes(key)) {
+        const g = document.createElement('div');
+        g.className = 'mini-gauge';
+        g.id = 'gauge-' + key;
+        g.hidden = true;
+        const gh = document.createElement('div');
+        gh.className = 'mini-gauge-head';
+        const gl = document.createElement('span');
+        gl.id = 'gauge-' + key + '-label';
+        const gv = document.createElement('strong');
+        gv.id = 'gauge-' + key + '-val';
+        gv.className = 'mono-ltr';
+        gh.appendChild(gl); gh.appendChild(gv);
+        const track = document.createElement('div');
+        track.className = 'mini-gauge-track';
+        const fill = document.createElement('div');
+        fill.className = 'mini-gauge-fill w-0';
+        fill.id = 'gauge-' + key + '-fill';
+        track.appendChild(fill);
+        const note = document.createElement('div');
+        note.className = 'mini-gauge-note';
+        note.id = 'gauge-' + key + '-note';
+        g.appendChild(gh); g.appendChild(track); g.appendChild(note);
+        unit.parentNode.insertBefore(g, unit.nextSibling);
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-copy';
+      btn.dataset.action = 'copy';
+      btn.dataset.copy = key;
+      btn.textContent = COPY_I18N[lang].label;
+      card.appendChild(btn);
+    });
+    // Isolate numbers/units from RTL text flow
+    qsa('.res-val,.bk-val,.live-val,.model-val,.sheet-val').forEach((el) => el.classList.add('mono-ltr'));
+  }
+  initResultCards();
+  if (window.addEventListener) window.addEventListener('scroll', updateHeroCompact, { passive: true });
 
   const params = new URLSearchParams(window.location.search);
   if (canStore) { try { const se = localStorage.getItem(SAVE_KEY); if (se === '0') saveEnabled = false; } catch (_) {} }
@@ -1404,7 +1582,7 @@
   const qShare = params.get('s');
   if (qLang === 'ar' || qLang === 'fr') lang = qLang;
   if (qUnit === 'us' || qUnit === 'eu') unitSys = qUnit;
-  if (qTab && $('s-' + qTab)) currentTab = qTab;
+  if (qTab && $('s-' + qTab)) { currentTab = qTab; heroCompact = true; }
   if (qTheme === 'light' || qTheme === 'dark' || qTheme === 'auto') applyTheme(qTheme, false);
   const shared = decodeShare(qShare);
   if (shared && shared.values) applyValues(shared.values);
@@ -1420,6 +1598,7 @@
   setSaveEnabled(saveEnabled, false);
   refreshScenarioOptions();
   show(currentTab, { sync: false });
+  updateHeroCompact();
   recalcAll();
   syncUrlState();
   if (canStore && !params.toString()) {

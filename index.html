@@ -8,7 +8,7 @@
 <meta name="keywords" content="hydroponie Maroc, calculateur hydroponique, serre indoor Maroc, ventilation CFM serre, CO2 culture indoor, éclairage LED culture, agriculture contrôlée Maroc, DAELMED">
 <meta name="author" content="DAELMED SARL">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#22c55e">
+<meta name="theme-color" content="#0e141b">
 <link rel="canonical" href="https://app.daelmed.ma/">
 <link rel="alternate" hreflang="fr" href="https://app.daelmed.ma/?lang=fr">
 <link rel="alternate" hreflang="ar" href="https://app.daelmed.ma/?lang=ar">
@@ -101,6 +101,14 @@
     <div class="hero-badge" id="hbadge">Hydroponicalcs — Maroc</div>
     <h1 id="htitle">Calculateurs<br><em>Hydroponiques</em></h1>
     <p class="hero-sub" id="hsub">Outils de calcul professionnels pour la gestion de votre serre intérieure — éclairage, CO₂, électricité, humidité et plus.</p>
+    <span class="hero-note tl" data-fr="DAELMED® · INSTRUMENTS DE DIMENSIONNEMENT" data-ar="DAELMED® · أدوات التصميم الهندسي">DAELMED® · INSTRUMENTS DE DIMENSIONNEMENT</span>
+  </div>
+
+  <div class="live-strip" id="live-strip" role="group" aria-label="Lecture live du projet / قراءة حيّة للمشروع">
+    <div class="live-cell"><span class="live-label tl" data-fr="Réservoir" data-ar="الخزان">Réservoir</span><span class="live-val mono-ltr" id="live-vol">—</span><span class="live-unit" id="live-vol-unit">L</span></div>
+    <div class="live-cell"><span class="live-label tl" data-fr="Disjoncteur" data-ar="القاطع">Disjoncteur</span><span class="live-val mono-ltr" id="live-breaker">—</span><span class="live-unit">A</span></div>
+    <div class="live-cell"><span class="live-label tl" data-fr="Ventilation" data-ar="التهوية">Ventilation</span><span class="live-val mono-ltr" id="live-air">—</span><span class="live-unit" id="live-air-unit">CFM</span></div>
+    <div class="live-cell"><span class="live-label tl" data-fr="Conformité" data-ar="التوافق">Conformité</span><span class="live-val" id="live-status">—</span></div>
   </div>
 
   <div class="preset-bar" aria-label="Gabarits rapides / قوالب سريعة">
@@ -112,8 +120,17 @@
     <button type="button" class="preset-btn preset-btn-accent" data-action="morocco"><span class="tl" data-fr="🇲🇦 Maroc (220V / 0,90 MAD)" data-ar="🇲🇦 المغرب (220 فولت / 0.90 درهم)">🇲🇦 Maroc (220V / 0,90 MAD)</span></button>
   </div>
 
-  <div class="tool-bar" aria-label="Outils / أدوات">
-    <div class="tool-group">
+  <div class="tool-bar" role="group" aria-label="Outils principaux / الأدوات الرئيسية">
+    <div class="tool-group tool-group-actions">
+      <button type="button" class="preset-btn" data-action="share-link" id="btn-share-link"><span class="tl" data-fr="Copier le lien (avec valeurs)" data-ar="نسخ الرابط (مع القيم)">Copier le lien (avec valeurs)</span></button>
+      <button type="button" class="preset-btn" data-action="qr-link" id="btn-qr-link"><span class="tl" data-fr="QR du lien" data-ar="رمز QR للرابط">QR du lien</span></button>
+      <button type="button" class="preset-btn" data-action="print"><span class="tl" data-fr="Imprimer / PDF" data-ar="طباعة / PDF">Imprimer / PDF</span></button>
+    </div>
+  </div>
+
+  <details class="tool-drawer" id="tool-drawer">
+    <summary class="tl" data-fr="Scénarios, exports et options" data-ar="السيناريوهات والتصديرات والخيارات">Scénarios, exports et options</summary>
+    <div class="tool-drawer-body">
       <label class="tool-label tl" for="scenario-select" data-fr="Scénario" data-ar="سيناريو">Scénario</label>
       <select id="scenario-select" class="tool-select" aria-label="Scénario">
         <option value="A">A</option>
@@ -123,21 +140,17 @@
       <button type="button" class="preset-btn" data-action="scenario-save"><span class="tl" data-fr="Enregistrer" data-ar="حفظ">Enregistrer</span></button>
       <button type="button" class="preset-btn" data-action="scenario-load"><span class="tl" data-fr="Charger" data-ar="تحميل">Charger</span></button>
       <button type="button" class="preset-btn" data-action="scenario-rename"><span class="tl" data-fr="Renommer" data-ar="إعادة تسمية">Renommer</span></button>
-    </div>
-    <div class="tool-group tool-group-actions">
-      <button type="button" class="preset-btn" data-action="share-link" id="btn-share-link"><span class="tl" data-fr="Copier le lien (avec valeurs)" data-ar="نسخ الرابط (مع القيم)">Copier le lien (avec valeurs)</span></button>
-      <button type="button" class="preset-btn" data-action="qr-link" id="btn-qr-link"><span class="tl" data-fr="QR du lien" data-ar="رمز QR للرابط">QR du lien</span></button>
+      <span class="preset-sep" aria-hidden="true"></span>
       <button type="button" class="preset-btn" data-action="export-json"><span class="tl" data-fr="Exporter JSON" data-ar="تصدير JSON">Exporter JSON</span></button>
       <button type="button" class="preset-btn" data-action="export-csv"><span class="tl" data-fr="Exporter CSV" data-ar="تصدير CSV">Exporter CSV</span></button>
       <button type="button" class="preset-btn" data-action="import"><span class="tl" data-fr="Importer" data-ar="استيراد">Importer</span></button>
       <input type="file" id="import-file" accept=".json,.csv,application/json,text/csv" hidden>
-      <button type="button" class="preset-btn" data-action="print"><span class="tl" data-fr="Imprimer / PDF" data-ar="طباعة / PDF">Imprimer / PDF</span></button>
       <button type="button" class="preset-btn" data-action="toggle-save" id="btn-toggle-save" aria-pressed="true"><span class="tl" data-fr="Sauvegarde auto: ON" data-ar="حفظ تلقائي: تشغيل">Sauvegarde auto: ON</span></button>
       <button type="button" class="preset-btn" data-action="whatsnew" id="btn-whatsnew"><span class="tl" data-fr="Nouveautés 1.2" data-ar="ما الجديد 1.2">Nouveautés 1.2</span></button>
       <button type="button" class="preset-btn" data-action="faq" id="btn-faq"><span class="tl" data-fr="FAQ" data-ar="أسئلة شائعة">FAQ</span></button>
       <button type="button" class="preset-btn preset-btn-danger" data-action="clear-saved"><span class="tl" data-fr="Effacer données locales" data-ar="مسح البيانات المحلية">Effacer données locales</span></button>
     </div>
-  </div>
+  </details>
   <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
 
   <details class="advanced" id="advanced-panel">
@@ -156,18 +169,33 @@
     </div>
   </details>
 
-  <div class="tabs-wrap" role="tablist" aria-label="Calculateurs hydroponiques / الحاسبات">
+  <div class="tabs-wrap">
+    <div class="tab-group">
+      <div class="tab-group-label tl" data-fr="Capacité &amp; climat" data-ar="السعة والمناخ">Capacité &amp; climat</div>
+      <div class="tab-row" role="tablist" aria-label="Capacité et climat / السعة والمناخ">
     <button type="button" role="tab" class="tab active" id="t-wt" aria-selected=true aria-controls="s-wt" tabindex=0 data-action="tab" data-tab="wt"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span class="tl" data-fr="Réservoir" data-ar="الخزان">Réservoir</span></button>
     <button type="button" role="tab" class="tab" id="t-co2" aria-selected=false aria-controls="s-co2" tabindex=-1 data-action="tab" data-tab="co2"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20"/><path d="M15 2v2.789a4 4 0 0 0 .672 2.219l.656.984A4 4 0 0 1 17 10.212V20"/><path d="M7 20h10"/></svg></span><span class="tl" data-fr="CO₂" data-ar="ثاني أكسيد الكربون">CO₂</span></button>
     <button type="button" role="tab" class="tab" id="t-humif" aria-selected=false aria-controls="s-humif" tabindex=-1 data-action="tab" data-tab="humif"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6 10 4 14.5 4 17a8 8 0 0 0 16 0c0-2.5-2-7-8-15z"/></svg></span><span class="tl" data-fr="Déshumidificateur" data-ar="مزيل الرطوبة">Déshumidificateur</span></button>
     <button type="button" role="tab" class="tab" id="t-air" aria-selected=false aria-controls="s-air" tabindex=-1 data-action="tab" data-tab="air"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span><span class="tl" data-fr="Ventilation CFM" data-ar="تغيير الهواء">Ventilation CFM</span></button>
     <button type="button" role="tab" class="tab" id="t-sup" aria-selected=false aria-controls="s-sup" tabindex=-1 data-action="tab" data-tab="sup"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><span class="tl" data-fr="Surface Salle" data-ar="مساحة الغرفة">Surface Salle</span></button>
+      </div>
+    </div>
+    <div class="tab-group">
+      <div class="tab-group-label tl" data-fr="Éclairage &amp; électricité" data-ar="الإضاءة والكهرباء">Éclairage &amp; électricité</div>
+      <div class="tab-row" role="tablist" aria-label="Éclairage et électricité / الإضاءة والكهرباء">
     <button type="button" role="tab" class="tab" id="t-lum" aria-selected=false aria-controls="s-lum" tabindex=-1 data-action="tab" data-tab="lum"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><span class="tl" data-fr="Luminaire" data-ar="الإضاءة">Luminaire</span></button>
     <button type="button" role="tab" class="tab" id="t-elec" aria-selected=false aria-controls="s-elec" tabindex=-1 data-action="tab" data-tab="elec"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span class="tl" data-fr="Coût Électricité" data-ar="تكلفة الكهرباء">Coût Électricité</span></button>
     <button type="button" role="tab" class="tab" id="t-circuit" aria-selected=false aria-controls="s-circuit" tabindex=-1 data-action="tab" data-tab="circuit"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span><span class="tl" data-fr="Capacité Circuit" data-ar="سعة الدائرة">Capacité Circuit</span></button>
     <button type="button" role="tab" class="tab" id="t-watts" aria-selected=false aria-controls="s-watts" tabindex=-1 data-action="tab" data-tab="watts"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></span><span class="tl" data-fr="Watts → BTU" data-ar="واط إلى وحدة حرارية">Watts → BTU</span></button>
+      </div>
+    </div>
+    <div class="tab-group">
+      <div class="tab-group-label tl" data-fr="Vérification &amp; livraison" data-ar="الفحص والتسليم">Vérification &amp; livraison</div>
+      <div class="tab-row" role="tablist" aria-label="Vérification et livraison / الفحص والتسليم">
     <button type="button" role="tab" class="tab" id="t-check" aria-selected=false aria-controls="s-check" tabindex=-1 data-action="tab" data-tab="check"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tl" data-fr="Conformité" data-ar="فحص التوافق">Conformité</span></button>
     <button type="button" role="tab" class="tab" id="t-sheet" aria-selected=false aria-controls="s-sheet" tabindex=-1 data-action="tab" data-tab="sheet"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg></span><span class="tl" data-fr="Fiche Projet" data-ar="ملف المشروع">Fiche Projet</span></button>
+      </div>
+    </div>
   </div>
 
   <!-- ============================
@@ -769,6 +797,13 @@
        11. FICHE PROJET UNIFIÉE
   ============================= -->
   <div role="tabpanel" class="section" id="s-sheet" aria-labelledby="t-sheet" aria-hidden="true" hidden>
+    <div class="sheet-print-head" aria-hidden="true">
+      <img src="assets/logo-bk.png" alt="" width="242" height="49">
+      <div class="sheet-print-meta">
+        <div class="tl" data-fr="FICHE TECHNIQUE PROJET" data-ar="ملف المشروع التقني">FICHE TECHNIQUE PROJET</div>
+        <div id="sheet-print-date"></div>
+      </div>
+    </div>
     <div class="sheet-header">
       <img src="assets/logo-bk.png" alt="DAELMED" class="sheet-logo-light" width="242" height="49">
       <img src="assets/logo-wt.png" alt="DAELMED" class="sheet-logo-dark" width="242" height="49">
@@ -784,6 +819,10 @@
     </div>
     <div class="sheet-grid" id="sheet-grid"></div>
     <p class="sheet-foot tl" data-fr="Document généré localement · © DAELMED SARL · Valeurs indicatives à valider avant installation." data-ar="وثيقة تُولّد محلياً · © DAELMED SARL · قيم استرشادية تُعتمد قبل التركيب.">Document généré localement · © DAELMED SARL.</p>
+    <div class="sheet-signoff">
+      <div><span class="tl" data-fr="Préparé par / Scénario" data-ar="أُعدّ بواسطة / السيناريو">Préparé par / Scénario</span><span class="sign-line"></span></div>
+      <div><span class="tl" data-fr="Validation technique DAELMED" data-ar="اعتماد تقني DAELMED">Validation technique DAELMED</span><span class="sign-line"></span></div>
+    </div>
   </div>
 
 </div><!-- /container -->
