@@ -22,20 +22,24 @@ jobs:
       - name: Static checks (HTML/JS/i18n/assets/security/version)
         run: node scripts/check_static.js
       - name: Install browser test tools (outside repo)
-        run: npm install --prefix "$RUNNER_TEMP/hc-tools" --no-save playwright@1.56 lighthouse@12
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq chromium
+          npm install --prefix "$RUNNER_TEMP/hc-tools" --no-save playwright-core@1.66 lighthouse@12
       - name: Playwright DOM / i18n / CSP smoke
         env:
-          NODE_PATH: ${{ runner.temp }}/hc-tools/node_modules
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/hc-tools/node_modules/playwright-core
+          CHROME_PATH: /usr/bin/chromium
         run: |
           node scripts/serve.js &
           SERVER_PID=$!
           trap 'kill $SERVER_PID' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.3; done
-          "$RUNNER_TEMP/hc-tools/node_modules/.bin/playwright" install chromium
           node scripts/e2e.js
       - name: Lighthouse quality gate (FR/AR × dark/light)
         env:
           LH_BIN: ${{ runner.temp }}/hc-tools/node_modules/.bin/lighthouse
+          CHROME_PATH: /usr/bin/chromium
         run: |
           node scripts/serve.js &
           SERVER_PID=$!
