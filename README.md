@@ -1,110 +1,195 @@
 # Hydroponicalcs by DAELMED®
 
-[Français](#français) | [العربية](#العربية)
-
 [![CI](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml)
 [![Deploy](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml)
 
-Live: https://daelmed.github.io/hydroponicalcs/ · Production: https://app.daelmed.ma/
+`v1.1.0` · `Vanilla HTML/CSS/JS` · `Zéro dépendance` · `FR / AR (RTL)` · `PWA hors-ligne` · `Lighthouse 100/100/100`
+
+**Production :** https://app.daelmed.ma/ · **Aperçu :** https://daelmed.github.io/hydroponicalcs/
+
+[Français](#français) · [العربية](#العربية) · [Changelog](CHANGELOG.md) · [Contribuer](CONTRIBUTING.md) · [Sécurité](SECURITY.md)
 
 ---
 
 ## Français
 
-**Hydroponicalcs** est une application web statique (HTML/CSS/JavaScript pur, **sans dépendance, sans build, sans backend**) éditée par **DAELMED SARL** (Maroc 🇲🇦). Elle regroupe 9 calculateurs professionnels pour dimensionner une serre hydroponique / indoor.
+**Hydroponicalcs** est une suite de **9 calculateurs d'ingénierie** pour le dimensionnement d'une serre hydroponique / indoor, éditée par **DAELMED SARL** (Maroc 🇲🇦). L'application est **100 % statique** : aucun framework, aucun build, aucun backend, aucun cookie ni traceur. Elle fonctionne hors-ligne après le premier chargement (PWA) et stocke les préférences uniquement sur l'appareil de l'utilisateur.
+
+### Démarrage rapide
+
+```bash
+git clone https://github.com/DAELMED/hydroponicalcs.git
+cd hydroponicalcs
+python -m http.server 8000
+# http://localhost:8000/?lang=fr
+# http://localhost:8000/?lang=ar&tab=elec&unit=eu&theme=light
+```
+
+Paramètres d'URL pris en charge : `lang` (`fr`/`ar`), `tab` (`wt`, `co2`, `humif`, `air`, `sup`, `lum`, `elec`, `circ`, `btu`), `unit` (`us`/`eu`), `theme` (`dark`/`light`/`auto`) et `s` (valeurs encodées d'un lien partagé).
+
+### Les 9 calculateurs
 
 | # | Calculateur | Formule / constante | Sortie |
 |---|---|---|---|
-| 1 | Volume de Réservoir | US: `L×l×h (po³) ÷ 231 = gal` · EU: `L×l×h (cm³) ÷ 1000 = L` · `1 gal = 3.785411784 L` | Volume + estimation plantes (0.5 / 1.5 / 2.5 gal) |
+| 1 | Volume de Réservoir | US : `L×l×h (po³) ÷ 231 = gal` · EU : `L×l×h (cm³) ÷ 1000 = L` · `1 gal = 3,785411784 L` | Volume + estimation plantes (0,5 / 1,5 / 2,5 gal) |
 | 2 | CO₂ | `Heures = (lbs × 21 548 BTU/lb) ÷ BTU/h` | Heures, jours, kBTU |
-| 3 | Déshumidificateur | `pintes = (Eau×plantes×1.75975) × (1-runoff) × (1-HVAC) × sweat` | pintes/j + modèle recommandé (A70..A320) |
-| 4 | Ventilation CFM | US: `CFM = Volume(ft³) / 5 min` · EU: `m³/h = (Volume(m³)/5)×60` (+25% gaine, +50% filtre) | CFM/m³/h |
+| 3 | Déshumidificateur | `pintes = (Eau×plantes×1,75975) × (1-runoff) × (1-HVAC) × sweat` | pintes/j + modèle recommandé (A70…A320) |
+| 4 | Ventilation CFM | US : `CFM = Volume(ft³) ÷ 5 min` · EU : `m³/h = (Volume(m³)/5)×60` (+25 % gaine, +50 % filtre) | CFM / m³/h |
 | 5 | Surface Salle | `Aire = L×l`, `Volume = L×l×h`, `Murs+sol = 2(L+l)h + L×l` | m²/pi², m³/pi³ |
-| 6 | Couverture Luminaire | `30 W/ft²` minimum, `50 W/ft²` optimal (entrée po/pi/m convertie en ft²) | nb luminaires 315–1000W |
-| 7 | Coût Électricité | `kWh = W×h×j×n / 1000` · `Coût = kWh × tarif` (défaut 0.0901 MAD/kWh) | jour / mois / an |
-| 8 | Capacité Circuit | `A = W/V` · `min = ceil(A×1.25)` (règle 80%) · calibre = taille standard IEC/NFPA suivante | disjoncteur recommandé |
-| 9 | Watts → BTU/h | `BTU/h = W × 3.412141633` · `tonne = BTU/12 000` · `A/C = 125%` | BTU, kW, kJ/h, tonnes |
+| 6 | Couverture Luminaire | `30 W/pi²` minimum, `50 W/pi²` optimal (entrées po/pi/m converties en pi²) | nb luminaires 315–1000 W |
+| 7 | Coût Électricité | `kWh = W×h×j×n ÷ 1000` · `Coût = kWh × tarif` (0,0901 MAD/kWh par défaut · préréglage Maroc 0,90 MAD/kWh) | jour / mois / an + graphique |
+| 8 | Capacité Circuit | `A = W/V` · `min = ceil(A×1,25)` (règle 80 %) · calibre = taille standard IEC/NFPA suivante | disjoncteur + jauge de charge |
+| 9 | Watts → BTU/h | `BTU/h = W × 3,412141633` · `tonne = BTU ÷ 12 000` · `A/C = 125 %` | BTU, kW, kJ/h, tonnes |
 
-**Fonctionnalités** : FR/AR (RTL) · US/EU · calcul en direct · validation des entrées (FR/AR) · thème Jour/Nuit/Auto mémorisé · état partageable par URL (lien avec valeurs encodées) · préréglage Maroc (220 V / tarif ONEE ajustable / EU) · 3 scénarios locaux A/B/C (enregistrer, charger, renommer) · désactivation de la sauvegarde auto et effacement des données locales · impression / PDF · jauges de charge (circuit 80 %, déshumidificateur) · graphiques de données (coût électricité, capacité vs charge des modèles, charge du circuit) · recommandation de modèle déshumidificateur · copie du résultat · 3 gabarits rapides · onglets fixes sur mobile + clavier numérique · PWA hors-ligne (service worker) · polices auto-hébergées · accessible (Lighthouse 100/100/100) · sans cookie/traceur.
+### Fonctionnalités clés
 
-### Structure
+- **Bilingue & bidi** : FR/AR avec RTL complet, US/EU, calcul en direct et validation des entrées traduite.
+- **Expérience utilisateur** : thème Jour/Nuit/Auto (`prefers-color-scheme`) mémorisé, état synchronisé dans l'URL, lien de partage incluant les valeurs saisies (`s`), copie du résultat, 3 gabarits rapides, préréglage **Maroc** (220 V / tarif ONEE ajustable / EU).
+- **Productivité** : 3 scénarios locaux A/B/C (enregistrer / charger / renommer), sauvegarde auto désactivable, effacement complet des données locales, impression / PDF.
+- **Visualisation** : jauges (circuit 80 %, capacité déshumidificateur) et graphiques de barres sans dépendance (coût électrique, modèles A70–A320 vs charge, courant/calibre du circuit).
+- **Mobile & accessibilité** : onglets fixes, `inputmode="decimal"`, contrastes conformes, **Lighthouse 100/100/100** (Accessibilité / Bonnes pratiques / SEO).
+- **Confidentialité** : aucun cookie, aucune donnée envoyée à un serveur ; tout reste dans `localStorage` de l'appareil.
+
+### Architecture
 
 ```text
 hydroponicalcs/
-├── index.html
-├── manifest.webmanifest
-├── sw.js
-├── _headers                        # en-têtes sécurité (Netlify/Cloudflare Pages)
-├── robots.txt  sitemap.xml  LICENSE
+├── index.html                      # markup + i18n + CSP <meta>
+├── manifest.webmanifest            # PWA
+├── sw.js                           # service worker (cache versionné)
+├── .htaccess                       # en-têtes Apache/cPanel (déploiement cPanel)
+├── _headers                        # référence des en-têtes (Netlify/Cloudflare Pages)
+├── robots.txt · sitemap.xml
 ├── assets/
-│   ├── styles.css
-│   ├── calculators.js              # logique pure (testée, UMD)
-│   ├── app.js                      # UI + i18n + validation
-│   ├── fonts/                      # polices auto-hébergées (woff2)
-│   ├── icons/                      # PWA icons
-│   └── logo.jpg favicon.png og-image.png
+│   ├── calculators.js              # noyau de calcul pur (UMD : navigateur + Node)
+│   ├── app.js                      # UI, i18n, thème, URL, validation, scénarios, graphiques
+│   ├── styles.css                  # thèmes jour/nuit, responsive, impression, barres CSP-safe
+│   ├── logo-wt.png / logo-bk.png   # logo DAELMED (mode sombre / clair)
+│   ├── favicon.png · og-image.png
+│   ├── fonts/                      # polices woff2 auto-hébergées
+│   └── icons/                      # icônes PWA 192 / 512
 ├── tests/calculators.test.js       # tests unitaires (node:test)
-├── scripts/check_static.js         # garde-fous HTML/JS/i18n/assets
+├── scripts/check_static.js         # garde-fous : ids, i18n, CSP, assets requis
 └── .github/workflows/{ci,deploy}.yml
 ```
 
-### Lancer localement
+Séparation stricte : `assets/calculators.js` est la **source de vérité** des formules (testée en Node), `assets/app.js` ne fait que brancher l'UI. Tout style dynamique passe par des classes CSS quantifiées (`.w-*`, `.m-*`) afin de respecter `style-src 'self'` sans `unsafe-inline`.
+
+### Qualité & vérification
 
 ```bash
-python -m http.server 8000
-# http://localhost:8000/?lang=fr  ou  ?lang=ar
+node --test tests/calculators.test.js   # 11 tests de calcul
+node scripts/check_static.js            # 25 fichiers requis, 138 ids, 0 anomalie
+node --check assets/app.js && node --check assets/calculators.js
 ```
 
-### Tests
+La CI (`test`) bloque toute fusion si un test échoue ; `main` est protégée (pas de force-push, check `test` obligatoire).
 
-```bash
-node --test tests/calculators.test.js
-node scripts/check_static.js
-```
+### Déploiement
 
-### Déploiement & sécurité
+**GitHub Pages** : chaque push sur `main` déclenche `deploy.yml`. La branche de travail `ui-theme-share` est proposée via PR #1.
 
-- `deploy.yml` publie sur **GitHub Pages** à chaque push sur `main`.
-- Pour `https://app.daelmed.ma/` : déployer le contenu du repo et appliquer les en-têtes de `_headers` au niveau serveur (HSTS, `Content-Security-Policy` avec `frame-ancestors 'none'`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control`). `frame-ancestors` ne fonctionne pas via une balise `<meta>`.
+**cPanel / `app.daelmed.ma` (sous-domaine)** :
+1. Déployer le contenu de `hydroponicalcs-cpanel.zip` (ou `git archive`) dans la racine du sous-domaine.
+2. Conserver `.htaccess` (**Show Hidden Files** activé dans File Manager) ; il applique les en-têtes de sécurité, le cache et `RewriteOptions InheritNone`.
+3. Si la racine du sous-domaine est **dans `public_html/`**, le `.htaccess` du site principal (`daelmed.ma`, Laravel) est hérité : isoler le document root dans un dossier hors `public_html/` ou conserver `RewriteOptions InheritNone`.
+4. Droits : fichiers `644`, dossiers `755`, propriétaire = utilisateur cPanel. Incrémenter `CACHE` dans `sw.js` à chaque release, puis `Ctrl+Shift+R` une fois.
+5. `frame-ancestors 'none'` ne peut pas être appliqué via `<meta>` : il doit l'être par le serveur (`.htaccess` / `_headers`).
 
-> ⚠️ Les résultats sont des estimations d'ingénierie. Toute installation électrique/gaz doit être validée par un professionnel agréé.
+> ⚠️ Les résultats sont des **estimations d'ingénierie**. Toute installation électrique ou gaz doit être validée par un professionnel agréé.
 
 ---
 
 ## العربية
 
-**هيدروبونيكالكس DAELMED®** تطبيق ويب ثابت (HTML/CSS/JavaScript صرف، **بدون مكتبات أو بناء أو خادم**) من إنتاج **DAELMED SARL** (المغرب 🇲🇦). يضم 9 حاسبات لتصميم غرفة زراعة مائية.
+**هيدروبونيكالكس DAELMED®** مجموعة من **9 حاسبات هندسية** لتصميم وتحديد أبعاد غرفة زراعة مائية (Hydroponics / Indoor)، من إنتاج **شركة دالميد ذ.م.م — المغرب 🇲🇦**. التطبيق **ثابت بالكامل**: بلا مكتبات، بلا بناء، بلا خادم، وبلا ملفات تتبع أو cookies. يعمل دون اتصال بعد أول تحميل (PWA)، وتبقى التفضيلات محفوظة محلياً على جهاز المستخدم فقط.
+
+### التشغيل السريع
+
+```bash
+git clone https://github.com/DAELMED/hydroponicalcs.git
+cd hydroponicalcs
+python -m http.server 8000
+# http://localhost:8000/?lang=ar
+# http://localhost:8000/?lang=fr&tab=elec&unit=eu&theme=light
+```
+
+معاملات الرابط المدعومة: `lang` (`fr`/`ar`)، `tab` (`wt`, `co2`, `humif`, `air`, `sup`, `lum`, `elec`, `circ`, `btu`)، `unit` (`us`/`eu`)، `theme` (`dark`/`light`/`auto`)، و`s` (القيم المشفّرة لرابط المشاركة).
+
+### الحاسبات التسع
 
 | # | الحاسبة | الصيغة / الثابت | المخرج |
 |---|---|---|---|
-| 1 | حجم الخزان | US: `L×W×H (in³) ÷ 231 = gal` · EU: `سم³ ÷ 1000 = لتر` · `1 gal = 3.785411784 L` | الحجم + تقدير النباتات |
+| 1 | حجم الخزان | US: `ط×ع×ر (بوصة³) ÷ 231 = غالون` · EU: `سم³ ÷ 1000 = لتر` · `1 غالون = 3.785411784 لتر` | الحجم + تقدير النباتات |
 | 2 | CO₂ | `الساعات = (lb × 21548 BTU/lb) ÷ BTU/h` | ساعات، أيام، kBTU |
 | 3 | مزيل الرطوبة | `باينت = (ماء×نباتات×1.75975) × (1-runoff) × (1-HVAC) × sweat` | باينت/يوم + الطراز الموصى به |
-| 4 | التهوية | US: `CFM = قدم³ / 5` · EU: `m³/h = (m³/5)×60` (+25% قناة، +50% فلتر) | CFM/m³/h |
+| 4 | التهوية | US: `CFM = قدم³ ÷ 5` · EU: `m³/h = (m³/5)×60` (+25% قناة، +50% فلتر) | CFM / m³/h |
 | 5 | مساحة الغرفة | `المساحة = الطول×العرض`، `الحجم = الطول×العرض×الارتفاع` | m²/ft², m³/ft³ |
 | 6 | تغطية الإضاءة | `30 W/ft²` أدنى، `50 W/ft²` أمثل (يُحوَّل المتر إلى قدم²) | عدد المصابيح 315–1000W |
-| 7 | تكلفة الكهرباء | `kWh = W×h×j×n / 1000` · `التكلفة = kWh × التعرفة` (0.0901 درهم/kWh) | يوم/شهر/سنة |
-| 8 | سعة الدائرة | `A = W/V` · `الأدنى = ceil(A×1.25)` (قاعدة 80%) · قاطع قياسي IEC/NFPA | القاطع الموصى به |
-| 9 | واط → BTU | `BTU/h = W × 3.412141633` · `طن تبريد = BTU/12000` · `مكيّف = 125%` | BTU, kW, kJ/h |
+| 7 | تكلفة الكهرباء | `kWh = W×h×j×n ÷ 1000` · `التكلفة = kWh × التعرفة` (0.0901 درهم/kWh افتراضياً · إعداد المغرب 0.90 درهم) | يوم/شهر/سنة + رسم بياني |
+| 8 | سعة الدائرة | `A = W/V` · `الأدنى = ceil(A×1.25)` (قاعدة 80%) · قاطع قياسي IEC/NFPA | القاطع الموصى به + مؤشر الحمل |
+| 9 | واط → BTU | `BTU/h = W × 3.412141633` · `طن تبريد = BTU ÷ 12000` · `مكيّف = 125%` | BTU, kW, kJ/h, أطنان |
 
-**المزايا**: فرنسية/عربية (RTL) · US/EU · حساب فوري · تحقق من المدخلات · وضع نهار/ليل/تلقائي محفوظ · رابط مشاركة يتضمن القيم المدخلة · إعداد المغرب (220 فولت / تعرفة ONEE قابلة للتعديل / EU) · 3 سيناريوهات محلية A/B/C (حفظ، استرجاع، إعادة تسمية) · إيقاف الحفظ التلقائي ومسح البيانات المحلية · طباعة / PDF · مؤشرات الحمل (الدائرة 80%، مزيل الرطوبة) · رسوم بيانات (تكلفة الكهرباء، سعة الموديلات مقابل الحمل، حمل الدائرة) · توصية بمزيل الرطوبة · نسخ النتيجة · 3 قوالب جاهزة · تبويبات ثابتة على الهاتف ولوحة أرقام · يعمل دون اتصال (PWA) · خطوط محلية · إتاحة وصول 100/100/100 · بلا تتبع.
+### أبرز المزايا
 
-### التشغيل والاختبار
+- **ثنائية اللغة واتجاه RTL** كامل: فرنسية/عربية، US/EU، حساب فوري، وتحقق من المدخلات بلغة المستخدم.
+- **تجربة استخدام**: وضع نهار/ليل/تلقائي محفوظ، مزامنة الحالة مع الرابط، مشاركة رابط تتضمن القيم المدخلة، نسخ النتيجة، 3 قوالب سريعة، وإعداد **المغرب** (220 فولت / تعرفة ONEE قابلة للتعديل / EU).
+- **الإنتاجية**: 3 سيناريوهات محلية A/B/C (حفظ/استرجاع/إعادة تسمية)، إيقاف الحفظ التلقائي، مسح البيانات المحلية، وطباعة / PDF.
+- **العرض المرئي**: مؤشرات حمل (الدائرة 80%، سعة مزيل الرطوبة) ورسوم بيانية بدون أي مكتبة (تكلفة الكهرباء، الطرازات A70–A320 مقابل الحمل، تيار/قاطع الدائرة).
+- **الهاتف والإتاحة**: تبويبات ثابتة، لوحة أرقام `inputmode="decimal"`، تباين مطابق، و**Lighthouse 100/100/100**.
+- **الخصوصية**: بلا cookies ولا إرسال بيانات لأي خادم؛ كل شيء داخل `localStorage` على جهاز المستخدم.
 
-```bash
-python -m http.server 8000   # http://localhost:8000/?lang=ar
-node --test tests/calculators.test.js
-node scripts/check_static.js
+### البنية
+
+```text
+hydroponicalcs/
+├── index.html                      # البنية + الترجمة + CSP
+├── manifest.webmanifest            # PWA
+├── sw.js                           # عامل الخدمة (نسخة كاش مُرقّمة)
+├── .htaccess                       # ترويسات Apache/cPanel
+├── _headers                        # مرجع الترويسات لـ Netlify/Cloudflare Pages
+├── robots.txt · sitemap.xml
+├── assets/
+│   ├── calculators.js              # نواة الحساب الصرفة (UMD: متصفح + Node)
+│   ├── app.js                      # الواجهة، الترجمة، الثيم، الرابط، السيناريوهات، الرسوم
+│   ├── styles.css                  # الثيمات، التجاوب، الطباعة، الأعمدة المتوافقة مع CSP
+│   ├── logo-wt.png / logo-bk.png   # شعار DAELMED (الوضع الداكن / الفاتح)
+│   ├── favicon.png · og-image.png
+│   ├── fonts/                      # خطوط woff2 محلية
+│   └── icons/                      # أيقونات PWA 192 / 512
+├── tests/calculators.test.js       # اختبارات الوحدة (node:test)
+├── scripts/check_static.js         # فحص المعرّفات/الترجمة/CSP/الملفات
+└── .github/workflows/{ci,deploy}.yml
 ```
 
-### النشر والأمان
-ينشر `deploy.yml` إلى GitHub Pages عند الدفع إلى `main`. للنشر على `https://app.daelmed.ma/` طبّق ترويسات `_headers` على مستوى الخادم (HSTS، CSP مع `frame-ancestors 'none'`، X-Content-Type-Options، Referrer-Policy، Permissions-Policy، Cache-Control).
+فصل صارم: `assets/calculators.js` هو **المرجع الوحيد للصيغ** (مُختبر في Node)، و`assets/app.js` يربط الواجهة فقط. كل تنسيق ديناميكي يتم عبر أصناف CSS كمّية (`.w-*`، `.m-*`) لاحترام `style-src 'self'` دون `unsafe-inline`.
 
-> ⚠️ النتائج تقديرات هندسية؛ يجب أن يُراجع التركيب الكهربائي/الغازي تقني معتمد.
+### الفحص والجودة
+
+```bash
+node --test tests/calculators.test.js   # 11 اختباراً للحسابات
+node scripts/check_static.js            # 25 ملفاً مطلوباً، 138 معرّفاً، 0 مشكلة
+node --check assets/app.js && node --check assets/calculators.js
+```
+
+فحص `test` في CI يمنع الدمج عند أي فشل، والفرع `main` محمي (لا force-push، إجبار فحص `test`).
+
+### النشر
+
+**GitHub Pages**: كل دفع إلى `main` يشغّل `deploy.yml`. التحديثات الأخيرة معروضة في PR #1 من الفرع `ui-theme-share`.
+
+**cPanel / `app.daelmed.ma` (نطاق فرعي)**:
+1. ارفع محتويات `hydroponicalcs-cpanel.zip` إلى جذر النطاق الفرعي.
+2. احتفظ بملف `.htaccess` (فعّل **Show Hidden Files** في File Manager)؛ يطبّق ترويسات الأمان والتخزين المؤقت و`RewriteOptions InheritNone`.
+3. إذا كان جذر النطاق الفرعي **داخل `public_html/`**، فقد يَرِث `.htaccess` الخاص بالموقع الرئيسي (`daelmed.ma` / Laravel)؛ افصل الـ Document Root إلى مجلد خارج `public_html/` أو حافظ على `RewriteOptions InheritNone`.
+4. الصلاحيات: الملفات `644` والمجلدات `755` بمالك مستخدم cPanel. عند كل إصدار ارفع `CACHE` في `sw.js` ثم اعمل `Ctrl+Shift+R` مرة واحدة.
+5. لا يمكن تفعيل `frame-ancestors 'none'` عبر `<meta>`؛ يجب تطبيقه على مستوى الخادم (`.htaccess` / `_headers`).
+
+> ⚠️ النتائج **تقديرات هندسية**؛ يجب مراجعة أي تركيب كهربائي أو غازي من قِبل تقني معتمد.
 
 ---
 
-## Contributing / Security
-- [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+## Contributing / Security / License
+[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [LICENSE](LICENSE)
 
 © 2026 DAELMED SARL — Morocco. All rights reserved.
