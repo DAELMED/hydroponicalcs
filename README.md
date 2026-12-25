@@ -3,7 +3,7 @@
 [![CI](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml)
 [![Deploy](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml)
 
-`v1.1.0` · `Vanilla HTML/CSS/JS` · `Zéro dépendance` · `FR / AR (RTL)` · `PWA hors-ligne` · `Lighthouse 100/100/100`
+`v1.2.0` · `Vanilla HTML/CSS/JS` · `Zéro dépendance` · `FR / AR (RTL)` · `PWA hors-ligne` · `Lighthouse 100/100/100`
 
 **Production :** https://app.daelmed.ma/ · **Aperçu :** https://daelmed.github.io/hydroponicalcs/
 
@@ -25,7 +25,7 @@ python -m http.server 8000
 # http://localhost:8000/?lang=ar&tab=elec&unit=eu&theme=light
 ```
 
-Paramètres d'URL pris en charge : `lang` (`fr`/`ar`), `tab` (`wt`, `co2`, `humif`, `air`, `sup`, `lum`, `elec`, `circ`, `btu`), `unit` (`us`/`eu`), `theme` (`dark`/`light`/`auto`) et `s` (valeurs encodées d'un lien partagé).
+Paramètres d'URL pris en charge : `lang` (`fr`/`ar`), `tab` (`wt`, `co2`, `humif`, `air`, `sup`, `lum`, `elec`, `circuit`, `watts`, `check`, `sheet`), `unit` (`us`/`eu`), `theme` (`dark`/`light`/`auto`) et `s` (valeurs encodées d'un lien partagé).
 
 ### Les 9 calculateurs
 
@@ -48,6 +48,7 @@ Paramètres d'URL pris en charge : `lang` (`fr`/`ar`), `tab` (`wt`, `co2`, `humi
 - **Productivité** : 3 scénarios locaux A/B/C (enregistrer / charger / renommer), sauvegarde auto désactivable, effacement complet des données locales, impression / PDF.
 - **Visualisation** : jauges (circuit 80 %, capacité déshumidificateur) et graphiques de barres sans dépendance (coût électrique, modèles A70–A320 vs charge, courant/calibre du circuit).
 - **Mobile & accessibilité** : onglets fixes, `inputmode="decimal"`, contrastes conformes, **Lighthouse 100/100/100** (Accessibilité / Bonnes pratiques / SEO).
+- **Version 1.2** : **Fiche Projet** imprimable/copiable réunissant les 9 calculateurs, **contrôles de conformité** (IEC 60364-5-52, NFPA 70 210.20(A), ONEE, DAELMED A70–A320), export/import **JSON/CSV**, **QR code** local pour le lien de partage, **paramètres avancés** (constantes ajustables + réinitialisation), **calculs inverses** (budget → lampes, disjoncteur → watts), aide contextuelle « ? », FAQ et lien de conseil/devis vers `https://daelmed.ma/`.
 - **Confidentialité** : aucun cookie, aucune donnée envoyée à un serveur ; tout reste dans `localStorage` de l'appareil.
 
 ### Architecture
@@ -61,16 +62,20 @@ hydroponicalcs/
 ├── _headers                        # référence des en-têtes (Netlify/Cloudflare Pages)
 ├── robots.txt · sitemap.xml
 ├── assets/
-│   ├── calculators.js              # noyau de calcul pur (UMD : navigateur + Node)
-│   ├── app.js                      # UI, i18n, thème, URL, validation, scénarios, graphiques
+│   ├── calculators.js              # noyau de calcul pur + SCHEMA + conformité + fiche projet (UMD)
+│   ├── qr.js                       # encodeur QR modèle 2 sans dépendance + SVG CSP-safe
+│   ├── app.js                      # UI, i18n, thème, URL, scénarios, graphiques, export/import
 │   ├── styles.css                  # thèmes jour/nuit, responsive, impression, barres CSP-safe
-│   ├── logo-wt.png / logo-bk.png   # logo DAELMED (mode sombre / clair)
+│   ├── logo-wt.png / logo-bk.png   # logo DAELMED officiel (mode sombre / clair)
 │   ├── favicon.png · og-image.png
 │   ├── fonts/                      # polices woff2 auto-hébergées
 │   └── icons/                      # icônes PWA 192 / 512
-├── tests/calculators.test.js       # tests unitaires (node:test)
-├── scripts/check_static.js         # garde-fous : ids, i18n, CSP, assets requis
-└── .github/workflows/{ci,deploy}.yml
+├── tests/{calculators,qr,property}.test.js  # tests unitaires, QR & property-based (node:test)
+├── scripts/
+│   ├── check_static.js             # garde-fous : ids, i18n, CSP, assets, version
+│   ├── serve.js · e2e.js           # serveur local + smoke test Playwright
+│   └── lighthouse-budget.js        # budget 100/100/100 FR/AR × sombre/clair
+└── .github/workflows/{ci,deploy,release}.yml
 ```
 
 Séparation stricte : `assets/calculators.js` est la **source de vérité** des formules (testée en Node), `assets/app.js` ne fait que brancher l'UI. Tout style dynamique passe par des classes CSS quantifiées (`.w-*`, `.m-*`) afin de respecter `style-src 'self'` sans `unsafe-inline`.
@@ -78,16 +83,16 @@ Séparation stricte : `assets/calculators.js` est la **source de vérité** des 
 ### Qualité & vérification
 
 ```bash
-node --test tests/calculators.test.js   # 11 tests de calcul
-node scripts/check_static.js            # 25 fichiers requis, 138 ids, 0 anomalie
-node --check assets/app.js && node --check assets/calculators.js
+node --test tests/*.test.js             # 23 tests (calculs, QR, propriétés)
+node scripts/check_static.js            # 31 fichiers requis, 183 ids, 0 anomalie
+node --check assets/app.js && node --check assets/calculators.js && node --check assets/qr.js
 ```
 
 La CI (`test`) bloque toute fusion si un test échoue ; `main` est protégée (pas de force-push, check `test` obligatoire).
 
 ### Déploiement
 
-**GitHub Pages** : chaque push sur `main` déclenche `deploy.yml`. La branche de travail `ui-theme-share` est proposée via PR #1.
+**GitHub Pages** : chaque push sur `main` déclenche `deploy.yml`. La branche de travail `ui-theme-share` est proposée via PR #1. **Release** : un tag `v*` (ou `release.yml` manuel) génère et publie automatiquement `hydroponicalcs-vX.Y.Z-cpanel.zip`.
 
 **cPanel / `app.daelmed.ma` (sous-domaine)** :
 1. Déployer le contenu de `hydroponicalcs-cpanel.zip` (ou `git archive`) dans la racine du sous-domaine.
@@ -114,7 +119,7 @@ python -m http.server 8000
 # http://localhost:8000/?lang=fr&tab=elec&unit=eu&theme=light
 ```
 
-معاملات الرابط المدعومة: `lang` (`fr`/`ar`)، `tab` (`wt`, `co2`, `humif`, `air`, `sup`, `lum`, `elec`, `circ`, `btu`)، `unit` (`us`/`eu`)، `theme` (`dark`/`light`/`auto`)، و`s` (القيم المشفّرة لرابط المشاركة).
+معاملات الرابط المدعومة: `lang` (`fr`/`ar`)، `tab` (`wt`, `co2`, `humif`, `air`, `sup`, `lum`, `elec`, `circuit`, `watts`, `check`, `sheet`)، `unit` (`us`/`eu`)، `theme` (`dark`/`light`/`auto`)، و`s` (القيم المشفّرة لرابط المشاركة).
 
 ### الحاسبات التسع
 
@@ -137,6 +142,7 @@ python -m http.server 8000
 - **الإنتاجية**: 3 سيناريوهات محلية A/B/C (حفظ/استرجاع/إعادة تسمية)، إيقاف الحفظ التلقائي، مسح البيانات المحلية، وطباعة / PDF.
 - **العرض المرئي**: مؤشرات حمل (الدائرة 80%، سعة مزيل الرطوبة) ورسوم بيانية بدون أي مكتبة (تكلفة الكهرباء، الطرازات A70–A320 مقابل الحمل، تيار/قاطع الدائرة).
 - **الهاتف والإتاحة**: تبويبات ثابتة، لوحة أرقام `inputmode="decimal"`، تباين مطابق، و**Lighthouse 100/100/100**.
+- **الإصدار 1.2**: **ملف المشروع** جاهز للطباعة والنسخ يجمع الحاسبات التسع، **فحوصات التوافق** (IEC 60364-5-52، NFPA 70 210.20(A)، ONEE، DAELMED A70–A320)، تصدير/استيراد **JSON/CSV**، **رمز QR محلي** لرابط المشاركة، **إعدادات متقدمة** (ثوابت قابلة للتعديل + استعادة القيم)، **حسابات عكسية** (الميزانية ← المصابيح، القاطع ← القدرة)، مساعدة سياقية «؟»، أسئلة شائعة ورابط استشارة/عرض سعر عبر `https://daelmed.ma/`.
 - **الخصوصية**: بلا cookies ولا إرسال بيانات لأي خادم؛ كل شيء داخل `localStorage` على جهاز المستخدم.
 
 ### البنية
@@ -150,16 +156,20 @@ hydroponicalcs/
 ├── _headers                        # مرجع الترويسات لـ Netlify/Cloudflare Pages
 ├── robots.txt · sitemap.xml
 ├── assets/
-│   ├── calculators.js              # نواة الحساب الصرفة (UMD: متصفح + Node)
-│   ├── app.js                      # الواجهة، الترجمة، الثيم، الرابط، السيناريوهات، الرسوم
+│   ├── calculators.js              # نواة الحساب + SCHEMA + التوافق + ملف المشروع (UMD)
+│   ├── qr.js                       # مُشفّر QR نموذج 2 بلا مكتبات + SVG متوافق مع CSP
+│   ├── app.js                      # الواجهة، الترجمة، الثيم، الرابط، السيناريوهات، التصدير
 │   ├── styles.css                  # الثيمات، التجاوب، الطباعة، الأعمدة المتوافقة مع CSP
-│   ├── logo-wt.png / logo-bk.png   # شعار DAELMED (الوضع الداكن / الفاتح)
+│   ├── logo-wt.png / logo-bk.png   # شعار DAELMED الرسمي (الوضع الداكن / الفاتح)
 │   ├── favicon.png · og-image.png
 │   ├── fonts/                      # خطوط woff2 محلية
 │   └── icons/                      # أيقونات PWA 192 / 512
-├── tests/calculators.test.js       # اختبارات الوحدة (node:test)
-├── scripts/check_static.js         # فحص المعرّفات/الترجمة/CSP/الملفات
-└── .github/workflows/{ci,deploy}.yml
+├── tests/{calculators,qr,property}.test.js  # اختبارات الوحدة وQR والخصائص (node:test)
+├── scripts/
+│   ├── check_static.js             # فحص المعرّفات/الترجمة/CSP/الملفات/الإصدار
+│   ├── serve.js · e2e.js           # خادم محلي + اختبار Playwright
+│   └── lighthouse-budget.js        # حدّ 100/100/100 لـ FR/AR × داكن/فاتح
+└── .github/workflows/{ci,deploy,release}.yml
 ```
 
 فصل صارم: `assets/calculators.js` هو **المرجع الوحيد للصيغ** (مُختبر في Node)، و`assets/app.js` يربط الواجهة فقط. كل تنسيق ديناميكي يتم عبر أصناف CSS كمّية (`.w-*`، `.m-*`) لاحترام `style-src 'self'` دون `unsafe-inline`.
@@ -167,16 +177,16 @@ hydroponicalcs/
 ### الفحص والجودة
 
 ```bash
-node --test tests/calculators.test.js   # 11 اختباراً للحسابات
-node scripts/check_static.js            # 25 ملفاً مطلوباً، 138 معرّفاً، 0 مشكلة
-node --check assets/app.js && node --check assets/calculators.js
+node --test tests/*.test.js             # 23 اختباراً (حسابات، QR، خصائص)
+node scripts/check_static.js            # 31 ملفاً مطلوباً، 183 معرّفاً، 0 مشكلة
+node --check assets/app.js && node --check assets/calculators.js && node --check assets/qr.js
 ```
 
 فحص `test` في CI يمنع الدمج عند أي فشل، والفرع `main` محمي (لا force-push، إجبار فحص `test`).
 
 ### النشر
 
-**GitHub Pages**: كل دفع إلى `main` يشغّل `deploy.yml`. التحديثات الأخيرة معروضة في PR #1 من الفرع `ui-theme-share`.
+**GitHub Pages**: كل دفع إلى `main` يشغّل `deploy.yml`. التحديثات الأخيرة معروضة في PR #1 من الفرع `ui-theme-share`. **الإصدار**: وسم `v*` (أو تشغيل `release.yml` يدوياً) يُنشئ ويُنشر تلقائياً حزمة `hydroponicalcs-vX.Y.Z-cpanel.zip`.
 
 **cPanel / `app.daelmed.ma` (نطاق فرعي)**:
 1. ارفع محتويات `hydroponicalcs-cpanel.zip` إلى جذر النطاق الفرعي.

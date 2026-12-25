@@ -10,7 +10,10 @@ const ok = (cond, msg) => { if (!cond) errors.push(msg); };
 const html = read('index.html');
 const js = read('assets/app.js');
 const calc = read('assets/calculators.js');
+const qr = read('assets/qr.js');
 const css = read('assets/styles.css');
+const sw = read('sw.js');
+const changelog = read('CHANGELOG.md');
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const dups = ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -24,16 +27,19 @@ ok(buttons.every((a) => /type="(button|submit|reset)"/i.test(a)), 'button missin
 ok(!/\bon(?:click|input|change|mouseover|mouseout)=/i.test(html), 'inline event handler found');
 ok(!/\bstyle="/i.test(html), 'inline style attribute found');
 ok(!/<option[^>]*>\s*<\s*(?!\/)/i.test(html), 'invalid element inside <option>');
-ok(!/console\.log/i.test(js) && !/console\.log/i.test(calc), 'console.log left in JS');
+ok(!/console\.log/i.test(js) && !/console\.log/i.test(calc) && !/console\.log/i.test(qr), 'console.log left in JS');
 ok(!/data:image|fetch\(|XMLHttpRequest|eval\(|new Function\(/i.test(js), 'suspicious runtime pattern in JS');
 ok(!/data:image|fetch\(|XMLHttpRequest/i.test(calc), 'suspicious runtime pattern in calculators.js');
+ok(!/data:image|fetch\(|XMLHttpRequest|eval\(|new Function\(|<style\b|\bstyle="/i.test(qr), 'suspicious or CSP-unsafe pattern in qr.js');
+ok(!/\bstyle="|on(?:click|input|change)=/i.test(js), 'inline style/handler in JS-generated markup (violates strict CSP)');
 
 const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 ok(!!ld, 'missing JSON-LD');
 if (ld) { try { JSON.parse(ld[1]); } catch (e) { errors.push('invalid JSON-LD: ' + e.message); } }
 
 const required = [
-  'assets/styles.css', 'assets/app.js', 'assets/calculators.js',
+  'assets/styles.css', 'assets/app.js', 'assets/calculators.js', 'assets/qr.js',
+  'scripts/serve.js', 'scripts/e2e.js', 'scripts/lighthouse-budget.js', 'tests/property.test.js', 'tests/qr.test.js',
   'assets/fonts/plus-jakarta-sans-latin.woff2', 'assets/fonts/dm-mono-latin.woff2',
   'assets/fonts/dm-mono-latin-500.woff2', 'assets/fonts/noto-kufi-arabic-latin.woff2',
   'assets/fonts/noto-kufi-arabic-arabic.woff2',
@@ -56,10 +62,22 @@ ok(/Content-Security-Policy/.test(html), 'missing CSP meta');
 ok(!html.includes('https://fonts.googleapis.com'), 'external font stylesheet still referenced');
 ok(!html.includes('https://fonts.gstatic.com'), 'external font host still referenced');
 
-// Core formulas present in calculators.js
-for (const token of ['21548', '231', '3.412141633', '1.75975', 'calculateReservoir', 'calculateCO2', 'calculateHumidifier', 'calculateAir', 'calculateRoom', 'calculateLuminaire', 'calculateElectricity', 'calculateCircuit', 'calculateBTU']) {
+// Core formulas and shared schema present in calculators.js
+for (const token of ['21548', '231', '3.412141633', '1.75975', 'calculateReservoir', 'calculateCO2', 'calculateHumidifier', 'calculateAir', 'calculateRoom', 'calculateLuminaire', 'calculateElectricity', 'calculateCircuit', 'calculateBTU', 'SCHEMA', 'FIELD_LABELS', 'TUNABLE_LIMITS', 'validateField', 'withConstants', 'reverseBudget', 'reverseCircuit', 'assessCompliance', 'buildProjectSheet']) {
   ok(calc.includes(token), `calculators.js missing token: ${token}`);
 }
+
+// New panels, QR dependency, and version consistency (footer / SW / changelog)
+for (const id of ['s-check', 's-sheet', 'chk-list', 'sheet-grid', 'modal', 'help-popover', 'import-file', 'advanced-panel']) {
+  ok(ids.includes(id), `index.html missing id: ${id}`);
+}
+ok(html.includes('src="assets/qr.js"'), 'index.html missing assets/qr.js script');
+ok(sw.includes("'./assets/qr.js'"), 'sw.js missing assets/qr.js precache');
+const versionMatch = changelog.match(/^## \[(\d+\.\d+\.\d+)\]/m);
+ok(!!versionMatch, 'CHANGELOG.md missing version heading');
+const ver = versionMatch ? versionMatch[1] : '';
+ok(html.includes(`id="app-version">v${ver}`), `index.html footer version does not match CHANGELOG ${ver}`);
+ok(sw.includes(`const VERSION = '${ver}'`), `sw.js VERSION does not match CHANGELOG ${ver}`);
 
 if (errors.length) {
   console.error('STATIC CHECK FAILED:\n - ' + errors.join('\n - '));
