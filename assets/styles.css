@@ -518,3 +518,47 @@ body.ar .circ-remove{font-family:var(--font);}
 .m-95{left:95%;}
 .m-100{left:100%;}
 .offscreen-ta{position:fixed;left:-9999px;top:0;opacity:0;}
+
+/* ===== Compliance checks & Unified project sheet ===== */
+.check-hint{font-size:12px;color:var(--muted);line-height:1.55;margin:14px 0;}
+.check-list{display:flex;flex-direction:column;gap:9px;margin-top:16px;}
+.check-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+.check-badge{font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 9px;border-radius:6px;text-transform:uppercase;white-space:nowrap;}
+.check-pass .check-badge{background:var(--green-bg);color:var(--green-text);border:1px solid var(--border-lit);}
+.check-warn .check-badge{background:rgba(245,158,11,.12);color:var(--amber);border:1px solid rgba(245,158,11,.4);}
+.check-fail .check-badge{background:var(--red-bg);color:var(--red-text);border:1px solid var(--red-border);}
+.check-body{min-width:0;}
+.check-name{font-size:13px;font-weight:700;color:var(--text);}
+.check-detail{font-size:11px;color:var(--muted);line-height:1.5;margin-top:3px;}
+.check-value{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;}
+.check-item.check-fail{border-color:var(--red-border);}
+.check-item.check-warn{border-color:rgba(245,158,11,.35);}
+@media(max-width:600px){.check-item{grid-template-columns:auto 1fr;}.check-value{grid-column:2;}}
+
+.sheet-header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border-lit);border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.sheet-logo-light{display:none;height:42px;width:auto;}
+.sheet-logo-dark{height:42px;width:auto;}
+html[data-theme="light"] .sheet-logo-light{display:block;}
+html[data-theme="light"] .sheet-logo-dark{display:none;}
+.sheet-meta{flex:1 1 240px;}
+.sheet-title{font-size:16px;font-weight:800;letter-spacing:.08em;color:var(--green-text);}
+.sheet-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+.sheet-stamp{font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:6px;background:var(--green-bg);border:1px solid var(--border-lit);color:var(--green-text);white-space:nowrap;}
+.sheet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.sheet-group{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;break-inside:avoid;}
+.sheet-group-title{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green-text);border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:8px;}
+.sheet-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--border);}
+.sheet-row:last-child{border-bottom:none;}
+.sheet-key{color:var(--muted);}
+.sheet-val{font-family:var(--mono);font-weight:600;color:var(--text);text-align:right;white-space:nowrap;}
+.sheet-foot{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.5;}
+@media(max-width:680px){.sheet-grid{grid-template-columns:1fr;}}
+@media print{
+  .sheet-header{border-color:#999 !important;background:#fff !important;}
+  .sheet-title,.sheet-group-title{color:#111 !important;-webkit-text-fill-color:#111 !important;}
+  .sheet-group{border:1px solid #aaa !important;background:#fff !important;}
+  .sheet-key,.sheet-val,.sheet-sub,.sheet-foot{color:#222 !important;-webkit-text-fill-color:#222 !important;}
+  .check-item{background:#fff !important;color:#111 !important;border-color:#bbb !important;}
+  .check-badge{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}

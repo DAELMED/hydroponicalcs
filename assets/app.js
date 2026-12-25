@@ -31,6 +31,7 @@
   const THEME_KEY = 'hc-theme';
   const SAVE_KEY = 'hc-save-enabled';
   const SCENARIO_KEY = 'hc-scenarios-v1';
+  let CFG = HC.CONSTANTS; // effective constants (defaults or advanced overrides)
   const canStore = (() => { try { const k='__hc__'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; } catch (_) { return false; } })();
   let saveEnabled = true;
 
@@ -88,6 +89,14 @@
       fr: 'Calculez la taille du disjoncteur n\u00e9cessaire pour votre installation selon la r\u00e8gle des 80% de s\u00e9curit\u00e9 \u00e9lectrique.',
       ar: '\u0627\u062d\u0633\u0628 \u062d\u062c\u0645 \u0627\u0644\u0642\u0627\u0637\u0639 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064a \u0627\u0644\u0645\u0637\u0644\u0648\u0628 \u0644\u0645\u0646\u0638\u0648\u0645\u062a\u0643 \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0623\u0645\u0627\u0646 80%.'
     },
+    check: {
+      fr: 'Contr\u00f4lez automatiquement les seuils de s\u00e9curit\u00e9 : charge du circuit, renouvellement d\'air, d\u00e9shumidification, r\u00e9servoir et \u00e9clairage.',
+      ar: '\u062a\u062d\u0642\u0642 \u0622\u0644\u064a\u064b \u0645\u0646 \u062d\u062f\u0648\u062f \u0627\u0644\u0623\u0645\u0627\u0646: \u062d\u0645\u0644 \u0627\u0644\u062f\u0627\u0626\u0631\u0629\u060c \u062a\u0647\u0648\u064a\u0629 \u0627\u0644\u0647\u0648\u0627\u0621\u060c \u0645\u0632\u064a\u0644 \u0627\u0644\u0631\u0637\u0648\u0628\u0629\u060c \u0627\u0644\u062e\u0632\u0627\u0646 \u0648\u0627\u0644\u0625\u0636\u0627\u0621\u0629.'
+    },
+    sheet: {
+      fr: 'Une fiche technique imprimable qui rassemble les r\u00e9sultats des 9 calculateurs et le bilan de conformit\u00e9 de votre projet.',
+      ar: '\u0645\u0644\u0641 \u062a\u0642\u0646\u064a \u062c\u0627\u0647\u0632 \u0644\u0644\u0637\u0628\u0627\u0639\u0629 \u064a\u062c\u0645\u0639 \u0646\u062a\u0627\u0626\u062c \u0627\u0644\u062d\u0627\u0633\u0628\u0627\u062a \u0627\u0644\u062a\u0633\u0639 \u0648\u0645\u0644\u062e\u0635 \u0641\u062d\u0635 \u0627\u0644\u062a\u0649\u0627\u0641\u0642 \u0644\u0645\u0634\u0631\u0648\u0639\u0643.'
+    },
     watts: {
       fr: 'Convertissez la puissance de vos lampes en BTU/h pour dimensionner correctement votre syst\u00e8me de climatisation.',
       ar: '\u062d\u0648\u0651\u0644 \u0642\u062f\u0631\u0629 \u0645\u0635\u0627\u0628\u064a\u062d\u0643 \u0645\u0646 \u0648\u0627\u0637 \u0625\u0644\u0649 BTU/\u0633\u0627\u0639\u0629 \u0644\u062a\u062d\u062f\u064a\u062f \u0633\u0639\u0629 \u0646\u0638\u0627\u0645 \u0627\u0644\u062a\u0643\u064a\u064a\u0641 \u0627\u0644\u0645\u0637\u0644\u0648\u0628.'
@@ -133,14 +142,16 @@
       share: 'Lien copi\u00e9', shareFail: 'Impossible de copier le lien',
       print: 'Impression...', saveOn: 'Sauvegarde auto: ON', saveOff: 'Sauvegarde auto: OFF',
       scenarioSaved: 'Sc\u00e9nario enregistr\u00e9', scenarioLoaded: 'Sc\u00e9nario charg\u00e9', scenarioEmpty: 'Aucun sc\u00e9nario enregistr\u00e9',
-      statusSafe: 'Marge OK', statusWarn: 'Proche de la limite', statusDanger: 'Surcharge'
+      statusSafe: 'Marge OK', statusWarn: 'Proche de la limite', statusDanger: 'Surcharge',
+      copied: 'Fiche copiée'
     },
     ar: {
       morocco: '\u062a\u0645 \u062a\u0637\u0628\u064a\u0642 \u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0645\u063a\u0631\u0628 (220V / 0.90 \u062f\u0631\u0647\u0645)', clearSaved: '\u062a\u0645 \u0645\u0633\u062d \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u062d\u0644\u064a\u0629',
       share: '\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637', shareFail: '\u062a\u0639\u0630\u0631 \u0646\u0633\u062e \u0627\u0644\u0631\u0627\u0628\u0637',
       print: '\u062c\u0627\u0631\u064a \u0627\u0644\u0637\u0628\u0627\u0639\u0629...', saveOn: '\u062d\u0641\u0638 \u062a\u0644\u0642\u0627\u0626\u064a: \u062a\u0634\u063a\u064a\u0644', saveOff: '\u062d\u0641\u0638 \u062a\u0644\u0642\u0627\u0626\u064a: \u0625\u064a\u0642\u0627\u0641',
       scenarioSaved: '\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u0633\u064a\u0646\u0627\u0631\u064a\u0648', scenarioLoaded: '\u062a\u0645 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0633\u064a\u0646\u0627\u0631\u064a\u0648', scenarioEmpty: '\u0644\u0627 \u064a\u0648\u062c\u062f \u0633\u064a\u0646\u0627\u0631\u064a\u0648 \u0645\u062d\u0641\u0648\u0638',
-      statusSafe: '\u0647\u0627\u0645\u0634 \u0622\u0645\u0646', statusWarn: '\u0642\u0631\u064a\u0628 \u0645\u0646 \u0627\u0644\u062d\u062f', statusDanger: '\u062d\u0645\u0644 \u0632\u0627\u0626\u062f'
+      statusSafe: '\u0647\u0627\u0645\u0634 \u0622\u0645\u0646', statusWarn: '\u0642\u0631\u064a\u0628 \u0645\u0646 \u0627\u0644\u062d\u062f', statusDanger: '\u062d\u0645\u0644 \u0632\u0627\u0626\u062f',
+      copied: '\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0645\u0644\u0641'
     }
   };
   const ERR_I18N = {
@@ -166,6 +177,67 @@
   const FIELD_LABELS = {
     fr: { l: 'Longueur', w: 'Largeur', h: 'Hauteur / profondeur', res: 'Capacit\u00e9 propane', gen: 'Puissance g\u00e9n\u00e9rateur', plants: 'Nombre de plantes', waterL: 'Eau par plante', runoff: '\u00c9coulement', hvac: 'HVAC', sweat: 'Transpiration', watt: 'Puissance / wattage', lamps: 'Nombre d\'ampoules', hours: 'Heures/jour', days: 'Jours', rate: 'Tarif kWh', volt: 'Voltage', qty: 'Quantit\u00e9', trays: 'Nombre de tables', n: 'Nombre d\'ampoules' },
     ar: { l: 'الطول', w: 'العرض', h: 'الارتفاع / العمق', res: 'سعة البروبان', gen: 'قدرة المولد', plants: 'عدد النباتات', waterL: 'الماء لكل نبتة', runoff: 'نسبة التدفق', hvac: 'HVAC', sweat: 'التعرق', watt: 'القدرة بالواط', lamps: 'عدد المصابيح', hours: 'ساعات/يوم', days: 'الأيام', rate: 'سعر kWh', volt: 'الجهد', qty: 'الكمية', trays: 'عدد الطاولات', n: 'عدد المصابيح' }
+  };
+
+  const SHEET_I18N = {
+    fr: {
+      groups: { room: 'Salle de culture', reservoir: 'Réservoir & plants', lighting: 'Éclairage', energy: 'Énergie & coût', climate: 'Climat & CO₂', electrical: 'Distribution électrique' },
+      rows: {
+        dimensions: 'Dimensions', area: 'Surface', volume: 'Volume', walls: 'Murs + sol',
+        resVolume: 'Capacité', litres: 'Équivalent litres', plantsSmall: 'Plantes petite taille', plantsMedium: 'Plantes taille moyenne', plantsLarge: 'Plantes grande taille',
+        areaSqFt: 'Surface (pi²)', lampWatt: 'Puissance lampe', lamps: 'Lampes', lumMin: 'Mini (30 W/pi²)', lumOpt: 'Optimal (50 W/pi²)',
+        kwh: 'Consommation', costDay: 'Coût / jour', costMonth: 'Coût / mois', costYear: 'Coût / an', tariff: 'Tarif',
+        air: 'Renouvellement', air25: 'Avec +25% gaines', air50: 'Avec +50% filtres', humidifierLoad: 'Charge déshumidificateur', recommendedModel: 'Modèle conseillé',
+        heatBtu: 'Chaleur lamps', acRequired: 'A/C requis (125%)', acInstalled: 'A/C installé', co2Hours: 'CO₂ autonomie', co2Days: 'CO₂ jours',
+        voltage: 'Tension', totalW: 'Puissance totale', amp100: 'Courant (100%)', breaker: 'Disjoncteur'
+      },
+      status: { pass: 'CONFORME', warn: 'À VÉRIFIER', fail: 'NON CONFORME' },
+      empty: '—'
+    },
+    ar: {
+      groups: { room: 'غرفة الزراعة', reservoir: 'الخزان والنباتات', lighting: 'الإضاءة', energy: 'الطاقة والتكلفة', climate: 'المناخ وCO₂', electrical: 'التوزيع الكهربائي' },
+      rows: {
+        dimensions: 'الأبعاد', area: 'المساحة', volume: 'الحجم', walls: 'الجدران + الأرض',
+        resVolume: 'السعة', litres: 'بالليتر', plantsSmall: 'نباتات صغيرة', plantsMedium: 'نباتات متوسطة', plantsLarge: 'نباتات كبيرة',
+        areaSqFt: 'المساحة (قدم²)', lampWatt: 'قدرة المصباح', lamps: 'عدد المصابيح', lumMin: 'الحد الأدنى (30 واط/قدم²)', lumOpt: 'الأمثل (50 واط/قدم²)',
+        kwh: 'الاستهلاك', costDay: 'التكلفة / يوم', costMonth: 'التكلفة / شهر', costYear: 'التكلفة / سنة', tariff: 'التعرفة',
+        air: 'تجديد الهواء', air25: 'مع +25% قنوات', air50: 'مع +50% مرشحات', humidifierLoad: 'حمل مزيل الرطوبة', recommendedModel: 'الطراز المقترح',
+        heatBtu: 'حرارة المصابيح', acRequired: 'التكييف المطلوب (125%)', acInstalled: 'التكييف المركّب', co2Hours: 'استقلالية CO₂', co2Days: 'أيام CO₂',
+        voltage: 'الجهد', totalW: 'القدرة الإجمالية', amp100: 'التيار (100%)', breaker: 'القاطع'
+      },
+      status: { pass: 'مطابق', warn: 'يحتاج تحققاً', fail: 'غير مطابق' },
+      empty: '—'
+    }
+  };
+  const CHECK_I18N = {
+    fr: {
+      names: {
+        circuit: 'Charge continue du circuit (règle des 80 %)',
+        ventilation: 'Renouvellement d\'air de la salle',
+        dehumidifier: 'Capacité du déshumidificateur',
+        reservoir: 'Réservoir vs nombre de plantes',
+        lighting: 'Densité lumineuse',
+        cooling: 'Capacité A/C vs charge thermique',
+        tariff: 'Tarif électrique (ONEE Maroc)'
+      },
+      status: { pass: 'OK', warn: 'LIMITE', fail: 'ALERTE' },
+      overall: { pass: 'INSTALLATION CONFORME', warn: 'POINTS À VÉRIFIER', fail: 'NON CONFORME' },
+      threshold: 'Seuil', measured: 'Mesuré'
+    },
+    ar: {
+      names: {
+        circuit: 'حمل الدائرة المستمر (قاعدة 80%)',
+        ventilation: 'تجديد هواء الغرفة',
+        dehumidifier: 'سعة مزيل الرطوبة',
+        reservoir: 'الخزان مقابل عدد النباتات',
+        lighting: 'كثافة الإضاءة',
+        cooling: 'سعة التكييف مقابل الحمل الحراري',
+        tariff: 'تعرفة الكهرباء (ONEE المغرب)'
+      },
+      status: { pass: 'سليم', warn: 'حدّي', fail: 'تحذير' },
+      overall: { pass: 'المنشأة مطابقة', warn: 'نقاط تحتاج تحققاً', fail: 'غير مطابقة' },
+      threshold: 'الحد', measured: 'القيمة'
+    }
   };
 
   /* ---------- Validation UX ---------- */
@@ -200,6 +272,7 @@
       LAST[key] = result;
       clearError(key, ids);
     } catch (err) {
+      delete LAST[key];
       if (err instanceof HC.ValidationError) showError(key, err, ids);
       else { console.error(err); showError(key, { code: 'generic' }, ids); }
     }
@@ -397,6 +470,8 @@
   function recalcAll() {
     recalcUnits();
     calcCO2(); calcHumif(); calcElec(false); calcCircuit();
+    recalcChecks();
+    recalcSheet();
   }
 
   /* ---------- Tabs ---------- */
@@ -430,7 +505,7 @@
     qsa('input,select', el).forEach((i) => i.removeAttribute('aria-invalid'));
     const box = el.querySelector('.field-error');
     if (box) { box.textContent = ''; box.hidden = true; }
-    const map = { wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup, elec: () => calcElec(false), watts: calcBTU };
+    const map = { wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup, elec: () => calcElec(false), watts: calcBTU, check: recalcChecks };
     if (map[id]) map[id]();
   }
 
@@ -611,6 +686,7 @@
         { label: lang === 'ar' ? 'سنوي' : 'Année', value: r.costYear, tone: 'amber', valueLabel: fmt(r.costYear, 2) + ' MAD' }
       ], { unit: 'MAD', digits: 2 });
     } catch (err) {
+      delete LAST.elec;
       if (showErrors || err instanceof HC.ValidationError) showError('elec', err instanceof HC.ValidationError ? err : { code: 'generic' }, ids);
     }
   }
@@ -703,6 +779,89 @@
     });
   }
 
+  /* ---------- 10. Compliance checks ---------- */
+  function collectResults() {
+    return {
+      reservoir: LAST.wt || null, co2: LAST.co2 || null, humidifier: LAST.humif || null,
+      air: LAST.air || null, room: LAST.sup || null, luminaire: LAST.lum || null,
+      electricity: LAST.elec || null, circuit: LAST.circuit || null, btu: LAST.btu || null
+    };
+  }
+  function collectInputs() {
+    const len = SUP_LABELS[lang][unitSys].len;
+    return {
+      roomDimensions: `${num('sup-w')} × ${num('sup-l')} × ${num('sup-h')} ${len}`,
+      lampWatt: num('btus-watt'), lamps: num('el-lamps'),
+      humifPlants: num('hum-plants'), acBtu: num('chk-ac-btu'),
+      tariff: num('el-rate'), volt: num('circ-volt')
+    };
+  }
+  function currentCompliance() {
+    return HC.assessCompliance(collectInputs(), collectResults(), CFG);
+  }
+
+  function recalcChecks() {
+    const c = currentCompliance();
+    LAST.compliance = c;
+    const t = CHECK_I18N[lang];
+    setTxt('chk-status', t.overall[c.status]);
+    setTxt('chk-count', `${c.passed} OK · ${c.warnings} ${lang === 'ar' ? 'تحذير' : 'alerte(s)'} · ${c.failures} ${lang === 'ar' ? 'خطأ' : 'échec(s)'}`);
+    const list = $('chk-list');
+    if (!list) return;
+    list.innerHTML = c.checks.map((ch) => {
+      const name = t.names[ch.id] || ch.id;
+      const val = fmt(ch.value, ch.id === 'circuit' || ch.id === 'reservoir' || ch.id === 'cooling' ? 1 : 2);
+      const detail = `${lang === 'ar' ? 'المرجع' : 'Réf.'} ${ch.ref} · ${t.threshold} ≤ ${fmt(ch.threshold, 1)}`;
+      return `<div class="check-item check-${ch.status}">
+        <span class="check-badge">${t.status[ch.status]}</span>
+        <div class="check-body"><div class="check-name">${name}</div><div class="check-detail">${detail}</div></div>
+        <span class="check-value">${val}</span>
+      </div>`;
+    }).join('');
+  }
+
+  /* ---------- 11. Unified project sheet ---------- */
+  function formatSheetValue(key, value) {
+    if (value === null || value === undefined || value === '') return SHEET_I18N[lang].empty;
+    if (typeof value === 'string') return value;
+    const decimals = /cost|kwh|litres|resVolume|air|humidifierLoad|heatBtu|acRequired|acInstalled|co2Hours|co2Days|amp100/.test(key) ? 1 : 0;
+    return fmt(value, decimals);
+  }
+  function buildSheet() {
+    const inputs = collectInputs();
+    const compliance = currentCompliance();
+    return HC.buildProjectSheet({ unitSys, inputs, results: collectResults(), compliance });
+  }
+  function recalcSheet() {
+    const sheet = buildSheet();
+    LAST.sheet = sheet;
+    const t = SHEET_I18N[lang];
+    const stamp = $('sheet-stamp');
+    if (stamp) stamp.textContent = `${t.status[complianceStatus(sheet)]} · ${new Date().toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-MA')}`;
+    const grid = $('sheet-grid');
+    if (!grid) return;
+    grid.innerHTML = sheet.groups.map((grp) => `
+      <div class="sheet-group">
+        <div class="sheet-group-title">${t.groups[grp.key] || grp.key}</div>
+        ${grp.rows.map((r) => `<div class="sheet-row"><span class="sheet-key">${t.rows[r.key] || r.key}</span><span class="sheet-val">${formatSheetValue(r.key, r.value)}${r.unit ? ' ' + r.unit : ''}</span></div>`).join('')}
+      </div>`).join('');
+  }
+  function complianceStatus(sheet) { return sheet && sheet.compliance ? sheet.compliance.status : 'warn'; }
+  function copySheet() {
+    const sheet = LAST.sheet || buildSheet();
+    const t = SHEET_I18N[lang];
+    const lines = ['Hydroponicalcs DAELMED® — ' + t.groups.room + ' / ' + t.groups.energy];
+    sheet.groups.forEach((grp) => {
+      lines.push('[' + (t.groups[grp.key] || grp.key) + ']');
+      grp.rows.forEach((r) => lines.push('  ' + (t.rows[r.key] || r.key) + ': ' + formatSheetValue(r.key, r.value) + (r.unit ? ' ' + r.unit : '')));
+    });
+    lines.push(t.status[complianceStatus(sheet)]);
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
+    else { const ta = document.createElement('textarea'); ta.value = text; ta.className = 'offscreen-ta'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+    showToolStatus(UI_I18N[lang].copied || 'Copié !');
+  }
+
   /* ---------- Copy result ---------- */
   function copyResult(key) {
     const r = LAST[key];
@@ -716,8 +875,10 @@
       lum: [`${lang === 'ar' ? 'المساحة (قدم²)' : 'Surface (pi\u00b2)'}: ${fmt(r.areaSqFt, 1)}`, ...HC.CONSTANTS.LUMINAIRE_WATTS.map((w) => `${w}W: ${r.byWatt[w].min}/${r.byWatt[w].opt}`)],
       elec: [`kWh: ${fmt(r.kwh, 2)}`, `MAD: ${fmt(r.cost, 2)}`, `${lang === 'ar' ? 'شهرياً' : 'Mois'}: ${fmt(r.costMonth, 2)} MAD`],
       circuit: [`${lang === 'ar' ? 'قاطع' : 'Disjoncteur'}: ${r.breaker} A`, `W: ${fmt(r.totalW, 0)}`, `A: ${fmt(r.amp100, 2)} (min ${r.ampMin} A)`],
-      btu: [`BTU/h: ${fmt(r.btu, 0)}`, `kW: ${fmt(r.kw, 3)}`, `${lang === 'ar' ? 'تكييف' : 'A/C'}: ${fmt(r.btuAC, 0)} BTU/h`]
+      btu: [`BTU/h: ${fmt(r.btu, 0)}`, `kW: ${fmt(r.kw, 3)}`, `${lang === 'ar' ? 'تكييف' : 'A/C'}: ${fmt(r.btuAC, 0)} BTU/h`],
+      check: (LAST.compliance ? LAST.compliance.checks : []).map((c) => `${c.id}: ${c.status} (${fmt(c.value, 1)})`)
     };
+    if (!lines[key]) return;
     const text = 'Hydroponicalcs DAELMED\u00ae — ' + lines[key].join(' | ');
     const btn = $(`s-${key === 'btu' ? 'watts' : key}`)?.querySelector('.btn-copy');
     const done = () => {
@@ -834,6 +995,7 @@
       ({
         wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup,
         lum: lumCalc, elec: () => calcElec(true), circuit: calcCircuit, btu: calcBTU,
+        check: recalcChecks, sheet: recalcSheet,
         'add-device': addCircDevice, 'reset-circuit': resetCircuit
       }[el.dataset.calc] || (() => {}))();
     },
@@ -854,6 +1016,7 @@
       calcCircuit();
     },
     'share-link': () => shareLink(),
+    'copy-sheet': () => copySheet(),
     print: () => printPage(),
     'clear-saved': () => clearSaved(),
     morocco: () => applyMoroccoPreset(),
@@ -864,7 +1027,8 @@
   };
   const RECALC = {
     wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup,
-    lum: lumCalc, elec: () => calcElec(false), circuit: calcCircuit, btu: calcBTU
+    lum: lumCalc, elec: () => calcElec(false), circuit: calcCircuit, btu: calcBTU,
+    check: recalcChecks, sheet: recalcSheet
   };
 
   document.addEventListener('click', (ev) => {

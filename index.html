@@ -142,6 +142,8 @@
     <button type="button" role="tab" class="tab" id="t-elec" aria-selected=false aria-controls="s-elec" tabindex=-1 data-action="tab" data-tab="elec"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><span class="tl" data-fr="Coût Électricité" data-ar="تكلفة الكهرباء">Coût Électricité</span></button>
     <button type="button" role="tab" class="tab" id="t-circuit" aria-selected=false aria-controls="s-circuit" tabindex=-1 data-action="tab" data-tab="circuit"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span><span class="tl" data-fr="Capacité Circuit" data-ar="سعة الدائرة">Capacité Circuit</span></button>
     <button type="button" role="tab" class="tab" id="t-watts" aria-selected=false aria-controls="s-watts" tabindex=-1 data-action="tab" data-tab="watts"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></span><span class="tl" data-fr="Watts → BTU" data-ar="واط إلى وحدة حرارية">Watts → BTU</span></button>
+    <button type="button" role="tab" class="tab" id="t-check" aria-selected=false aria-controls="s-check" tabindex=-1 data-action="tab" data-tab="check"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tl" data-fr="Conformité" data-ar="فحص التوافق">Conformité</span></button>
+    <button type="button" role="tab" class="tab" id="t-sheet" aria-selected=false aria-controls="s-sheet" tabindex=-1 data-action="tab" data-tab="sheet"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg></span><span class="tl" data-fr="Fiche Projet" data-ar="ملف المشروع">Fiche Projet</span></button>
   </div>
 
   <!-- ============================
@@ -678,6 +680,57 @@
       <div class="tip"><div class="tip-icon">🌀</div><div class="tip-title tl" data-fr="Circulation d'air" data-ar="تدوير الهواء">Circulation d'air</div><div class="tip-desc tl" data-fr="Prévoyez un ventilateur par 2–3 m² pour éviter les points chauds sous les lampes HPS/HID." data-ar="ضع مروحة لكل 2-3 م² لتجنب البقع الساخنة تحت مصابيح HPS/HID.">Prévoyez 1 ventilateur / 2–3 m² pour éviter les points chauds HPS/HID.</div></div>
       <div class="tip"><div class="tip-icon">❄️</div><div class="tip-title tl" data-fr="LED vs HPS" data-ar="LED مقابل HPS">LED vs HPS</div><div class="tip-desc tl" data-fr="Les LED génèrent ~50% moins de chaleur que les HPS/HID pour la même production lumineuse, réduisant considérablement les besoins en climatisation." data-ar="تولّد مصابيح LED حرارة أقل بنسبة 50% من HPS/HID لنفس الإنتاج الضوئي.">Les LED génèrent ~50% moins de chaleur que les HPS pour la même production lumineuse.</div></div>
     </div>
+  </div>
+
+  <!-- ============================
+       10. CONFORMITÉ / COMPLIANCE
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-check" aria-labelledby="t-check" aria-hidden="true" hidden>
+    <div class="section-head">
+      <h2><span class="h2-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span> <span class="tl" data-fr="Contrôles de conformité" data-ar="فحوصات التوافق الهندسي">Contrôles de conformité</span></h2>
+      <p class="tl" data-fr="Vérification automatique des seuils électriques, climatiques et hydriques de votre installation." data-ar="تحقق آلي من الحدود الكهربائية والمناخية والمائية لمنشأتك.">Vérification automatique des seuils électriques, climatiques et hydriques de votre installation.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="card-label tl" data-fr="PARAMÈTRES DE VÉRIFICATION" data-ar="معلمات الفحص">PARAMÈTRES DE VÉRIFICATION</div>
+        <div class="fg">
+          <label for="chk-ac-btu"><span class="tl" data-fr="Capacité A/C installée" data-ar="سعة التكييف المركّبة">Capacité A/C installée</span> <span class="u">BTU/h</span></label>
+          <div class="iw"><input type="number" inputmode="decimal" id="chk-ac-btu" placeholder="24000" min="0" max="10000000" data-recalc="check" value="0"><span class="ub">BTU/h</span></div>
+        </div>
+        <p class="check-hint tl" data-fr="Les autres valeurs proviennent automatiquement des 9 calculateurs (circuit, ventilation, déshumidificateur, éclairage, tarif, réservoir)." data-ar="تُؤخذ القيم الأخرى تلقائياً من الحاسبات التسع (الدائرة، التهوية، مزيل الرطوبة، الإضاءة، التعرفة، الخزان).">Les autres valeurs proviennent automatiquement des 9 calculateurs.</p>
+        <button type="button" class="btn-calc" data-action="calc" data-calc="check">🛡️ <span class="tl" data-fr="Vérifier" data-ar="تحقق">Vérifier</span></button>
+      </div>
+      <div class="card card-result">
+        <div class="card-label tl" data-fr="BILAN DE CONFORMITÉ" data-ar="ملخص التوافق">BILAN DE CONFORMITÉ</div>
+        <div class="res-val" id="chk-status" aria-live="polite">—</div>
+        <div class="res-unit" id="chk-count">—</div>
+        <hr class="div">
+        <div class="bk-list"><div class="bk-row"><span class="bk-lbl tl" data-fr="Références" data-ar="المراجع">Références</span><span class="bk-val" id="chk-refs">IEC 60364 · NFPA 70 · ONEE</span></div></div>
+      </div>
+    </div>
+    <div class="check-list" id="chk-list"></div>
+    <p class="formula-desc tl" data-fr="Contrôles indicatifs pour le prédimensionnement : faites valider l'installation électrique finale par un électricien agréé et la ventilation/CO₂ selon les normes locales en vigueur." data-ar="فحوصات استرشادية للتصميم المبدئي: يجب أن يعتمد التركيب الكهربائي النهائي من كهربائي مرخص، وأن تُتحقق التهوية وCO₂ حسب المعايير المحلية المعتمدة.">Contrôles indicatifs : validation finale par un professionnel agréé.</p>
+  </div>
+
+  <!-- ============================
+       11. FICHE PROJET UNIFIÉE
+  ============================= -->
+  <div role="tabpanel" class="section" id="s-sheet" aria-labelledby="t-sheet" aria-hidden="true" hidden>
+    <div class="sheet-header">
+      <img src="assets/logo-bk.png" alt="DAELMED" class="sheet-logo-light" width="242" height="49">
+      <img src="assets/logo-wt.png" alt="DAELMED" class="sheet-logo-dark" width="242" height="49">
+      <div class="sheet-meta">
+        <div class="sheet-title tl" data-fr="FICHE TECHNIQUE PROJET" data-ar="ملف المشروع التقني">FICHE TECHNIQUE PROJET</div>
+        <div class="sheet-sub tl" data-fr="Synthèse des 9 calculateurs · Hydroponicalcs DAELMED®" data-ar="ملخص الحاسبات التسع · هيدروبونيكالكس DAELMED®">Synthèse des 9 calculateurs · Hydroponicalcs DAELMED®</div>
+      </div>
+      <div class="sheet-stamp" id="sheet-stamp">—</div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="preset-btn" data-action="print"><span class="tl" data-fr="Imprimer / PDF" data-ar="طباعة / PDF">Imprimer / PDF</span></button>
+      <button type="button" class="preset-btn" data-action="copy-sheet" id="btn-copy-sheet"><span class="tl" data-fr="Copier la fiche" data-ar="نسخ الملف">Copier la fiche</span></button>
+    </div>
+    <div class="sheet-grid" id="sheet-grid"></div>
+    <p class="sheet-foot tl" data-fr="Document généré localement · © DAELMED SARL · Valeurs indicatives à valider avant installation." data-ar="وثيقة تُولّد محلياً · © DAELMED SARL · قيم استرشادية تُعتمد قبل التركيب.">Document généré localement · © DAELMED SARL.</p>
   </div>
 
 </div><!-- /container -->
