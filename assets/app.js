@@ -243,6 +243,72 @@
     }
   };
 
+  const HELP_I18N = {
+    fr: {
+      'wt-l': 'Dimensions intérieures du réservoir. En mode US, saisissez des pouces ; en mode EU, des centimètres. Le volume est calculé avant la marge de remplissage.',
+      'co2-res': 'Poids de propane disponible (lb). 1 lb = 21 548 BTU ; la durée dépend de la puissance du générateur.',
+      'hum-plants': 'Nombre total de plantes en culture. Utilisé avec l’eau par plante pour estimer la transpiration quotidienne.',
+      'hum-runoff': 'Pourcentage d’eau d’irrigation qui s’écoule hors du bac et ne s’évapore pas dans la salle.',
+      'air-l': 'Longueur, largeur et hauteur intérieures de la salle. Le renouvellement complet est calculé selon la durée configurée dans Paramètres avancés.',
+      'lum-w': 'Surface de culture par table. La règle 30 / 50 W par pi² s’applique toujours en pieds carrés, même si vous saisissez en mètres.',
+      'el-rate': 'Tarif en MAD/kWh. Par défaut 0,0901 MAD/kWh (ONEE résidentiel) ; le préréglage Maroc utilise 0,90 MAD/kWh, à adapter à votre facture.',
+      'circ-volt': 'Tension nominale du circuit (220 V au Maroc). Le calibre retenu suit la règle des 80 % de charge continue.',
+      'btus-watt': 'Puissance électrique convertie en chaleur (1 W = 3,41214 BTU/h). Prévoyez 125 % de marge pour le dimensionnement A/C.',
+      'chk-ac-btu': 'Capacité de climatisation déjà installée, comparée au besoin calculé (125 % de la charge thermique des lampes).'
+    },
+    ar: {
+      'wt-l': 'الأبعاد الداخلية للخزان. في النظام الأمريكي أدخل البوصات، وفي النظام الأوروبي السنتيمترات. يُحسب الحجم قبل هامش التعبئة.',
+      'co2-res': 'وزن البروبان المتاح بالرطل. 1 رطل = 21,548 BTU؛ وتعتمد مدة التشغيل على قدرة مولّد CO₂.',
+      'hum-plants': 'إجمالي عدد النباتات. يُستخدم مع كمية الماء لكل نبتة لتقدير التعرق اليومي.',
+      'hum-runoff': 'نسبة ماء الري التي تصرف خارج الحوض ولا تتبخر داخل الغرفة.',
+      'air-l': 'الطول والعرض والارتفاع الداخلي للغرفة. يُحسب تجديد الهواء الكامل حسب المدة المضبوطة في الإعدادات المتقدمة.',
+      'lum-w': 'مساحة الزراعة لكل طاولة. تُطبّق قاعدة 30 / 50 واط لكل قدم² دائماً بالأقدام المربعة حتى لو أدخلت القيم بالأمتار.',
+      'el-rate': 'التعرفة بالدرهم لكل kWh. الافتراضي 0.0901 درهم (ONEE المنزلي)؛ وضبط المغرب يستخدم 0.90 درهم، وعدّله حسب فاتورتك.',
+      'circ-volt': 'الجهد الاسمي للدائرة (220 فولت بالمغرب). يُختار القاطع وفق قاعدة 80% للحمل المستمر.',
+      'btus-watt': 'القدرة الكهربائية المحوّلة إلى حرارة (1 واط = 3.41214 BTU/ساعة). احسب التكييف بسعة 125% من الحمل الحراري.',
+      'chk-ac-btu': 'سعة التكييف المركّبة، وتُقارن بالحاجة المحسوبة (125% من الحرارة الناتجة عن المصابيح).'
+    }
+  };
+  const WHATSNEW_I18N = {
+    fr: `<p><strong>Hydroponicalcs 1.2 — nouvelles fonctionnalités</strong></p>
+      <ul class="modal-list">
+        <li><strong>Fiche Projet</strong> : une synthèse imprimable et copiable des 9 calculateurs avec en-tête DAELMED.</li>
+        <li><strong>Contrôles de conformité</strong> : circuit 80 %, ventilation, déshumidificateur, réservoir, éclairage, A/C et tarif (IEC 60364, NFPA 70, ONEE).</li>
+        <li><strong>Partage &amp; sauvegarde</strong> : export/import JSON et CSV, QR code généré localement pour le lien de partage.</li>
+        <li><strong>Paramètres avancés</strong> : 30/50 W/pi², 5 min, 1,75975 pt/L, 21 548 BTU/lb, facteur 1,25 + réinitialisation et calculs inverses.</li>
+        <li><strong>Aide contextuelle</strong> : boutons « ? » sur les champs clés, FAQ et lien de conseil DAELMED.</li>
+      </ul>`,
+    ar: `<p><strong>هيدروبونيكالكس 1.2 — ما الجديد</strong></p>
+      <ul class="modal-list">
+        <li><strong>ملف المشروع</strong>: ملخص جاهز للطباعة والنسخ للحاسبات التسع مع ترويسة DAELMED.</li>
+        <li><strong>فحوصات التوافق</strong>: الدائرة 80%، التهوية، مزيل الرطوبة، الخزان، الإضاءة، التكييف والتعرفة (IEC 60364، NFPA 70، ONEE).</li>
+        <li><strong>المشاركة والحفظ</strong>: تصدير واستيراد JSON وCSV، ورمز QR يُولّد محلياً لرابط المشاركة.</li>
+        <li><strong>إعدادات متقدمة</strong>: 30/50 واط/قدم²، 5 دقائق، 1.75975 باينت/لتر، 21,548 BTU/رطل، معامل 1.25 + استعادة القيم والحسابات العكسية.</li>
+        <li><strong>مساعدة سياقية</strong>: أزرار «؟» بجانب الحقول الرئيسية، أسئلة شائعة ورابط استشارة DAELMED.</li>
+      </ul>`
+  };
+  const WHATSNEW_KEY = 'hc-whatsnew-v1.2.0';
+  const FAQ_I18N = {
+    fr: `<p><strong>Questions fréquentes</strong></p>
+      <ul class="modal-list">
+        <li><strong>Pourquoi 21 548 BTU/lb pour le propane ?</strong> C'est le pouvoir calorifique inférieur retenu pour le propane ; 22 000 BTU/lb est une arrondie courante qui surestime l'autonomie CO₂.</li>
+        <li><strong>Pourquoi la règle 30 / 50 W/pi² en pieds carrés ?</strong> La densité lumineuse de référence est définie par pied carré ; même en saisissant en mètres, la surface est convertie en pi² avant calcul.</li>
+        <li><strong>Quelle tarif électrique choisir ?</strong> Le défaut est 0,0901 MAD/kWh (ONEE résidentiel). Le préréglage Maroc propose 0,90 MAD/kWh : ajustez-le à votre facture réelle ou utilisez les Paramètres avancés.</li>
+        <li><strong>Les résultats sont-ils envoyés sur un serveur ?</strong> Non. Tous les calculs, exports, QR codes et sauvegardes s'exécutent localement dans votre navigateur, sans compte ni connexion externe.</li>
+        <li><strong>Les contrôles remplacent-ils un électricien ?</strong> Non : ils servent au prédimensionnement. Faites valider le tableau électrique, la ventilation et le CO₂ par un professionnel agréé.</li>
+      </ul>
+      <p><a class="modal-link" href="https://daelmed.ma/" target="_blank" rel="noopener noreferrer">Contacter DAELMED pour un conseil ou un devis ↗</a></p>`,
+    ar: `<p><strong>الأسئلة الشائعة</strong></p>
+      <ul class="modal-list">
+        <li><strong>لماذا 21,548 BTU/رطل للبروبان؟</strong> وهي القيمة الحرارية الدنيا المعتمدة للبروبان؛ أما 22,000 BTU/رطل فتقريب شائع يبالغ في تقدير استقلالية CO₂.</li>
+        <li><strong>لماذا قاعدة 30 / 50 واط لكل قدم²؟</strong> كثافة الإضاءة المرجعية معرّفة بالقدم المربع؛ حتى عند الإدخال بالأمتار تُحوّل المساحة إلى أقدام مربعة قبل الحساب.</li>
+        <li><strong>ما التعرفة الكهربائية المناسبة؟</strong> الافتراضي 0.0901 درهم/kWh (ONEE المنزلي)، وضبط المغرب يقترح 0.90 درهم: عدّلها وفق فاتورتك الفعلية أو من الإعدادات المتقدمة.</li>
+        <li><strong>هل تُرسل النتائج إلى خادم؟</strong> لا. جميع الحسابات والتصديرات ورموز QR والحفظ تتم محلياً في متصفحك دون حساب أو اتصال خارجي.</li>
+        <li><strong>هل تغني الفحوصات عن مهندس أو كهربائي؟</strong> لا، هي للتصميم المبدئي فقط؛ يُرجى اعتماد التركيب الكهربائي والتهوية وCO₂ من مختص مرخص.</li>
+      </ul>
+      <p><a class="modal-link" href="https://daelmed.ma/" target="_blank" rel="noopener noreferrer">اطلب استشارة أو عرض سعر من DAELMED ↗</a></p>`
+  };
+
   /* ---------- Validation UX ---------- */
   function errorHost(section) {
     const panel = $('s-' + section);
@@ -409,6 +475,7 @@
       b.textContent = COPY_I18N[lang].label;
       b.classList.remove('copied');
     });
+    qsa('.help-btn').forEach((b) => b.setAttribute('aria-label', lang === 'ar' ? 'مساعدة' : 'Aide'));
     qsa('.circ-device').forEach((dev, i) => {
       const t = CIRCUIT_I18N[lang];
       setTxt('circ-title-' + (i + 1), t.device + ' ' + (i + 1));
@@ -1132,6 +1199,37 @@
     </div>`);
   }
 
+  /* ---------- Contextual help & What's new ---------- */
+  function initHelpButtons() {
+    Object.keys(HELP_I18N.fr).forEach((id) => {
+      const label = document.querySelector(`label[for="${id}"]`);
+      if (!label || label.parentNode.querySelector('.help-btn')) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'help-btn'; b.dataset.action = 'help'; b.dataset.help = id;
+      b.textContent = '?'; b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-label', lang === 'ar' ? 'مساعدة' : 'Aide');
+      label.parentNode.appendChild(b);
+    });
+  }
+  function closeHelp() {
+    const p = $('help-popover'); if (p) p.hidden = true;
+    qsa('.help-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  }
+  function showHelp(id) {
+    const text = (HELP_I18N[lang] || HELP_I18N.fr)[id];
+    const p = $('help-popover');
+    if (!text || !p) return;
+    const label = document.querySelector(`label[for="${id}"]`);
+    setTxt('help-title', (label ? label.textContent.replace(/\s+/g, ' ').trim() : id));
+    setTxt('help-text', text);
+    p.hidden = false;
+    qsa('.help-btn').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.help === id)));
+  }
+  function showWhatsNew(markSeen = true) {
+    if (markSeen && canStore) try { localStorage.setItem(WHATSNEW_KEY, '1'); } catch (_) {}
+    openModal(lang === 'ar' ? 'ما الجديد في الإصدار 1.2' : 'Nouveautés — version 1.2', WHATSNEW_I18N[lang]);
+  }
+
   function loadScenarios() { if (!canStore) return {}; try { return JSON.parse(localStorage.getItem(SCENARIO_KEY) || '{}') || {}; } catch (_) { return {}; } }
   function scenarioLabel(key) { const data = loadScenarios(); return (data[key] && data[key].name) || key; }
   function refreshScenarioOptions() {
@@ -1193,6 +1291,10 @@
     'export-csv': () => exportCsv(),
     import: () => $('import-file')?.click(),
     'modal-close': () => closeModal(),
+    help: (el) => { if ($('help-popover') && !$('help-popover').hidden && $('help-popover').dataset.id === el.dataset.help) closeHelp(); else { const p = $('help-popover'); if (p) p.dataset.id = el.dataset.help; showHelp(el.dataset.help); } },
+    'help-close': () => closeHelp(),
+    whatsnew: () => showWhatsNew(),
+    faq: () => openModal(lang === 'ar' ? 'الأسئلة الشائعة' : 'Questions fréquentes', FAQ_I18N[lang]),
     'copy-sheet': () => copySheet(),
     'adv-reset': () => resetAdvanced(),
     print: () => printPage(),
@@ -1229,7 +1331,10 @@
     if (ev.target && ev.target.id === 'import-file') { importFile(ev.target.files && ev.target.files[0]); ev.target.value = ''; }
   });
   document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && $('modal') && !$('modal').hidden) { closeModal(); return; }
+    if (ev.key === 'Escape') {
+      if ($('modal') && !$('modal').hidden) { closeModal(); return; }
+      if ($('help-popover') && !$('help-popover').hidden) { closeHelp(); return; }
+    }
     const tab = ev.target.closest('[role="tab"]');
     if (!tab) return;
     const tabs = qsa('[role="tab"]');
@@ -1279,6 +1384,7 @@
   const shared = decodeShare(qShare);
   if (shared && shared.values) applyValues(shared.values);
 
+  initHelpButtons();
   applyStaticI18n();
   applyUnitLabels();
   qsa('.unit-btn').forEach((b) => {
@@ -1291,6 +1397,11 @@
   show(currentTab, { sync: false });
   recalcAll();
   syncUrlState();
+  if (canStore && !params.toString()) {
+    let seen = false;
+    try { seen = localStorage.getItem(WHATSNEW_KEY) === '1'; } catch (_) {}
+    if (!seen) showWhatsNew(true);
+  }
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }

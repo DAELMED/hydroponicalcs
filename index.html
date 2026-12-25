@@ -133,6 +133,8 @@
       <input type="file" id="import-file" accept=".json,.csv,application/json,text/csv" hidden>
       <button type="button" class="preset-btn" data-action="print"><span class="tl" data-fr="Imprimer / PDF" data-ar="طباعة / PDF">Imprimer / PDF</span></button>
       <button type="button" class="preset-btn" data-action="toggle-save" id="btn-toggle-save" aria-pressed="true"><span class="tl" data-fr="Sauvegarde auto: ON" data-ar="حفظ تلقائي: تشغيل">Sauvegarde auto: ON</span></button>
+      <button type="button" class="preset-btn" data-action="whatsnew" id="btn-whatsnew"><span class="tl" data-fr="Nouveautés 1.2" data-ar="ما الجديد 1.2">Nouveautés 1.2</span></button>
+      <button type="button" class="preset-btn" data-action="faq" id="btn-faq"><span class="tl" data-fr="FAQ" data-ar="أسئلة شائعة">FAQ</span></button>
       <button type="button" class="preset-btn preset-btn-danger" data-action="clear-saved"><span class="tl" data-fr="Effacer données locales" data-ar="مسح البيانات المحلية">Effacer données locales</span></button>
     </div>
   </div>
@@ -788,6 +790,11 @@
 
 </main>
 
+<div class="help-popover" id="help-popover" role="status" aria-live="polite" hidden>
+  <div class="help-head"><strong id="help-title"></strong><button type="button" class="modal-close" data-action="help-close" aria-label="Fermer / إغلاق">&times;</button></div>
+  <p id="help-text"></p>
+</div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
   <div class="modal-card">
     <div class="modal-head">
@@ -799,8 +806,13 @@
 </div>
 
 <footer>
-  <div class="container">
-    <p>© <span id="copy-year"></span> <span>daelmed.ma</span> · Hydroponicalcs · Maroc 🇲🇦</p>
+  <div class="container footer-inner">
+    <p>© <span id="copy-year"></span> <span>DAELMED SARL</span> · Hydroponicalcs <span id="app-version">v1.2.0</span> · Maroc 🇲🇦</p>
+    <p class="footer-links">
+      <a href="https://daelmed.ma/" target="_blank" rel="noopener noreferrer"><span class="tl" data-fr="Conseil & devis DAELMED" data-ar="استشارة وعرض سعر DAELMED">Conseil &amp; devis DAELMED</span> ↗</a>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="footer-link-btn" data-action="faq"><span class="tl" data-fr="FAQ" data-ar="أسئلة شائعة">FAQ</span></button>
+    </p>
   </div>
 </footer>
 

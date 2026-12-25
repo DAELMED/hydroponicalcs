@@ -519,6 +519,22 @@ body.ar .circ-remove{font-family:var(--font);}
 .m-100{left:100%;}
 .offscreen-ta{position:fixed;left:-9999px;top:0;opacity:0;}
 
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.footer-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.footer-links a,.footer-link-btn{color:var(--green-text);font-size:12px;font-weight:700;text-decoration:none;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;}
+.footer-links a:hover,.footer-link-btn:hover{text-decoration:underline;}
+
+/* ===== Contextual field help ===== */
+.help-btn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-inline-start:5px;border-radius:50%;border:1px solid var(--border);background:var(--green-bg);color:var(--green-text);font-family:var(--mono);font-size:11px;font-weight:700;line-height:1;cursor:pointer;vertical-align:middle;padding:0;}
+.help-btn:hover,.help-btn[aria-expanded="true"]{border-color:var(--green);background:var(--green);color:var(--on-green);}
+.help-popover{position:fixed;bottom:20px;inset-inline-end:20px;z-index:250;max-width:340px;width:calc(100vw - 40px);background:var(--card);border:1px solid var(--border-lit);border-radius:10px;padding:14px 16px;box-shadow:0 14px 40px var(--shadow);}
+.help-popover[hidden]{display:none;}
+.help-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;}
+.help-head strong{font-size:13px;color:var(--green-text);}
+.help-head .modal-close{width:26px;height:26px;font-size:16px;flex:0 0 auto;}
+.help-popover p{font-size:12px;line-height:1.6;color:var(--text);}
+@media print{.help-btn,.help-popover{display:none !important;}}
+
 /* ===== Modal (QR, What's new) ===== */
 .modal{position:fixed;inset:0;z-index:300;background:rgba(3,8,14,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;}
 .modal[hidden]{display:none;}
@@ -536,6 +552,8 @@ body.ar .circ-remove{font-family:var(--font);}
 .modal-list{margin:8px 0 0 18px;padding:0;}
 .modal-list li{margin-bottom:8px;}
 .modal-list strong{color:var(--green-text);}
+.modal-link{color:var(--green-text);font-weight:700;text-decoration:none;}
+.modal-link:hover{text-decoration:underline;}
 @media print{.modal{display:none !important;}}
 
 /* ===== Advanced parameters & reverse calculators ===== */
