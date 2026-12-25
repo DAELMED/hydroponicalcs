@@ -8,16 +8,19 @@
   const HC = window.HydroCalc;
   const $ = (id) => document.getElementById(id);
   const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const setTxt = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+  const setTxt = (id, value) => { const el = $(id); if (el && el.textContent !== value) el.textContent = value; };
   const num = (id) => Number($(id) && $(id).value);
   const fmt = (n, dec = 2) => (n === null || n === undefined || isNaN(n)) ? '\u2014' : Number(n).toFixed(dec);
 
+  let INIT_DONE = false;
   function pop(el, val, dec = 1) {
     if (!el) return;
-    el.textContent = (val === null || val === undefined || isNaN(val)) ? '\u2014' : Number(val).toFixed(dec);
+    const text = (val === null || val === undefined || isNaN(val)) ? '\u2014' : Number(val).toFixed(dec);
+    if (el.textContent === text) return;
+    el.textContent = text;
+    if (!INIT_DONE) return;
     el.classList.remove('pop');
-    void el.offsetWidth;
-    el.classList.add('pop');
+    requestAnimationFrame(() => el.classList.add('pop'));
   }
 
   /* ---------- State ---------- */
@@ -177,10 +180,7 @@
       generic: () => 'يرجى التحقق من القيم المدخلة.'
     }
   };
-  const FIELD_LABELS = {
-    fr: { l: 'Longueur', w: 'Largeur', h: 'Hauteur / profondeur', res: 'Capacit\u00e9 propane', gen: 'Puissance g\u00e9n\u00e9rateur', plants: 'Nombre de plantes', waterL: 'Eau par plante', runoff: '\u00c9coulement', hvac: 'HVAC', sweat: 'Transpiration', watt: 'Puissance / wattage', lamps: 'Nombre d\'ampoules', hours: 'Heures/jour', days: 'Jours', rate: 'Tarif kWh', volt: 'Voltage', qty: 'Quantit\u00e9', trays: 'Nombre de tables', n: 'Nombre d\'ampoules' },
-    ar: { l: 'الطول', w: 'العرض', h: 'الارتفاع / العمق', res: 'سعة البروبان', gen: 'قدرة المولد', plants: 'عدد النباتات', waterL: 'الماء لكل نبتة', runoff: 'نسبة التدفق', hvac: 'HVAC', sweat: 'التعرق', watt: 'القدرة بالواط', lamps: 'عدد المصابيح', hours: 'ساعات/يوم', days: 'الأيام', rate: 'سعر kWh', volt: 'الجهد', qty: 'الكمية', trays: 'عدد الطاولات', n: 'عدد المصابيح' }
-  };
+  const FIELD_LABELS = HC.FIELD_LABELS;
 
   const SHEET_I18N = {
     fr: {
@@ -445,10 +445,10 @@
 
   /* ---------- Language & units ---------- */
 
-  function applyStaticI18n() {
+  function applyStaticI18n(doRecalc = true) {
     qsa('[data-fr]').forEach((el) => {
       const v = el.getAttribute('data-' + lang);
-      if (v !== null) el.textContent = v;
+      if (v !== null && el.textContent !== v) el.textContent = v;
     });
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
@@ -487,7 +487,7 @@
     });
     // Re-render localized validation messages if visible
     if (LAST.humif) renderHumif(LAST.humif);
-    recalcAll();
+    if (doRecalc) recalcAll();
   }
 
   function applyUnitLabels() {
@@ -518,7 +518,7 @@
   function setLang(l, updateUrl = true) {
     if (l !== 'fr' && l !== 'ar') return;
     lang = l;
-    applyStaticI18n();
+    applyStaticI18n(false);
     applyUnitLabels();
     recalcAll();
     if (updateUrl) syncUrlState();
@@ -590,6 +590,8 @@
     });
     const d = TAB_DESC[id];
     if (d) setTxt('hsub', d[lang] || d.fr);
+    if (id === 'check') recalcChecks();
+    if (id === 'sheet') recalcSheet();
     if (opts.sync !== false) { syncUrlState(); scheduleSave(); }
   }
 
@@ -928,6 +930,7 @@
   function recalcChecks() {
     const c = currentCompliance();
     LAST.compliance = c;
+    if (currentTab !== 'check') return;
     const t = CHECK_I18N[lang];
     setTxt('chk-status', t.overall[c.status]);
     setTxt('chk-count', `${c.passed} OK · ${c.warnings} ${lang === 'ar' ? 'تحذير' : 'alerte(s)'} · ${c.failures} ${lang === 'ar' ? 'خطأ' : 'échec(s)'}`);
@@ -960,6 +963,7 @@
   function recalcSheet() {
     const sheet = buildSheet();
     LAST.sheet = sheet;
+    if (currentTab !== 'sheet') return;
     const t = SHEET_I18N[lang];
     const stamp = $('sheet-stamp');
     if (stamp) stamp.textContent = `${t.status[complianceStatus(sheet)]} · ${new Date().toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-MA')}`;
@@ -1067,6 +1071,7 @@
   }
 
   /* ---------- Event delegation ---------- */
+  const SHARE_FIELDS = qsa('[data-recalc]').map((el) => el.id).filter(Boolean);
   function getAllValues() {
     const values = {};
     qsa('[data-recalc]').forEach((el) => { if (el.id && !el.readOnly) values[el.id] = el.value; });
@@ -1079,13 +1084,31 @@
     if (Array.isArray(payload.devices) && payload.devices.length) { $('circ-devices').innerHTML = payload.devices.map((d, i) => deviceRow(i + 1, d[0] ?? 1, d[1] ?? 0)).join(''); circCount = payload.devices.length; }
     Object.entries(values).forEach(([id, val]) => { const el = $(id); if (el && !el.readOnly && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) el.value = String(val); });
   }
+  function encodeShare(payload) {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeShare(raw) {
+    if (!raw) return null;
+    try {
+      const b64 = raw.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((raw.length + 3) % 4);
+      const data = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      if (data && data.v === 2 && Array.isArray(data.f)) {
+        const fields = {};
+        SHARE_FIELDS.forEach((id, i) => { if (data.f[i] != null && data.f[i] !== '') fields[id] = String(data.f[i]); });
+        return { fields, devices: [] };
+      }
+      return data && data.values ? data.values : data;
+    } catch (_) { return null; }
+  }
   function buildShareUrl() {
     const url = new URL(window.location.href);
     url.searchParams.set('lang', lang); url.searchParams.set('tab', currentTab); url.searchParams.set('unit', unitSys); url.searchParams.set('theme', themePref);
-    try { const payload = JSON.stringify({ v: 1, values: getAllValues() }); const encoded = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); url.searchParams.set('s', encoded); } catch (_) {}
+    try {
+      const compact = { v: 2, f: SHARE_FIELDS.map((id) => { const el = $(id); return el && !el.readOnly ? el.value : ''; }) };
+      url.searchParams.set('s', encodeShare(compact));
+    } catch (_) {}
     return url.toString();
   }
-  function decodeShare(raw) { if (!raw) return null; try { const b64 = raw.replace(/-/g,'+').replace(/_/g,'/') + '==='.slice((raw.length + 3) % 4); return JSON.parse(decodeURIComponent(escape(atob(b64)))); } catch (_) { return null; } }
   async function shareLink() {
     const url = buildShareUrl();
     try { await navigator.clipboard.writeText(url); showToolStatus(UI_I18N[lang].share); }
@@ -1156,7 +1179,7 @@
     if (data.unitSys === 'us' || data.unitSys === 'eu') unitSys = data.unitSys;
     if (data.theme === 'light' || data.theme === 'dark' || data.theme === 'auto') applyTheme(data.theme, true);
     if (Array.isArray(data.devices) && data.devices.length) { $('circ-devices').innerHTML = data.devices.map((d, i) => deviceRow(i + 1, d[0] ?? 1, d[1] ?? 0)).join(''); circCount = data.devices.length; }
-    applyStaticI18n(); applyUnitLabels();
+    applyStaticI18n(false); applyUnitLabels();
     qsa('.unit-btn').forEach((b) => { const active = b.dataset.unit === unitSys; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
     show(data.tab && $('s-' + data.tab) ? data.tab : currentTab, { sync: false });
     recalcAll(); syncUrlState(); scheduleSave();
@@ -1189,12 +1212,14 @@
   function showQrModal() {
     if (!window.HCQR) return;
     const url = buildShareUrl();
-    const svg = window.HCQR.toSvg(window.HCQR.encode(url));
-    const t = UI_I18N[lang];
-    openModal(t.qrTitle, `<div class="qr-box">
-      <div class="qr-frame">${svg}</div>
-      <p>${t.qrHint}</p>
-      <p class="qr-link">${url.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>
+    let body = `<p>${lang === 'ar' ? 'الرابط طويل جداً لرمز QR؛ استخدم نسخ الرابط.' : 'Lien trop long pour un QR code : utilisez la copie du lien.'}</p>`;
+    try {
+      const svg = window.HCQR.toSvg(window.HCQR.encode(url));
+      body = `<div class="qr-frame">${svg}</div>
+        <p>${UI_I18N[lang].qrHint}</p>
+        <p class="qr-link">${url.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`;
+    } catch (_) {}
+    openModal(UI_I18N[lang].qrTitle, `<div class="qr-box">${body}
       <div class="modal-actions"><button type="button" class="preset-btn" data-action="share-link"><span class="tl" data-fr="Copier le lien" data-ar="نسخ الرابط">Copier le lien</span></button></div>
     </div>`);
   }
@@ -1237,7 +1262,7 @@
     qsa('option', sel).forEach((o) => { const k = o.value; o.textContent = scenarioLabel(k); });
   }
   function saveScenario() { if (!canStore) { showToolStatus(UI_I18N[lang].shareFail); return; } const key = ($('scenario-select') && $('scenario-select').value) || 'A'; const data = loadScenarios(); const existing = data[key] || {}; data[key] = { v: 2, name: existing.name || key, lang, unitSys, tab: currentTab, theme: themePref, values: getAllValues(), savedAt: new Date().toISOString() }; try { localStorage.setItem(SCENARIO_KEY, JSON.stringify(data)); refreshScenarioOptions(); showToolStatus(UI_I18N[lang].scenarioSaved + ' (' + scenarioLabel(key) + ')'); } catch (_) {} }
-  function loadScenario() { const key = ($('scenario-select') && $('scenario-select').value) || 'A'; const data = loadScenarios(); const sc = data[key]; if (!sc) { showToolStatus(UI_I18N[lang].scenarioEmpty + ' (' + key + ')'); return; } if (sc.lang === 'ar' || sc.lang === 'fr') lang = sc.lang; if (sc.unitSys === 'us' || sc.unitSys === 'eu') unitSys = sc.unitSys; if (sc.tab && $('s-' + sc.tab)) currentTab = sc.tab; if (sc.theme) applyTheme(sc.theme, true); applyValues(sc.values || {}); applyStaticI18n(); applyUnitLabels(); qsa('.unit-btn').forEach((b) => { const active = b.dataset.unit === unitSys; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); }); show(currentTab, { sync: false }); recalcAll(); syncUrlState(); scheduleSave(); showToolStatus(UI_I18N[lang].scenarioLoaded + ' (' + scenarioLabel(key) + ')'); }
+  function loadScenario() { const key = ($('scenario-select') && $('scenario-select').value) || 'A'; const data = loadScenarios(); const sc = data[key]; if (!sc) { showToolStatus(UI_I18N[lang].scenarioEmpty + ' (' + key + ')'); return; } if (sc.lang === 'ar' || sc.lang === 'fr') lang = sc.lang; if (sc.unitSys === 'us' || sc.unitSys === 'eu') unitSys = sc.unitSys; if (sc.tab && $('s-' + sc.tab)) currentTab = sc.tab; if (sc.theme) applyTheme(sc.theme, true); applyValues(sc.values || {}); applyStaticI18n(false); applyUnitLabels(); qsa('.unit-btn').forEach((b) => { const active = b.dataset.unit === unitSys; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); }); show(currentTab, { sync: false }); recalcAll(); syncUrlState(); scheduleSave(); showToolStatus(UI_I18N[lang].scenarioLoaded + ' (' + scenarioLabel(key) + ')'); }
   function renameScenario() {
     if (!canStore) return;
     const key = ($('scenario-select') && $('scenario-select').value) || 'A';
@@ -1385,7 +1410,7 @@
   if (shared && shared.values) applyValues(shared.values);
 
   initHelpButtons();
-  applyStaticI18n();
+  applyStaticI18n(false);
   applyUnitLabels();
   qsa('.unit-btn').forEach((b) => {
     const active = b.dataset.unit === unitSys;
@@ -1405,4 +1430,5 @@
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
+  INIT_DONE = true;
 })();
