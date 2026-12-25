@@ -244,8 +244,14 @@
   };
 
   /* ---------- Validation UX ---------- */
+  function errorHost(section) {
+    const panel = $('s-' + section);
+    if (panel) return panel.querySelector('.card:not(.card-result)');
+    const anchor = $({ 'rev-elec': 'rev-budget', 'rev-circuit': 'rev-breaker' }[section]);
+    return anchor ? anchor.closest('.reverse-card') : null;
+  }
   function showError(section, err, ids = []) {
-    const card = $('s-' + section)?.querySelector('.card:not(.card-result)');
+    const card = errorHost(section);
     if (!card) return;
     let box = card.querySelector('.field-error');
     if (!box) {
@@ -262,7 +268,7 @@
   }
 
   function clearError(section, ids = []) {
-    const card = $('s-' + section)?.querySelector('.card:not(.card-result)');
+    const card = errorHost(section);
     const box = card && card.querySelector('.field-error');
     if (box) { box.textContent = ''; box.hidden = true; }
     ids.forEach((id) => { const el = $(id); if (el) el.removeAttribute('aria-invalid'); });
@@ -470,9 +476,29 @@
     calcWT(); calcAir(); calcSup(); calcBTU(); lumCalc();
   }
 
+  function applyAdvanced() {
+    CFG = HC.withConstants({
+      WATTS_MIN_PER_SQFT: num('adv-wmin'),
+      WATTS_OPT_PER_SQFT: num('adv-wopt'),
+      AIR_CHANGE_MIN: num('adv-air'),
+      PINTS_PER_LITRE: num('adv-pint'),
+      PROPANE_BTU_PER_LB: num('adv-propane'),
+      BREAKER_SAFETY_FACTOR: num('adv-safety')
+    });
+  }
+  function resetAdvanced() {
+    const defs = HC.CONSTANTS;
+    const set = (id, v) => { const el = $(id); if (el) el.value = String(v); };
+    set('adv-wmin', defs.WATTS_MIN_PER_SQFT); set('adv-wopt', defs.WATTS_OPT_PER_SQFT);
+    set('adv-air', defs.AIR_CHANGE_MIN); set('adv-pint', defs.PINTS_PER_LITRE);
+    set('adv-propane', defs.PROPANE_BTU_PER_LB); set('adv-safety', defs.BREAKER_SAFETY_FACTOR);
+    recalcAll(); syncUrlState(); scheduleSave();
+  }
   function recalcAll() {
+    applyAdvanced();
     recalcUnits();
     calcCO2(); calcHumif(); calcElec(false); calcCircuit();
+    reverseElec(); reverseCirc();
     recalcChecks();
     recalcSheet();
   }
@@ -508,14 +534,14 @@
     qsa('input,select', el).forEach((i) => i.removeAttribute('aria-invalid'));
     const box = el.querySelector('.field-error');
     if (box) { box.textContent = ''; box.hidden = true; }
-    const map = { wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup, elec: () => calcElec(false), watts: calcBTU, check: recalcChecks };
+    const map = { wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup, elec: () => calcElec(false), watts: calcBTU, check: recalcChecks, 'rev-elec': reverseElec, 'rev-circuit': reverseCirc };
     if (map[id]) map[id]();
   }
 
   /* ---------- 1. Reservoir ---------- */
   function calcWT() {
     const ids = ['wt-l', 'wt-w', 'wt-h'];
-    safe('wt', ids, () => HC.calculateReservoir({ l: num('wt-l'), w: num('wt-w'), h: num('wt-h'), unitSys }), (r) => {
+    safe('wt', ids, () => HC.calculateReservoir({ l: num('wt-l'), w: num('wt-w'), h: num('wt-h'), unitSys }, CFG), (r) => {
       const wt = WT_LABELS[lang][unitSys];
       pop($('wt-res'), r.primary, 1);
       setTxt('wt-gal', fmt(r.secondary, 1) + ' ' + r.secLabel);
@@ -530,7 +556,7 @@
   /* ---------- 2. CO2 ---------- */
   function calcCO2() {
     const ids = ['co2-res', 'co2-gen'];
-    safe('co2', ids, () => HC.calculateCO2({ res: num('co2-res'), gen: num('co2-gen') }), (r) => {
+    safe('co2', ids, () => HC.calculateCO2({ res: num('co2-res'), gen: num('co2-gen') }, CFG), (r) => {
       pop($('co2-res-val'), r.hours, 0);
       setTxt('co2-days', fmt(r.days, 1) + ' ' + (lang === 'ar' ? '\u064a\u0648\u0645' : 'j'));
       setTxt('co2-kbtu', fmt(r.kbtu, 0) + ' kBTU');
@@ -596,13 +622,13 @@
     safe('humif', ids, () => HC.calculateHumidifier({
       plants: num('hum-plants'), waterL: num('hum-water-l'),
       runoff: num('hum-runoff'), hvac: num('hum-hvac'), sweat: num('hum-sweat')
-    }), renderHumif);
+    }, CFG), renderHumif);
   }
 
   /* ---------- 4. Air CFM ---------- */
   function calcAir() {
     const ids = ['air-l', 'air-w', 'air-h'];
-    safe('air', ids, () => HC.calculateAir({ l: num('air-l'), w: num('air-w'), h: num('air-h'), unitSys }), (r) => {
+    safe('air', ids, () => HC.calculateAir({ l: num('air-l'), w: num('air-w'), h: num('air-h'), unitSys }, CFG), (r) => {
       pop($('air-res'), r.cfm, 0);
       setTxt('air-vol', fmt(r.vol, unitSys === 'us' ? 0 : 1) + ' ' + r.volLabel);
       setTxt('air-cfm25', fmt(r.cfm25, 0) + ' ' + r.cfmLabel);
@@ -625,11 +651,11 @@
   /* ---------- 6. Luminaire ---------- */
   function lumCalc() {
     const ids = ['lum-w', 'lum-l', 'lum-trays'];
-    safe('lum', ids, () => HC.calculateLuminaire({ unit: $('lum-unit').value, w: num('lum-w'), l: num('lum-l'), trays: num('lum-trays') }), (r) => {
+    safe('lum', ids, () => HC.calculateLuminaire({ unit: $('lum-unit').value, w: num('lum-w'), l: num('lum-l'), trays: num('lum-trays') }, CFG), (r) => {
       $('lum-total').value = r.areaSqFt.toFixed(3);
       setTxt('lum-sqft', r.areaSqFt.toFixed(1));
       qsa('.lum-ubl').forEach((el) => { el.textContent = $('lum-unit').value; });
-      HC.CONSTANTS.LUMINAIRE_WATTS.forEach((watt) => {
+      CFG.LUMINAIRE_WATTS.forEach((watt) => {
         setTxt('l' + watt, String(r.byWatt[watt].min));
         setTxt('l' + watt + 'o', String(r.byWatt[watt].opt));
       });
@@ -739,7 +765,7 @@
     qsa('.circ-device').forEach((dev, i) => {
       ids.push('circ-qty-' + (i + 1), 'circ-watts-' + (i + 1));
     });
-    safe('circuit', ids, () => HC.calculateCircuit({ volt: num('circ-volt'), devices }), (r) => {
+    safe('circuit', ids, () => HC.calculateCircuit({ volt: num('circ-volt'), devices }, CFG), (r) => {
       pop($('circ-breaker'), r.breaker, 0);
       setTxt('circ-watts', fmt(r.totalW, 0) + ' W');
       setTxt('circ-amp100', fmt(r.amp100, 2) + ' A');
@@ -761,7 +787,7 @@
   /* ---------- 9. Watts \u2192 BTU ---------- */
   function calcBTU() {
     const ids = ['btus-watt', 'btus-n'];
-    safe('btu', ids, () => HC.calculateBTU({ watt: num('btus-watt'), n: num('btus-n'), unitSys }), (r) => {
+    safe('btu', ids, () => HC.calculateBTU({ watt: num('btus-watt'), n: num('btus-n'), unitSys }, CFG), (r) => {
       const t = BTU_I18N[lang];
       const unitEl = $('btu-res').closest('.card-result').querySelector('.res-unit');
       if (unitSys === 'us') {
@@ -770,7 +796,7 @@
         setTxt('btu-watts', fmt(r.totalW, 0) + ' W');
         setTxt('btu-kwh', fmt(r.kw, 3) + ' ' + t.kwh);
         setTxt('btu-tons', fmt(r.tons, 2) + ' ' + t.tons);
-        setTxt('btu-ac', fmt(r.btuAC, 0) + ' ' + t.ac.replace('{t}', fmt(r.btuAC / HC.CONSTANTS.BTU_PER_TON, 2)));
+        setTxt('btu-ac', fmt(r.btuAC, 0) + ' ' + t.ac.replace('{t}', fmt(r.btuAC / CFG.BTU_PER_TON, 2)));
       } else {
         pop($('btu-res'), r.kw, 3);
         unitEl.textContent = t.euUnit;
@@ -779,6 +805,35 @@
         setTxt('btu-tons', fmt(r.acKw, 3) + ' ' + t.euAc);
         setTxt('btu-ac', t.euAlt.replace('{kw}', fmt(r.kw, 2)));
       }
+    });
+  }
+
+  /* ---------- Reverse calculators ---------- */
+  function reverseElec() {
+    const ids = ['rev-budget', 'rev-watt', 'rev-hours', 'rev-days', 'rev-tariff'];
+    safe('rev-elec', ids, () => HC.reverseBudget({
+      budget: num('rev-budget'), watt: num('rev-watt'), hours: num('rev-hours'),
+      days: num('rev-days'), tariff: num('rev-tariff')
+    }, CFG), (r) => {
+      setTxt('rev-lamps', String(r.lamps));
+      setTxt('rev-cost', fmt(r.cost, 2) + ' MAD');
+      setTxt('rev-rem', fmt(r.remainingBudget, 2) + ' MAD');
+      setTxt('rev-per-lamp', fmt(r.costPerLamp, 2) + ' MAD');
+    });
+  }
+  function reverseCirc() {
+    const ids = ['rev-breaker', 'rev-volt2'];
+    const devices = qsa('.circ-device').map((dev) => ({
+      qty: Number(dev.querySelector('.circ-qty').value),
+      watts: Number(dev.querySelector('.circ-watts').value)
+    }));
+    safe('rev-circuit', ids, () => HC.reverseCircuit({
+      breaker: num('rev-breaker'), volt: num('rev-volt2'), devices
+    }, CFG), (r) => {
+      setTxt('rev-maxamps', fmt(r.maxAmps, 2) + ' A');
+      setTxt('rev-maxwatts', fmt(r.maxWatts, 0) + ' W');
+      setTxt('rev-used', fmt(r.usedW, 0) + ' W');
+      setTxt('rev-remwatts', fmt(r.remainingWatts, 0) + ' W');
     });
   }
 
@@ -843,10 +898,15 @@
     if (stamp) stamp.textContent = `${t.status[complianceStatus(sheet)]} · ${new Date().toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-MA')}`;
     const grid = $('sheet-grid');
     if (!grid) return;
+    const rows = {
+      ...t.rows,
+      lumMin: `${lang === 'ar' ? 'الحد الأدنى' : 'Mini'} (${CFG.WATTS_MIN_PER_SQFT} W/pi²)`,
+      lumOpt: `${lang === 'ar' ? 'الأمثل' : 'Optimal'} (${CFG.WATTS_OPT_PER_SQFT} W/pi²)`
+    };
     grid.innerHTML = sheet.groups.map((grp) => `
       <div class="sheet-group">
         <div class="sheet-group-title">${t.groups[grp.key] || grp.key}</div>
-        ${grp.rows.map((r) => `<div class="sheet-row"><span class="sheet-key">${t.rows[r.key] || r.key}</span><span class="sheet-val">${formatSheetValue(r.key, r.value)}${r.unit ? ' ' + r.unit : ''}</span></div>`).join('')}
+        ${grp.rows.map((r) => `<div class="sheet-row"><span class="sheet-key">${rows[r.key] || r.key}</span><span class="sheet-val">${formatSheetValue(r.key, r.value)}${r.unit ? ' ' + r.unit : ''}</span></div>`).join('')}
       </div>`).join('');
   }
   function complianceStatus(sheet) { return sheet && sheet.compliance ? sheet.compliance.status : 'warn'; }
@@ -1107,6 +1167,7 @@
         wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup,
         lum: lumCalc, elec: () => calcElec(true), circuit: calcCircuit, btu: calcBTU,
         check: recalcChecks, sheet: recalcSheet,
+        'rev-elec': reverseElec, 'rev-circuit': reverseCirc,
         'add-device': addCircDevice, 'reset-circuit': resetCircuit
       }[el.dataset.calc] || (() => {}))();
     },
@@ -1133,6 +1194,7 @@
     import: () => $('import-file')?.click(),
     'modal-close': () => closeModal(),
     'copy-sheet': () => copySheet(),
+    'adv-reset': () => resetAdvanced(),
     print: () => printPage(),
     'clear-saved': () => clearSaved(),
     morocco: () => applyMoroccoPreset(),
@@ -1144,7 +1206,8 @@
   const RECALC = {
     wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup,
     lum: lumCalc, elec: () => calcElec(false), circuit: calcCircuit, btu: calcBTU,
-    check: recalcChecks, sheet: recalcSheet
+    check: recalcChecks, sheet: recalcSheet,
+    adv: recalcAll, 'rev-elec': reverseElec, 'rev-circuit': reverseCirc
   };
 
   document.addEventListener('click', (ev) => {

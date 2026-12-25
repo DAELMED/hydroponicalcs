@@ -538,6 +538,21 @@ body.ar .circ-remove{font-family:var(--font);}
 .modal-list strong{color:var(--green-text);}
 @media print{.modal{display:none !important;}}
 
+/* ===== Advanced parameters & reverse calculators ===== */
+.advanced{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 16px;margin-bottom:18px;}
+.advanced summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--green-text);list-style:none;}
+.advanced summary::-webkit-details-marker{display:none;}
+.advanced summary::before{content:'▸ ';}
+.advanced[open] summary::before{content:'▾ ';}
+.advanced-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:14px;}
+.advanced-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;}
+.advanced-foot p{font-size:11px;color:var(--muted);line-height:1.5;flex:1 1 320px;}
+.reverse-card{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;}
+.reverse-title{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green-text);margin-bottom:12px;}
+.reverse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;margin-bottom:12px;}
+@media(max-width:680px){.advanced-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media print{.advanced{display:none !important;}}
+
 /* ===== Compliance checks & Unified project sheet ===== */
 .check-hint{font-size:12px;color:var(--muted);line-height:1.55;margin:14px 0;}
 .check-list{display:flex;flex-direction:column;gap:9px;margin-top:16px;}

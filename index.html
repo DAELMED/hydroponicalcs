@@ -138,6 +138,22 @@
   </div>
   <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
 
+  <details class="advanced" id="advanced-panel">
+    <summary class="tl" data-fr="Paramètres avancés (constantes ajustables)" data-ar="إعدادات متقدمة (ثوابت قابلة للتعديل)">Paramètres avancés (constantes ajustables)</summary>
+    <div class="advanced-grid">
+      <div class="fg"><label for="adv-wmin"><span class="tl" data-fr="Éclairage minimum" data-ar="الإضاءة الدنيا">Éclairage minimum</span> <span class="u">W/pi²</span></label><div class="iw"><input type="number" inputmode="decimal" id="adv-wmin" min="5" max="200" step="1" value="30" data-recalc="adv"><span class="ub">W/pi²</span></div></div>
+      <div class="fg"><label for="adv-wopt"><span class="tl" data-fr="Éclairage optimal" data-ar="الإضاءة المثلى">Éclairage optimal</span> <span class="u">W/pi²</span></label><div class="iw"><input type="number" inputmode="decimal" id="adv-wopt" min="5" max="300" step="1" value="50" data-recalc="adv"><span class="ub">W/pi²</span></div></div>
+      <div class="fg"><label for="adv-air"><span class="tl" data-fr="Renouvellement d'air" data-ar="تجديد الهواء">Renouvellement d'air</span> <span class="u">min</span></label><div class="iw"><input type="number" inputmode="decimal" id="adv-air" min="1" max="60" step="1" value="5" data-recalc="adv"><span class="ub">min</span></div></div>
+      <div class="fg"><label for="adv-pint"><span class="tl" data-fr="Pintes impériales / L" data-ar="باينت إمبراطوري / لتر">Pintes impériales / L</span></label><div class="iw"><input type="number" inputmode="decimal" id="adv-pint" min="0.5" max="4" step="0.00001" value="1.75975" data-recalc="adv"><span class="ub">pt/L</span></div></div>
+      <div class="fg"><label for="adv-propane"><span class="tl" data-fr="Pouvoir calorifique propane" data-ar="القيمة الحرارية للبروبان">Pouvoir calorifique propane</span> <span class="u">BTU/lb</span></label><div class="iw"><input type="number" inputmode="decimal" id="adv-propane" min="1000" max="50000" step="1" value="21548" data-recalc="adv"><span class="ub">BTU/lb</span></div></div>
+      <div class="fg"><label for="adv-safety"><span class="tl" data-fr="Facteur disjoncteur" data-ar="معامل القاطع">Facteur disjoncteur</span></label><div class="iw"><input type="number" inputmode="decimal" id="adv-safety" min="1" max="2" step="0.01" value="1.25" data-recalc="adv"><span class="ub">×</span></div></div>
+    </div>
+    <div class="advanced-foot">
+      <p class="tl" data-fr="Ces constantes remplacent les valeurs par défaut pour tous les calculs, contrôles et la fiche projet. Elles sont incluses dans le lien de partage et les exports." data-ar="تستبدل هذه الثوابت القيم الافتراضية في جميع الحسابات والفحوصات وملف المشروع، وتُدرج في رابط المشاركة والتصديرات.">Ces constantes remplacent les valeurs par défaut pour tous les calculs.</p>
+      <button type="button" class="preset-btn" data-action="adv-reset"><span class="tl" data-fr="Rétablir les valeurs par défaut" data-ar="استعادة القيم الافتراضية">Rétablir les valeurs par défaut</span></button>
+    </div>
+  </details>
+
   <div class="tabs-wrap" role="tablist" aria-label="Calculateurs hydroponiques / الحاسبات">
     <button type="button" role="tab" class="tab active" id="t-wt" aria-selected=true aria-controls="s-wt" tabindex=0 data-action="tab" data-tab="wt"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span class="tl" data-fr="Réservoir" data-ar="الخزان">Réservoir</span></button>
     <button type="button" role="tab" class="tab" id="t-co2" aria-selected=false aria-controls="s-co2" tabindex=-1 data-action="tab" data-tab="co2"><span class="tab-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20"/><path d="M15 2v2.789a4 4 0 0 0 .672 2.219l.656.984A4 4 0 0 1 17 10.212V20"/><path d="M7 20h10"/></svg></span><span class="tl" data-fr="CO₂" data-ar="ثاني أكسيد الكربون">CO₂</span></button>
@@ -542,6 +558,22 @@
         </div>
       </div>
     </div>
+    <div class="reverse-card">
+      <div class="reverse-title tl" data-fr="Calcul inverse — Budget → nombre de lampes" data-ar="حساب عكسي — الميزانية → عدد المصابيح">Calcul inverse — Budget → nombre de lampes</div>
+      <div class="reverse-grid">
+        <div class="fg"><label for="rev-budget"><span class="tl" data-fr="Budget" data-ar="الميزانية">Budget</span> <span class="u">MAD</span></label><div class="iw"><input type="number" inputmode="decimal" id="rev-budget" min="1" value="5000" data-recalc="rev-elec"><span class="ub">MAD</span></div></div>
+        <div class="fg"><label for="rev-watt"><span class="tl" data-fr="Puissance lampe" data-ar="قدرة المصباح">Puissance lampe</span> <span class="u">W</span></label><div class="iw"><input type="number" inputmode="decimal" id="rev-watt" min="1" value="630" data-recalc="rev-elec"><span class="ub">W</span></div></div>
+        <div class="fg"><label for="rev-hours"><span class="tl" data-fr="Heures/jour" data-ar="ساعات/يوم">Heures/jour</span></label><div class="iw"><input type="number" inputmode="decimal" id="rev-hours" min="1" max="24" value="12" data-recalc="rev-elec"><span class="ub">h</span></div></div>
+        <div class="fg"><label for="rev-days"><span class="tl" data-fr="Jours" data-ar="الأيام">Jours</span></label><div class="iw"><input type="number" inputmode="decimal" id="rev-days" min="1" max="366" value="30" data-recalc="rev-elec"><span class="ub">j</span></div></div>
+        <div class="fg"><label for="rev-tariff"><span class="tl" data-fr="Tarif kWh" data-ar="سعر kWh">Tarif kWh</span> <span class="u">MAD</span></label><div class="iw"><input type="number" inputmode="decimal" id="rev-tariff" min="0.0001" step="0.0001" value="0.0901" data-recalc="rev-elec"><span class="ub">MAD</span></div></div>
+      </div>
+      <div class="bk-list">
+        <div class="bk-row"><span class="bk-lbl tl" data-fr="Lampes finançables" data-ar="عدد المصابيح الممكنة">Lampes finançables</span><span class="bk-val g" id="rev-lamps">—</span></div>
+        <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût correspondant" data-ar="التكلفة المقابلة">Coût correspondant</span><span class="bk-val b" id="rev-cost">—</span></div>
+        <div class="bk-row"><span class="bk-lbl tl" data-fr="Solde restant" data-ar="المتبقي من الميزانية">Solde restant</span><span class="bk-val" id="rev-rem">—</span></div>
+        <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par lampe (période)" data-ar="تكلفة المصباح (للفترة)">Coût par lampe</span><span class="bk-val a" id="rev-per-lamp">—</span></div>
+      </div>
+    </div>
     <div class="formula">
       <div class="formula-icon">💡</div>
       <div>
@@ -620,6 +652,19 @@
               <div class="chart" id="circ-chart" aria-label="Graphique charge circuit / رسم حمل الدائرة"></div>
             </div>
         </div>
+      </div>
+    </div>
+    <div class="reverse-card">
+      <div class="reverse-title tl" data-fr="Calcul inverse — Disjoncteur → puissance admissible" data-ar="حساب عكسي — القاطع → القدرة المسموحة">Calcul inverse — Disjoncteur → puissance admissible</div>
+      <div class="reverse-grid">
+        <div class="fg"><label for="rev-breaker"><span class="tl" data-fr="Calibre du disjoncteur" data-ar="معايرة القاطع">Calibre du disjoncteur</span> <span class="u">A</span></label><div class="iw"><input type="number" inputmode="decimal" id="rev-breaker" min="1" value="32" data-recalc="rev-circuit"><span class="ub">A</span></div></div>
+        <div class="fg"><label for="rev-volt2"><span class="tl" data-fr="Tension" data-ar="الجهد">Tension</span> <span class="u">V</span></label><div class="iw"><input type="number" inputmode="decimal" id="rev-volt2" min="1" value="220" data-recalc="rev-circuit"><span class="ub">V</span></div></div>
+      </div>
+      <div class="bk-list">
+        <div class="bk-row"><span class="bk-lbl tl" data-fr="Courant continu max (80%)" data-ar="أقصى تيار مستمر (80%)">Courant continu max</span><span class="bk-val g" id="rev-maxamps">—</span></div>
+        <div class="bk-row"><span class="bk-lbl tl" data-fr="Puissance installée max" data-ar="أقصى قدرة مركّبة">Puissance installée max</span><span class="bk-val b" id="rev-maxwatts">—</span></div>
+        <div class="bk-row"><span class="bk-lbl tl" data-fr="Charge déjà déclarée" data-ar="الحمل المصرّح به">Charge déjà déclarée</span><span class="bk-val" id="rev-used">—</span></div>
+        <div class="bk-row"><span class="bk-lbl tl" data-fr="Marge disponible" data-ar="الهامش المتاح">Marge disponible</span><span class="bk-val a" id="rev-remwatts">—</span></div>
       </div>
     </div>
     <div class="formula">
