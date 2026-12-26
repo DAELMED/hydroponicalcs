@@ -9,6 +9,16 @@
 
 [Français](#français) · [العربية](#العربية) · [Changelog](CHANGELOG.md) · [Contribuer](CONTRIBUTING.md) · [Sécurité](SECURITY.md)
 
+### Aperçu de l'interface v1.2
+
+| Tableau de bord · sombre (FR) | Interface arabe RTL (AR) |
+| :---: | :---: |
+| ![Tableau de bord sombre FR](docs/screenshots/desktop-fr-dark.png) | ![Interface arabe RTL](docs/screenshots/desktop-ar-dark.png) |
+
+| Mode clair (FR) | Mobile (AR) |
+| :---: | :---: |
+| ![Mode clair FR](docs/screenshots/desktop-fr-light.png) | ![Mobile arabe](docs/screenshots/mobile-ar-dark.png) |
+
 ---
 
 ## Français
@@ -47,7 +57,8 @@ Paramètres d'URL pris en charge : `lang` (`fr`/`ar`), `tab` (`wt`, `co2`, `humi
 - **Expérience utilisateur** : thème Jour/Nuit/Auto (`prefers-color-scheme`) mémorisé, état synchronisé dans l'URL, lien de partage incluant les valeurs saisies (`s`), copie du résultat, 3 gabarits rapides, préréglage **Maroc** (220 V / tarif ONEE ajustable / EU).
 - **Productivité** : 3 scénarios locaux A/B/C (enregistrer / charger / renommer), sauvegarde auto désactivable, effacement complet des données locales, impression / PDF.
 - **Visualisation** : jauges (circuit 80 %, capacité déshumidificateur) et graphiques de barres sans dépendance (coût électrique, modèles A70–A320 vs charge, courant/calibre du circuit).
-- **Mobile & accessibilité** : onglets fixes, `inputmode="decimal"`, contrastes conformes, **Lighthouse 100/100/100** (Accessibilité / Bonnes pratiques / SEO).
+- **Interface « tableau d'instruments » (v1.2)** : palette graphite & cuivre (vert réservé aux états « Conforme »), bandeau de lecture live du projet (réservoir / disjoncteur / ventilation / conformité), onglets regroupés en 3 familles, pastilles de statut et mini-jauges sur chaque résultat, tiroir repliable pour les outils secondaires, en-tête compact au défilement, typographie arabe ajustée, animations `prefers-reduced-motion`, et **fiche A4 imprimable** avec en-tête DAELMED et zone de validation.
+- **Mobile & accessibilité** : onglets fixes avec défilement `scroll-snap`, `inputmode="decimal"`, contrastes conformes, **Lighthouse ≥ 95 Performance et 100/100/100** (Accessibilité / Bonnes pratiques / SEO) sur FR/AR × sombre/clair.
 - **Version 1.2** : **Fiche Projet** imprimable/copiable réunissant les 9 calculateurs, **contrôles de conformité** (IEC 60364-5-52, NFPA 70 210.20(A), ONEE, DAELMED A70–A320), export/import **JSON/CSV**, **QR code** local pour le lien de partage, **paramètres avancés** (constantes ajustables + réinitialisation), **calculs inverses** (budget → lampes, disjoncteur → watts), aide contextuelle « ? », FAQ et lien de conseil/devis vers `https://daelmed.ma/`.
 - **Confidentialité** : aucun cookie, aucune donnée envoyée à un serveur ; tout reste dans `localStorage` de l'appareil.
 
@@ -84,7 +95,7 @@ Séparation stricte : `assets/calculators.js` est la **source de vérité** des 
 
 ```bash
 node --test tests/*.test.js             # 23 tests (calculs, QR, propriétés)
-node scripts/check_static.js            # 31 fichiers requis, 183 ids, 0 anomalie
+node scripts/check_static.js            # 31 fichiers requis, 192 ids, 0 anomalie
 node --check assets/app.js && node --check assets/calculators.js && node --check assets/qr.js
 ```
 
@@ -92,20 +103,30 @@ La CI (`test`) bloque toute fusion si un test échoue ; `main` est protégée (p
 
 ### Déploiement
 
-**GitHub Pages** : chaque push sur `main` déclenche `deploy.yml`. La branche de travail `ui-theme-share` est proposée via PR #1. **Release** : un tag `v*` (ou `release.yml` manuel) génère et publie automatiquement `hydroponicalcs-vX.Y.Z-cpanel.zip`.
+**GitHub Pages** : chaque push sur `main` déclenche `deploy.yml` (aperçu : `https://daelmed.github.io/hydroponicalcs/`). **Release** : un tag `v*` (ou `release.yml` manuel) génère et publie automatiquement `hydroponicalcs-vX.Y.Z-cpanel.zip`.
 
-**cPanel / `app.daelmed.ma` (sous-domaine)** :
-1. Déployer le contenu de `hydroponicalcs-cpanel.zip` (ou `git archive`) dans la racine du sous-domaine.
-2. Conserver `.htaccess` (**Show Hidden Files** activé dans File Manager) ; il applique les en-têtes de sécurité, le cache et `RewriteOptions InheritNone`.
-3. Si la racine du sous-domaine est **dans `public_html/`**, le `.htaccess` du site principal (`daelmed.ma`, Laravel) est hérité : isoler le document root dans un dossier hors `public_html/` ou conserver `RewriteOptions InheritNone`.
-4. Droits : fichiers `644`, dossiers `755`, propriétaire = utilisateur cPanel. Incrémenter `CACHE` dans `sw.js` à chaque release, puis `Ctrl+Shift+R` une fois.
-5. `frame-ancestors 'none'` ne peut pas être appliqué via `<meta>` : il doit l'être par le serveur (`.htaccess` / `_headers`).
+**cPanel / `app.daelmed.ma` (sous-domaine LiteSpeed)** :
+1. Vérifier dans `cPanel ← Subdomains` que le **Document Root** du sous-domaine est un dossier dédié, puis déployer le contenu du zip directement dans ce dossier (pas dans `public_html/` parent, pas dans un sous-dossier supplémentaire).
+2. **Droits obligatoires** : fichiers `644`, dossiers `755`, propriétaire = utilisateur cPanel (`File Manager ← Change Permissions`). Des fichiers en `600` produisent un **403 Forbidden** sur `styles.css`, `app.js` et les images alors que `index.html` s'ouvre.
+3. Activer **Show Hidden Files** pour voir `.htaccess` : il applique les en-têtes de sécurité et le cache. Il **ne contient volontairement aucune règle `mod_rewrite` ni `RewriteOptions InheritNone`** — sur les sous-domaines cPanel/LiteSpeed, cette directive a provoqué des **500 Internal Server Error** sur tous les chemins. En cas de 500 persistant, renommer temporairement `.htaccess` en `.htaccess.bak` et consulter `cPanel ← Metrics ← Error Log`.
+4. `frame-ancestors 'none'` ne peut pas être appliqué via `<meta>` : il nécessite le `.htaccess` côté serveur (le CSP de base reste actif via `<meta>`).
+5. Incrémenter `CACHE` dans `sw.js` à chaque release, puis `Ctrl+Shift+R` une fois.
 
 > ⚠️ Les résultats sont des **estimations d'ingénierie**. Toute installation électrique ou gaz doit être validée par un professionnel agréé.
 
 ---
 
 ## العربية
+
+### معاينة الواجهة (الإصدار 1.2)
+
+| لوحة التحكم · الوضع الداكن (FR) | الواجهة العربية RTL |
+| :---: | :---: |
+| ![الوضع الداكن FR](docs/screenshots/desktop-fr-dark.png) | ![الواجهة العربية RTL](docs/screenshots/desktop-ar-dark.png) |
+
+| الوضع الفاتح (FR) | الهاتف (AR) |
+| :---: | :---: |
+| ![الوضع الفاتح FR](docs/screenshots/desktop-fr-light.png) | ![الهاتف بالعربية](docs/screenshots/mobile-ar-dark.png) |
 
 **هيدروبونيكالكس DAELMED®** مجموعة من **9 حاسبات هندسية** لتصميم وتحديد أبعاد غرفة زراعة مائية (Hydroponics / Indoor)، من إنتاج **شركة دالميد ذ.م.م — المغرب 🇲🇦**. التطبيق **ثابت بالكامل**: بلا مكتبات، بلا بناء، بلا خادم، وبلا ملفات تتبع أو cookies. يعمل دون اتصال بعد أول تحميل (PWA)، وتبقى التفضيلات محفوظة محلياً على جهاز المستخدم فقط.
 
@@ -141,7 +162,8 @@ python -m http.server 8000
 - **تجربة استخدام**: وضع نهار/ليل/تلقائي محفوظ، مزامنة الحالة مع الرابط، مشاركة رابط تتضمن القيم المدخلة، نسخ النتيجة، 3 قوالب سريعة، وإعداد **المغرب** (220 فولت / تعرفة ONEE قابلة للتعديل / EU).
 - **الإنتاجية**: 3 سيناريوهات محلية A/B/C (حفظ/استرجاع/إعادة تسمية)، إيقاف الحفظ التلقائي، مسح البيانات المحلية، وطباعة / PDF.
 - **العرض المرئي**: مؤشرات حمل (الدائرة 80%، سعة مزيل الرطوبة) ورسوم بيانية بدون أي مكتبة (تكلفة الكهرباء، الطرازات A70–A320 مقابل الحمل، تيار/قاطع الدائرة).
-- **الهاتف والإتاحة**: تبويبات ثابتة، لوحة أرقام `inputmode="decimal"`، تباين مطابق، و**Lighthouse 100/100/100**.
+- **واجهة « لوحة أدوات » (1.2)**: لوحة ألوان غرافيت ونحاس (الأخضر محجوز لحالة « مطابق »)، شريط قراءة حيّة للمشروع (الخزان / القاطع / التهوية / التوافق)، تبويبات مجمّعة في 3 مجموعات، شارات حالة ومقاييس مصغّرة لكل نتيجة، درج قابل للطي للأدوات الثانوية، ترويسة مدمجة عند التمرير، خط عربي محسّن، احترام `prefers-reduced-motion`، و**ورقة طباعة A4** بترويسة DAELMED ومنطقة اعتماد.
+- **الهاتف والإتاحة**: تبويبات ثابتة بتمرير `scroll-snap`، لوحة أرقام `inputmode="decimal"`، تباين مطابق، و**Lighthouse ≥ 95 أداء و100/100/100** (إتاحة / أفضل ممارسات / SEO) عبر FR/AR × داكن/فاتح.
 - **الإصدار 1.2**: **ملف المشروع** جاهز للطباعة والنسخ يجمع الحاسبات التسع، **فحوصات التوافق** (IEC 60364-5-52، NFPA 70 210.20(A)، ONEE، DAELMED A70–A320)، تصدير/استيراد **JSON/CSV**، **رمز QR محلي** لرابط المشاركة، **إعدادات متقدمة** (ثوابت قابلة للتعديل + استعادة القيم)، **حسابات عكسية** (الميزانية ← المصابيح، القاطع ← القدرة)، مساعدة سياقية «؟»، أسئلة شائعة ورابط استشارة/عرض سعر عبر `https://daelmed.ma/`.
 - **الخصوصية**: بلا cookies ولا إرسال بيانات لأي خادم؛ كل شيء داخل `localStorage` على جهاز المستخدم.
 
@@ -178,7 +200,7 @@ hydroponicalcs/
 
 ```bash
 node --test tests/*.test.js             # 23 اختباراً (حسابات، QR، خصائص)
-node scripts/check_static.js            # 31 ملفاً مطلوباً، 183 معرّفاً، 0 مشكلة
+node scripts/check_static.js            # 31 ملفاً مطلوباً، 192 معرّفاً، 0 مشكلة
 node --check assets/app.js && node --check assets/calculators.js && node --check assets/qr.js
 ```
 
@@ -186,14 +208,14 @@ node --check assets/app.js && node --check assets/calculators.js && node --check
 
 ### النشر
 
-**GitHub Pages**: كل دفع إلى `main` يشغّل `deploy.yml`. التحديثات الأخيرة معروضة في PR #1 من الفرع `ui-theme-share`. **الإصدار**: وسم `v*` (أو تشغيل `release.yml` يدوياً) يُنشئ ويُنشر تلقائياً حزمة `hydroponicalcs-vX.Y.Z-cpanel.zip`.
+**GitHub Pages**: كل دفع إلى `main` يشغّل `deploy.yml` (معاينة: `https://daelmed.github.io/hydroponicalcs/`). **الإصدار**: وسم `v*` (أو تشغيل `release.yml` يدوياً) يُنشئ ويُنشر تلقائياً حزمة `hydroponicalcs-vX.Y.Z-cpanel.zip`.
 
-**cPanel / `app.daelmed.ma` (نطاق فرعي)**:
-1. ارفع محتويات `hydroponicalcs-cpanel.zip` إلى جذر النطاق الفرعي.
-2. احتفظ بملف `.htaccess` (فعّل **Show Hidden Files** في File Manager)؛ يطبّق ترويسات الأمان والتخزين المؤقت و`RewriteOptions InheritNone`.
-3. إذا كان جذر النطاق الفرعي **داخل `public_html/`**، فقد يَرِث `.htaccess` الخاص بالموقع الرئيسي (`daelmed.ma` / Laravel)؛ افصل الـ Document Root إلى مجلد خارج `public_html/` أو حافظ على `RewriteOptions InheritNone`.
-4. الصلاحيات: الملفات `644` والمجلدات `755` بمالك مستخدم cPanel. عند كل إصدار ارفع `CACHE` في `sw.js` ثم اعمل `Ctrl+Shift+R` مرة واحدة.
-5. لا يمكن تفعيل `frame-ancestors 'none'` عبر `<meta>`؛ يجب تطبيقه على مستوى الخادم (`.htaccess` / `_headers`).
+**cPanel / `app.daelmed.ma` (نطاق فرعي LiteSpeed)**:
+1. تحقق في `cPanel ← Subdomains` من أن **Document Root** للنطاق الفرعي مجلد مستقل، ثم ارفع محتويات الحزمة مباشرة داخله (لا داخل `public_html/` الأب ولا داخل مجلد إضافي).
+2. **الصلاحيات إلزامية**: الملفات `644` والمجلدات `755` بمالك مستخدم cPanel (`File Manager ← Change Permissions`). الصلاحيات `600` تُنتج **403 Forbidden** على `styles.css` و`app.js` والصور بينما يفتح `index.html` فقط.
+3. فعّل **Show Hidden Files** لرؤية `.htaccess`؛ يطبّق ترويسات الأمان والتخزين المؤقت. وهو **لا يحتوي عمداً على أي `mod_rewrite` ولا `RewriteOptions InheritNone`**، لأن هذا الخيار تسبب في **500 Internal Server Error** على جميع المسارات في استضافة cPanel/LiteSpeed. عند استمرار 500، أعد تسمية `.htaccess` مؤقتاً إلى `.htaccess.bak` وراجع `cPanel ← Metrics ← Error Log`.
+4. لا يمكن تفعيل `frame-ancestors 'none'` عبر `<meta>`؛ يحتاج `.htaccess` على الخادم (CSP الأساسي يبقى فعّالاً عبر `<meta>`).
+5. عند كل إصدار ارفع `CACHE` في `sw.js` ثم اعمل `Ctrl+Shift+R` مرة واحدة.
 
 > ⚠️ النتائج **تقديرات هندسية**؛ يجب مراجعة أي تركيب كهربائي أو غازي من قِبل تقني معتمد.
 

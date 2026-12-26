@@ -27,6 +27,7 @@ jobs:
       - name: Build cPanel upload package
         run: |
           TAG="${GITHUB_REF_NAME:-${{ inputs.tag }}}"
+          chmod -R a+rX index.html manifest.webmanifest sw.js .htaccess _headers robots.txt sitemap.xml LICENSE README.md CHANGELOG.md assets
           zip -q -r "hydroponicalcs-${TAG}-cpanel.zip" \
             index.html manifest.webmanifest sw.js .htaccess _headers \
             robots.txt sitemap.xml LICENSE README.md CHANGELOG.md assets

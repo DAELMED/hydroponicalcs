@@ -11,11 +11,17 @@ All notable changes to Hydroponicalcs by DAELMED® are documented here.
 - **Paramètres avancés** : ajustement des constantes (30/50 W/pi², 5 min, 1,75975 pt/L, 21 548 BTU/lb, facteur 1,25) avec réinitialisation et propagation à tous les calculs, contrôles et exports.
 - **Calculs inverses** : Budget → nombre de lampes et Disjoncteur → puissance admissible.
 - **Aide & accompagnement** : boutons d'aide contextuelle « ? » (FR/AR), fenêtre « Nouveautés », FAQ intégrée et lien de conseil/devis vers `https://daelmed.ma/`.
+- **Interface « tableau d'instruments »** : palette graphite/cuivre (vert réservé aux états Conforme), bandeau de lecture live (`Réservoir / Disjoncteur / Ventilation / Conformité`), onglets regroupés en 3 familles, pastilles de statut et mini-jauges CSP-safe sur les résultats, tiroir repliable pour les outils secondaires, en-tête compact au défilement, typographie arabe retravaillée, `prefers-reduced-motion`, feuille d'impression A4 avec en-tête et zone de validation, et captures d'écran `docs/screenshots/`.
 - **Qualité** : schéma de validation partagé (`SCHEMA`, `FIELD_LABELS`), tests property-based (23 tests au total), smoke test Playwright et budget Lighthouse (Performance ≥ 95, Accessibilité/Bonnes pratiques/SEO 100 ; FR/AR × sombre/clair) intégrés dans la check `test` de la CI.
 
 ### Changed
-- Logo officiel DAELMED embarqué localement (`assets/logo-wt.png`, `assets/logo-bk.png`), suppression de l'ancien `assets/logo.jpg`, régénération de `assets/og-image.png`.
+- Logo officiel DAELMED embarqué localement (`assets/logo-wt.png`, `assets/logo-bk.png`), suppression de l'ancien `assets/logo.jpg`, régénération de `assets/og-image.png` et synchronisation de `theme-color` / `manifest.webmanifest`.
 - Version affichée dans le pied de page synchronisée avec `sw.js` et `CHANGELOG.md` (`1.2.0`), cache hors-ligne `hydroponicalcs-1.2.0-v7`.
+- README FR/AR enrichi (aperçus visuels, fonctionnalités 1.2, procédure de déploiement cPanel/LiteSpeed corrigée).
+
+### Fixed
+- **cPanel / LiteSpeed** : suppression de `RewriteOptions InheritNone` et du bloc `mod_rewrite` inutile dans `.htaccess` (provoquait des `500 Internal Server Error` sur tous les chemins du sous-domaine) ; toutes les directives restent protégées par `<IfModule>`.
+- **Déploiement** : les zips cPanel sont générés avec des permissions Unix `644` (fichiers) / `755` (dossiers) afin d'éviter les `403 Forbidden` sur les ressources statiques après extraction.
 
 [1.2.0]: https://github.com/DAELMED/hydroponicalcs/releases/tag/v1.2.0
 

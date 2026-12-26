@@ -18,6 +18,8 @@ node_modules/
 dist/
 build/
 *.log
+hydroponicalcs.zip
+hydroponicalcs-cpanel*.zip
 
 # Never commit tenders, contracts, quotes or customer documents
 *.pdf
