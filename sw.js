@@ -1,13 +1,16 @@
-/* Hydroponicalcs DAELMED — offline service worker (cache-first for static assets) */
+﻿/* Hydroponicalcs DAELMED — offline service worker (cache-first for static assets) */
 'use strict';
-const CACHE = 'hydroponicalcs-v2';
+const VERSION = '1.2.0';
+const CACHE = `hydroponicalcs-${VERSION}-v7`;
 const ASSETS = [
   './',
   './index.html',
   './assets/styles.css',
   './assets/calculators.js',
+  './assets/qr.js',
   './assets/app.js',
-  './assets/logo.jpg',
+  './assets/logo-wt.png',
+  './assets/logo-bk.png',
   './assets/favicon.png',
   './assets/og-image.png',
   './assets/fonts/plus-jakarta-sans-latin.woff2',

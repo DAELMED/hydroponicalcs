@@ -1,0 +1,41 @@
+name: Release package (cPanel zip)
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version tag (e.g. v1.2.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Quality gate
+        run: |
+          node --test tests/*.test.js
+          node scripts/check_static.js
+      - name: Build cPanel upload package
+        run: |
+          TAG="${GITHUB_REF_NAME:-${{ inputs.tag }}}"
+          zip -q -r "hydroponicalcs-${TAG}-cpanel.zip" \
+            index.html manifest.webmanifest sw.js .htaccess _headers \
+            robots.txt sitemap.xml LICENSE README.md CHANGELOG.md assets
+          ls -lh "hydroponicalcs-${TAG}-cpanel.zip"
+      - name: Publish GitHub Release with attached zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME:-${{ inputs.tag }}}"
+          gh release create "$TAG" "hydroponicalcs-${TAG}-cpanel.zip" \
+            --title "Hydroponicalcs $TAG — DAELMED" \
+            --generate-notes
