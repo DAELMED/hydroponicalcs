@@ -236,6 +236,10 @@
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Plantes (moyennes, 1.5 gal)" data-ar="نباتات متوسطة (1.5 غالون)">Moyennes (1.5 gal)</span><span class="bk-val a" id="wt-pm">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Plantes (grandes, 2.5 gal)" data-ar="نباتات كبيرة (2.5 غالون)">Grandes (2.5 gal)</span><span class="bk-val r" id="wt-pl">—</span></div>
         </div>
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Capacité en plantes selon la taille" data-ar="سعة النباتات حسب الحجم">Capacité en plantes selon la taille</div>
+          <div class="hc-chart-wrap hc-chart-sm"><canvas id="ch-wt" role="img" aria-label="Capacité du réservoir / سعة الخزان"></canvas></div>
+        </div>
       </div>
     </div>
     <div class="formula">
@@ -278,6 +282,10 @@
           <div class="bk-row"><span class="bk-lbl tl" data-fr="En jours" data-ar="بالأيام">En jours</span><span class="bk-val g" id="co2-days">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Propane utilisé (lbs/BTU)" data-ar="بروبان مستهلك (رطل/BTU)">Propane (lbs → kBTU)</span><span class="bk-val b" id="co2-kbtu">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Intensité (BTU/h)" data-ar="كثافة الاستخدام">Intensité</span><span class="bk-val a" id="co2-intens">—</span></div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Autonomie CO₂ selon le réservoir" data-ar="استقلالية CO₂ حسب خزان البروبان">Autonomie CO₂ selon le réservoir</div>
+          <div class="hc-chart-wrap hc-chart-sm"><canvas id="ch-co2" role="img" aria-label="Courbe autonomie CO₂ / منحنى استقلالية CO₂"></canvas></div>
         </div>
       </div>
     </div>
@@ -346,10 +354,10 @@
         </div>
 
         <div class="chart-block">
-          <div class="chart-title tl" data-fr="Charge vs capacité des modèles (pintes/jour)" data-ar="الحمل مقابل سعة الموديلات (باينت/يوم)">Charge vs capacité des modèles (pintes/jour)</div>
-          <div class="chart" id="hum-chart" aria-label="Comparaison modèles déshumidificateur / مقارنة موديلات مزيل الرطوبة"></div>
+          <div class="chart-title tl" data-fr="Modèles A70 → A320 vs charge (pintes/jour)" data-ar="طرازات A70 → A320 مقابل الحمل (باينت/يوم)">Modèles A70 → A320 vs charge (pintes/jour)</div>
+          <div class="hc-chart-wrap hc-chart-md"><canvas id="ch-humif" role="img" aria-label="Comparaison modèles déshumidificateur / مقارنة موديلات مزيل الرطوبة"></canvas></div>
         </div>
-<div class="hum-rec" id="hum-rec" aria-live="polite"></div>
+        <div class="hum-rec" id="hum-rec" aria-live="polite"></div>
       </div>
     </div>
     <div class="formula">
@@ -398,6 +406,13 @@
           <div class="bk-row"><span class="bk-lbl tl" data-fr="+25% filtre carbone / coudes" data-ar="+25% فلتر كربون / منعطفات">+25% filtre carbone / coudes</span><span class="bk-val a" id="air-cfm50">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Renouvellement toutes les 5 min" data-ar="تجديد كل 5 دقائق">Renouvellement / 5 min</span><span class="bk-val r" id="air-freq">—</span></div>
         </div>
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Renouvellement d'air & pertes de pression" data-ar="تجديد الهواء وفقدان الضغط">Renouvellement d'air &amp; pertes de pression</div>
+          <div class="chart-pair">
+            <div class="hc-chart-wrap hc-chart-sm"><canvas id="ch-air-gauge" role="img" aria-label="Jauge de renouvellement / مقياس تجديد الهواء"></canvas></div>
+            <div class="hc-chart-wrap hc-chart-sm"><canvas id="ch-air-stages" role="img" aria-label="Débit CFM par étape / التدفق حسب المرحلة"></canvas></div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="formula">
@@ -444,6 +459,13 @@
           <div class="bk-row"><span class="bk-lbl" id="sup-vol-label">Volume salle</span><span class="bk-val g" id="sup-vol">—</span></div>
           <div class="bk-row"><span class="bk-lbl" id="sup-peri-label">Périmètre base</span><span class="bk-val b" id="sup-peri">—</span></div>
           <div class="bk-row"><span class="bk-lbl" id="sup-walls-label">Surface murs + sol</span><span class="bk-val a" id="sup-walls">—</span></div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Plan coté & répartition sol / murs" data-ar="مخطط الأبعاد وتوزيع الأرض/الجدران">Plan coté &amp; répartition sol / murs</div>
+          <div class="chart-pair">
+            <div class="hc-chart-wrap hc-chart-md"><canvas id="ch-sup-plan" role="img" aria-label="Plan de la salle / مخطط الغرفة"></canvas></div>
+            <div class="hc-chart-wrap hc-chart-md"><canvas id="ch-sup-split" role="img" aria-label="Répartition sol et murs / توزيع الأرض والجدران"></canvas></div>
+          </div>
         </div>
       </div>
     </div>
@@ -511,6 +533,13 @@
             <tr><td class="watt">1000W</td><td class="min-val" id="l1000">—</td><td class="opt-val" id="l1000o">—</td></tr>
           </tbody>
         </table>
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Lampes requises & grille de distribution" data-ar="المصابيح المطلوبة وشبكة التوزيع">Lampes requises &amp; grille de distribution</div>
+          <div class="chart-pair">
+            <div class="hc-chart-wrap hc-chart-md"><canvas id="ch-lum" role="img" aria-label="Lampes par puissance / المصابيح حسب القدرة"></canvas></div>
+            <div class="hc-chart-wrap hc-chart-md"><canvas id="ch-lum-grid" role="img" aria-label="Grille des luminaires / شبكة المصابيح"></canvas></div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="formula">
@@ -581,10 +610,10 @@
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par jour" data-ar="التكلفة اليومية">Coût par jour</span><span class="bk-val b" id="el-day">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par mois (30.44j)" data-ar="التكلفة الشهرية">Coût par mois</span><span class="bk-val a" id="el-month">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Coût par an (365.25j)" data-ar="التكلفة السنوية">Coût par an</span><span class="bk-val r" id="el-year">—</span></div>
-        <div class="chart-block">
-          <div class="chart-title tl" data-fr="Coût estimé (MAD)" data-ar="التكلفة المقدرة (درهم)">Coût estimé (MAD)</div>
-          <div class="chart" id="el-chart" aria-label="Graphique coût électricité / رسم تكلفة الكهرباء"></div>
         </div>
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Projection 12 mois — mensuel & cumulé (MAD)" data-ar="توقع 12 شهراً — شهري وتراكمي (درهم)">Projection 12 mois — mensuel &amp; cumulé (MAD)</div>
+          <div class="hc-chart-wrap hc-chart-md"><canvas id="ch-elec" role="img" aria-label="Coût mensuel et cumulé / التكلفة الشهرية والتراكمية"></canvas></div>
         </div>
       </div>
     </div>
@@ -676,11 +705,13 @@
               <div class="load-meter-track"><div class="load-meter-fill" id="circ-load-fill"></div></div>
               <div class="load-meter-note" id="circ-load-note"></div>
             </div>
-
-            <div class="chart-block">
-              <div class="chart-title tl" data-fr="Charge du circuit (A)" data-ar="حمل الدائرة (أمبير)">Charge du circuit (A)</div>
-              <div class="chart" id="circ-chart" aria-label="Graphique charge circuit / رسم حمل الدائرة"></div>
-            </div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Charge du disjoncteur & calibres normalisés" data-ar="الحمل على القاطع والمعايرات القياسية">Charge du disjoncteur &amp; calibres normalisés</div>
+          <div class="chart-pair">
+            <div class="hc-chart-wrap hc-chart-sm"><canvas id="ch-circuit-gauge" role="img" aria-label="Jauge de charge / مقياس الحمل"></canvas></div>
+            <div class="hc-chart-wrap hc-chart-md"><canvas id="ch-circuit-scale" role="img" aria-label="Calibres normalisés / المعايرات القياسية"></canvas></div>
+          </div>
         </div>
       </div>
     </div>
@@ -747,6 +778,10 @@
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Tonnes de réfrigération requises" data-ar="أطنان التبريد المطلوبة">Tonnes réfrigération</span><span class="bk-val a" id="btu-tons">—</span></div>
           <div class="bk-row"><span class="bk-lbl tl" data-fr="Capacité A/C recommandée" data-ar="سعة التكييف الموصى بها">A/C recommandé</span><span class="bk-val r" id="btu-ac">—</span></div>
         </div>
+        <div class="chart-block">
+          <div class="chart-title tl" data-fr="Équivalence thermique & marge A/C 125%" data-ar="التكافؤ الحراري وهامش التكييف 125%">Équivalence thermique &amp; marge A/C 125%</div>
+          <div class="hc-chart-wrap hc-chart-sm"><canvas id="ch-watts" role="img" aria-label="Équivalence BTU et A/C / التكافؤ الحراري والتكييف"></canvas></div>
+        </div>
       </div>
     </div>
     <div class="formula">
@@ -789,6 +824,13 @@
         <div class="bk-list"><div class="bk-row"><span class="bk-lbl tl" data-fr="Références" data-ar="المراجع">Références</span><span class="bk-val" id="chk-refs">IEC 60364 · NFPA 70 · ONEE</span></div></div>
       </div>
     </div>
+    <div class="chart-block">
+      <div class="chart-title tl" data-fr="Score de conformité & répartition des contrôles" data-ar="نتيجة التوافق وتوزيع الفحوصات">Score de conformité &amp; répartition des contrôles</div>
+      <div class="chart-pair">
+        <div class="hc-chart-wrap hc-chart-sm"><canvas id="ch-check-score" role="img" aria-label="Score de conformité / نتيجة التوافق"></canvas></div>
+        <div class="hc-chart-wrap hc-chart-sm"><canvas id="ch-check-matrix" role="img" aria-label="Répartition des contrôles / توزيع الفحوصات"></canvas></div>
+      </div>
+    </div>
     <div class="check-list" id="chk-list"></div>
     <p class="formula-desc tl" data-fr="Contrôles indicatifs pour le prédimensionnement : faites valider l'installation électrique finale par un électricien agréé et la ventilation/CO₂ selon les normes locales en vigueur." data-ar="فحوصات استرشادية للتصميم المبدئي: يجب أن يعتمد التركيب الكهربائي النهائي من كهربائي مرخص، وأن تُتحقق التهوية وCO₂ حسب المعايير المحلية المعتمدة.">Contrôles indicatifs : validation finale par un professionnel agréé.</p>
   </div>
@@ -818,6 +860,13 @@
       <button type="button" class="preset-btn" data-action="copy-sheet" id="btn-copy-sheet"><span class="tl" data-fr="Copier la fiche" data-ar="نسخ الملف">Copier la fiche</span></button>
     </div>
     <div class="sheet-grid" id="sheet-grid"></div>
+    <div class="chart-block">
+      <div class="chart-title tl" data-fr="Synthèse des charges & projection 12 mois" data-ar="ملخص التحميلات وتوقع 12 شهراً">Synthèse des charges &amp; projection 12 mois</div>
+      <div class="chart-pair">
+        <div class="hc-chart-wrap hc-chart-md"><canvas id="ch-sheet-ratios" role="img" aria-label="Ratios de dimensionnement / نسب التصميم"></canvas></div>
+        <div class="hc-chart-wrap hc-chart-md"><canvas id="ch-sheet-cost" role="img" aria-label="Projection 12 mois / توقع 12 شهراً"></canvas></div>
+      </div>
+    </div>
     <p class="sheet-foot tl" data-fr="Document généré localement · © DAELMED SARL · Valeurs indicatives à valider avant installation." data-ar="وثيقة تُولّد محلياً · © DAELMED SARL · قيم استرشادية تُعتمد قبل التركيب.">Document généré localement · © DAELMED SARL.</p>
     <div class="sheet-signoff">
       <div><span class="tl" data-fr="Préparé par / Scénario" data-ar="أُعدّ بواسطة / السيناريو">Préparé par / Scénario</span><span class="sign-line"></span></div>
@@ -846,7 +895,7 @@
 
 <footer>
   <div class="container footer-inner">
-    <p>© <span id="copy-year"></span> <span>DAELMED SARL</span> · Hydroponicalcs <span id="app-version">v1.2.0</span> · Maroc 🇲🇦</p>
+    <p>© <span id="copy-year"></span> <span>DAELMED SARL</span> · Hydroponicalcs <span id="app-version">v1.3.0</span> · Maroc 🇲🇦</p>
     <p class="footer-links">
       <a href="https://daelmed.ma/" target="_blank" rel="noopener noreferrer"><span class="tl" data-fr="Conseil & devis DAELMED" data-ar="استشارة وعرض سعر DAELMED">Conseil &amp; devis DAELMED</span> ↗</a>
       <span aria-hidden="true">·</span>

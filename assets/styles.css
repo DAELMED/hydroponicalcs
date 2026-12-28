@@ -569,8 +569,11 @@ body.ar .chip-pass { font-size: 11px; }
   .res-label, .res-unit, .sup-label, .btu-label, .field label, .bk-lbl,
   .air-lbl, .model-name, .model-unit { color: #333 !important; }
   .field input, .field select { border: 1px solid #999 !important; background: #fff !important; color: #111 !important; }
-  .load-meter-track, .mini-gauge-track, .chart-track { background: #eee !important; }
-  .load-meter-fill, .mini-gauge-fill, .chart-fill { background: #444 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .load-meter-track, .mini-gauge-track { background: #eee !important; }
+  .load-meter-fill, .mini-gauge-fill { background: #444 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  :root { --bg-2:#ffffff; --border:#999999; --green:#8f4410; --green-text:#8f4410; --ok:#15734a; --blue:#0369a1; --amber:#9a5b0c; --red:#c22f2f; --text:#111111; --muted:#444444; }
+  .hc-chart-wrap { background: #fff !important; border-color: #bbb !important; break-inside: avoid; }
+  .chart-readout { color: #333 !important; }
   .status-chip { color: #222 !important; background: #fff !important; border-color: #888 !important; }
   .status-chip::before { display: none; }
   .check-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -585,27 +588,22 @@ body.ar .chip-pass { font-size: 11px; }
 }
 
 
-/* ===== Charts ===== */
+/* ===== Interactive Chart.js views ===== */
 .chart-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
 .chart-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
-.chart{display:flex;flex-direction:column;gap:10px;}
-.chart-row{display:flex;flex-direction:column;gap:5px;}
-.chart-row-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;}
-.chart-row-label{color:var(--text);font-weight:600;}
-.chart-row-value{color:var(--muted);font-variant-numeric:tabular-nums;}
-.chart-track{position:relative;height:12px;background:var(--bg-2);border:1px solid var(--border);border-radius:999px;overflow:visible;}
-.chart-fill{height:100%;width:0%;border-radius:999px;background:var(--green);transition:width .25s ease;}
-.chart-fill-blue{background:#4ea1ff;}
-.chart-fill-amber{background:var(--amber);}
-.chart-fill-red{background:var(--red);}
-.chart-fill-muted{background:#7b8da3;}
-.chart-fill-green{background:var(--ok);}
-.chart-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text);border-radius:2px;opacity:.75;transform:translateX(-1px);}
-.chart-note{font-size:11px;color:var(--muted);line-height:1.45;}
-.chart-row.is-active .chart-row-label{color:var(--green-text);}
-.chart-row.is-active .chart-track{border-color:color-mix(in srgb, var(--green) 45%, var(--border));}
-@media (max-width: 680px){.chart-row-head{font-size:11px;}}
-@media print{.chart-track{background:#eee !important;border-color:#bbb !important;} .chart-fill{print-color-adjust:exact;-webkit-print-color-adjust:exact;}}
+.chart-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.hc-chart-wrap{position:relative;width:100%;max-width:100%;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;overflow:hidden;contain:layout paint;}
+.hc-chart-sm{height:190px;}
+.hc-chart-md{height:230px;}
+.hc-chart-wrap canvas{position:absolute;top:8px;left:10px;right:10px;bottom:28px;width:calc(100% - 20px)!important;height:calc(100% - 36px)!important;display:block;}
+.chart-readout{position:absolute;left:10px;right:10px;bottom:6px;font-size:10px;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:isolate;font-variant-numeric:tabular-nums;pointer-events:none;}
+.chart-readout.is-active{color:var(--green-text);font-weight:600;}
+.chart-pulse{animation:chartPulse .6s ease;}
+@keyframes chartPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--green) 50%, transparent);}100%{box-shadow:0 0 0 8px transparent;}}
+.check-item.is-active{outline:2px solid var(--border-lit);outline-offset:2px;}
+@media (max-width:680px){.chart-pair{grid-template-columns:1fr;}.hc-chart-sm{height:180px;}.hc-chart-md{height:210px;}}
+@media (prefers-reduced-motion:reduce){.chart-pulse{animation:none;}}
+@media print{.hc-chart-wrap,.chart-block,.chart-pair{break-inside:avoid;}}
 
 
 /* ===== CSP-safe bar widths & marker positions (no inline styles) ===== */

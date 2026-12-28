@@ -11,6 +11,7 @@ const html = read('index.html');
 const js = read('assets/app.js');
 const calc = read('assets/calculators.js');
 const qr = read('assets/qr.js');
+const charts = read('assets/charts.js');
 const css = read('assets/styles.css');
 const sw = read('sw.js');
 const changelog = read('CHANGELOG.md');
@@ -32,6 +33,8 @@ ok(!/data:image|fetch\(|XMLHttpRequest|eval\(|new Function\(/i.test(js), 'suspic
 ok(!/data:image|fetch\(|XMLHttpRequest/i.test(calc), 'suspicious runtime pattern in calculators.js');
 ok(!/data:image|fetch\(|XMLHttpRequest|eval\(|new Function\(|<style\b|\bstyle="/i.test(qr), 'suspicious or CSP-unsafe pattern in qr.js');
 ok(!/\bstyle="|on(?:click|input|change)=/i.test(js), 'inline style/handler in JS-generated markup (violates strict CSP)');
+ok(!/\bstyle="|cssText|\.setAttribute\(\s*['"]style/i.test(charts), 'CSP-unsafe inline style write in charts.js');
+ok(!/data:image|fetch\(|XMLHttpRequest|eval\(|new Function\(/i.test(charts), 'suspicious runtime pattern in charts.js');
 
 const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 ok(!!ld, 'missing JSON-LD');
@@ -39,6 +42,7 @@ if (ld) { try { JSON.parse(ld[1]); } catch (e) { errors.push('invalid JSON-LD: '
 
 const required = [
   'assets/styles.css', 'assets/app.js', 'assets/calculators.js', 'assets/qr.js',
+  'assets/charts.js', 'assets/vendor/chart.umd.js', 'assets/vendor/CHARTJS-LICENSE.md',
   'scripts/serve.js', 'scripts/e2e.js', 'scripts/lighthouse-budget.js', 'tests/property.test.js', 'tests/qr.test.js',
   'assets/fonts/plus-jakarta-sans-latin.woff2', 'assets/fonts/dm-mono-latin.woff2',
   'assets/fonts/dm-mono-latin-500.woff2', 'assets/fonts/noto-kufi-arabic-latin.woff2',
@@ -73,6 +77,13 @@ for (const id of ['s-check', 's-sheet', 'chk-list', 'sheet-grid', 'modal', 'help
 }
 ok(html.includes('src="assets/qr.js"'), 'index.html missing assets/qr.js script');
 ok(sw.includes("'./assets/qr.js'"), 'sw.js missing assets/qr.js precache');
+ok(js.includes("'assets/vendor/chart.umd.js'") && js.includes("'assets/charts.js'"), 'app.js missing local Chart.js loader');
+ok(sw.includes("'./assets/vendor/chart.umd.js'") && sw.includes("'./assets/charts.js'"), 'sw.js missing Chart.js precache');
+for (const id of ['ch-wt', 'ch-co2', 'ch-humif', 'ch-air-gauge', 'ch-air-stages', 'ch-sup-plan', 'ch-sup-split',
+  'ch-lum', 'ch-lum-grid', 'ch-elec', 'ch-circuit-gauge', 'ch-circuit-scale', 'ch-watts',
+  'ch-check-score', 'ch-check-matrix', 'ch-sheet-ratios', 'ch-sheet-cost']) {
+  ok(ids.includes(id), `index.html missing chart canvas: ${id}`);
+}
 const versionMatch = changelog.match(/^## \[(\d+\.\d+\.\d+)\]/m);
 ok(!!versionMatch, 'CHANGELOG.md missing version heading');
 const ver = versionMatch ? versionMatch[1] : '';

@@ -3,13 +3,13 @@
 [![CI](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml)
 [![Deploy](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml)
 
-`v1.2.0` · `Vanilla HTML/CSS/JS` · `Zéro dépendance` · `FR / AR (RTL)` · `PWA hors-ligne` · `Lighthouse 100/100/100`
+`v1.3.0` · `Vanilla HTML/CSS/JS` · `Zéro CDN / build` · `Chart.js local (MIT)` · `FR / AR (RTL)` · `PWA hors-ligne` · `Lighthouse 100/100/100`
 
 **Production :** https://app.daelmed.ma/ · **Aperçu :** https://daelmed.github.io/hydroponicalcs/
 
 [Français](#français) · [العربية](#العربية) · [Changelog](CHANGELOG.md) · [Contribuer](CONTRIBUTING.md) · [Sécurité](SECURITY.md)
 
-### Aperçu de l'interface v1.2
+### Aperçu de l'interface v1.3
 
 | Tableau de bord · sombre (FR) | Interface arabe RTL (AR) |
 | :---: | :---: |
@@ -18,6 +18,10 @@
 | Mode clair (FR) | Mobile (AR) |
 | :---: | :---: |
 | ![Mode clair FR](docs/screenshots/desktop-fr-light.png) | ![Mobile arabe](docs/screenshots/mobile-ar-dark.png) |
+
+| Graphiques interactifs · circuit (FR) | Plan coté & répartition (AR) |
+| :---: | :---: |
+| ![Graphiques circuit FR](docs/screenshots/desktop-fr-charts.png) | ![Graphiques salle AR](docs/screenshots/desktop-ar-charts.png) |
 
 ---
 
@@ -56,7 +60,7 @@ Paramètres d'URL pris en charge : `lang` (`fr`/`ar`), `tab` (`wt`, `co2`, `humi
 - **Bilingue & bidi** : FR/AR avec RTL complet, US/EU, calcul en direct et validation des entrées traduite.
 - **Expérience utilisateur** : thème Jour/Nuit/Auto (`prefers-color-scheme`) mémorisé, état synchronisé dans l'URL, lien de partage incluant les valeurs saisies (`s`), copie du résultat, 3 gabarits rapides, préréglage **Maroc** (220 V / tarif ONEE ajustable / EU).
 - **Productivité** : 3 scénarios locaux A/B/C (enregistrer / charger / renommer), sauvegarde auto désactivable, effacement complet des données locales, impression / PDF.
-- **Visualisation** : jauges (circuit 80 %, capacité déshumidificateur) et graphiques de barres sans dépendance (coût électrique, modèles A70–A320 vs charge, courant/calibre du circuit).
+- **Graphiques interactifs (v1.3)** : **17 vues Chart.js 4.5.1** embarquées localement (`assets/vendor/chart.umd.js`, licence MIT) couvrant les 11 onglets — courbes, jauges, plan coté, grille de lampes et matrices de conformité, mises à jour en direct à chaque saisie, avec lecture au survol/toucher/clavier, nombres isolés en RTL, thèmes clair/sombre et impression A4. Chargés après le premier affichage pour préserver la réactivité, sans aucun appel CDN.
 - **Interface « tableau d'instruments » (v1.2)** : palette graphite & cuivre (vert réservé aux états « Conforme »), bandeau de lecture live du projet (réservoir / disjoncteur / ventilation / conformité), onglets regroupés en 3 familles, pastilles de statut et mini-jauges sur chaque résultat, tiroir repliable pour les outils secondaires, en-tête compact au défilement, typographie arabe ajustée, animations `prefers-reduced-motion`, et **fiche A4 imprimable** avec en-tête DAELMED et zone de validation.
 - **Mobile & accessibilité** : onglets fixes avec défilement `scroll-snap`, `inputmode="decimal"`, contrastes conformes, **Lighthouse ≥ 95 Performance et 100/100/100** (Accessibilité / Bonnes pratiques / SEO) sur FR/AR × sombre/clair.
 - **Version 1.2** : **Fiche Projet** imprimable/copiable réunissant les 9 calculateurs, **contrôles de conformité** (IEC 60364-5-52, NFPA 70 210.20(A), ONEE, DAELMED A70–A320), export/import **JSON/CSV**, **QR code** local pour le lien de partage, **paramètres avancés** (constantes ajustables + réinitialisation), **calculs inverses** (budget → lampes, disjoncteur → watts), aide contextuelle « ? », FAQ et lien de conseil/devis vers `https://daelmed.ma/`.
@@ -75,8 +79,11 @@ hydroponicalcs/
 ├── assets/
 │   ├── calculators.js              # noyau de calcul pur + SCHEMA + conformité + fiche projet (UMD)
 │   ├── qr.js                       # encodeur QR modèle 2 sans dépendance + SVG CSP-safe
-│   ├── app.js                      # UI, i18n, thème, URL, scénarios, graphiques, export/import
-│   ├── styles.css                  # thèmes jour/nuit, responsive, impression, barres CSP-safe
+│   ├── vendor/chart.umd.js         # Chart.js 4.5.1 (MIT) servi localement, zéro CDN
+│   ├── vendor/CHARTJS-LICENSE.md   # licence MIT de Chart.js
+│   ├── charts.js                   # 17 vues interactives pilotées par les résultats
+│   ├── app.js                      # UI, i18n, thème, URL, scénarios, export/import
+│   ├── styles.css                  # thèmes jour/nuit, responsive, impression, jauges CSP-safe
 │   ├── logo-wt.png / logo-bk.png   # logo DAELMED officiel (mode sombre / clair)
 │   ├── favicon.png · og-image.png
 │   ├── fonts/                      # polices woff2 auto-hébergées
@@ -95,8 +102,8 @@ Séparation stricte : `assets/calculators.js` est la **source de vérité** des 
 
 ```bash
 node --test tests/*.test.js             # 23 tests (calculs, QR, propriétés)
-node scripts/check_static.js            # 31 fichiers requis, 192 ids, 0 anomalie
-node --check assets/app.js && node --check assets/calculators.js && node --check assets/qr.js
+node scripts/check_static.js            # 34 fichiers requis, 206 ids, 0 anomalie
+node --check assets/app.js && node --check assets/calculators.js && node --check assets/qr.js && node --check assets/charts.js
 ```
 
 La CI (`test`) bloque toute fusion si un test échoue ; `main` est protégée (pas de force-push, check `test` obligatoire).
@@ -118,7 +125,7 @@ La CI (`test`) bloque toute fusion si un test échoue ; `main` est protégée (p
 
 ## العربية
 
-### معاينة الواجهة (الإصدار 1.2)
+### معاينة الواجهة (الإصدار 1.3)
 
 | لوحة التحكم · الوضع الداكن (FR) | الواجهة العربية RTL |
 | :---: | :---: |
@@ -128,7 +135,11 @@ La CI (`test`) bloque toute fusion si un test échoue ; `main` est protégée (p
 | :---: | :---: |
 | ![الوضع الفاتح FR](docs/screenshots/desktop-fr-light.png) | ![الهاتف بالعربية](docs/screenshots/mobile-ar-dark.png) |
 
-**هيدروبونيكالكس DAELMED®** مجموعة من **9 حاسبات هندسية** لتصميم وتحديد أبعاد غرفة زراعة مائية (Hydroponics / Indoor)، من إنتاج **شركة دالميد ذ.م.م — المغرب 🇲🇦**. التطبيق **ثابت بالكامل**: بلا مكتبات، بلا بناء، بلا خادم، وبلا ملفات تتبع أو cookies. يعمل دون اتصال بعد أول تحميل (PWA)، وتبقى التفضيلات محفوظة محلياً على جهاز المستخدم فقط.
+| الرسوم التفاعلية · الدائرة (FR) | مخطط الغرفة والتوزيع (AR) |
+| :---: | :---: |
+| ![رسوم الدائرة FR](docs/screenshots/desktop-fr-charts.png) | ![رسوم الغرفة AR](docs/screenshots/desktop-ar-charts.png) |
+
+**هيدروبونيكالكس DAELMED®** مجموعة من **9 حاسبات هندسية** لتصميم وتحديد أبعاد غرفة زراعة مائية (Hydroponics / Indoor)، من إنتاج **شركة دالميد ذ.م.م — المغرب 🇲🇦**. التطبيق **ثابت بالكامل**: بلا بناء أو خادم أو ملفات تتبع أو cookies؛ مكتبة الرسوم Chart.js مضمّنة محلياً بترخيص MIT دون أي CDN. يعمل دون اتصال بعد أول تحميل (PWA)، وتبقى التفضيلات محفوظة محلياً على جهاز المستخدم فقط.
 
 ### التشغيل السريع
 
@@ -161,7 +172,7 @@ python -m http.server 8000
 - **ثنائية اللغة واتجاه RTL** كامل: فرنسية/عربية، US/EU، حساب فوري، وتحقق من المدخلات بلغة المستخدم.
 - **تجربة استخدام**: وضع نهار/ليل/تلقائي محفوظ، مزامنة الحالة مع الرابط، مشاركة رابط تتضمن القيم المدخلة، نسخ النتيجة، 3 قوالب سريعة، وإعداد **المغرب** (220 فولت / تعرفة ONEE قابلة للتعديل / EU).
 - **الإنتاجية**: 3 سيناريوهات محلية A/B/C (حفظ/استرجاع/إعادة تسمية)، إيقاف الحفظ التلقائي، مسح البيانات المحلية، وطباعة / PDF.
-- **العرض المرئي**: مؤشرات حمل (الدائرة 80%، سعة مزيل الرطوبة) ورسوم بيانية بدون أي مكتبة (تكلفة الكهرباء، الطرازات A70–A320 مقابل الحمل، تيار/قاطع الدائرة).
+- **رسوم بيانية تفاعلية (1.3)**: **17 عرضاً بـ Chart.js 4.5.1** مضمّنة محلياً (`assets/vendor/chart.umd.js`، ترخيص MIT) تغطي التبويبات الـ 11 — منحنيات ومقاييس ومخطط بأبعاد وشبكة مصابيح ومصفوفات توافق، تتحدث فورياً مع كل إدخال، مع قراءة بالتمرير أو اللمس أو لوحة المفاتيح وعزل الأرقام في RTL والوضعين الفاتح/الداكن وطباعة A4. تُحمّل بعد أول عرض للحفاظ على سرعة الواجهة، بلا أي طلب إلى CDN.
 - **واجهة « لوحة أدوات » (1.2)**: لوحة ألوان غرافيت ونحاس (الأخضر محجوز لحالة « مطابق »)، شريط قراءة حيّة للمشروع (الخزان / القاطع / التهوية / التوافق)، تبويبات مجمّعة في 3 مجموعات، شارات حالة ومقاييس مصغّرة لكل نتيجة، درج قابل للطي للأدوات الثانوية، ترويسة مدمجة عند التمرير، خط عربي محسّن، احترام `prefers-reduced-motion`، و**ورقة طباعة A4** بترويسة DAELMED ومنطقة اعتماد.
 - **الهاتف والإتاحة**: تبويبات ثابتة بتمرير `scroll-snap`، لوحة أرقام `inputmode="decimal"`، تباين مطابق، و**Lighthouse ≥ 95 أداء و100/100/100** (إتاحة / أفضل ممارسات / SEO) عبر FR/AR × داكن/فاتح.
 - **الإصدار 1.2**: **ملف المشروع** جاهز للطباعة والنسخ يجمع الحاسبات التسع، **فحوصات التوافق** (IEC 60364-5-52، NFPA 70 210.20(A)، ONEE، DAELMED A70–A320)، تصدير/استيراد **JSON/CSV**، **رمز QR محلي** لرابط المشاركة، **إعدادات متقدمة** (ثوابت قابلة للتعديل + استعادة القيم)، **حسابات عكسية** (الميزانية ← المصابيح، القاطع ← القدرة)، مساعدة سياقية «؟»، أسئلة شائعة ورابط استشارة/عرض سعر عبر `https://daelmed.ma/`.
@@ -180,8 +191,11 @@ hydroponicalcs/
 ├── assets/
 │   ├── calculators.js              # نواة الحساب + SCHEMA + التوافق + ملف المشروع (UMD)
 │   ├── qr.js                       # مُشفّر QR نموذج 2 بلا مكتبات + SVG متوافق مع CSP
+│   ├── vendor/chart.umd.js         # Chart.js 4.5.1 (MIT) محلياً بلا CDN
+│   ├── vendor/CHARTJS-LICENSE.md   # ترخيص MIT لـ Chart.js
+│   ├── charts.js                   # 17 عرضاً تفاعلياً تغذّى من نتائج الحاسبات
 │   ├── app.js                      # الواجهة، الترجمة، الثيم، الرابط، السيناريوهات، التصدير
-│   ├── styles.css                  # الثيمات، التجاوب، الطباعة، الأعمدة المتوافقة مع CSP
+│   ├── styles.css                  # الثيمات، التجاوب، الطباعة، المقاييس المتوافقة مع CSP
 │   ├── logo-wt.png / logo-bk.png   # شعار DAELMED الرسمي (الوضع الداكن / الفاتح)
 │   ├── favicon.png · og-image.png
 │   ├── fonts/                      # خطوط woff2 محلية
@@ -200,8 +214,8 @@ hydroponicalcs/
 
 ```bash
 node --test tests/*.test.js             # 23 اختباراً (حسابات، QR، خصائص)
-node scripts/check_static.js            # 31 ملفاً مطلوباً، 192 معرّفاً، 0 مشكلة
-node --check assets/app.js && node --check assets/calculators.js && node --check assets/qr.js
+node scripts/check_static.js            # 34 ملفاً مطلوباً، 206 معرّفاً، 0 مشكلة
+node --check assets/app.js && node --check assets/calculators.js && node --check assets/qr.js && node --check assets/charts.js
 ```
 
 فحص `test` في CI يمنع الدمج عند أي فشل، والفرع `main` محمي (لا force-push، إجبار فحص `test`).

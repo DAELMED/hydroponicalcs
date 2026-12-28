@@ -2,6 +2,23 @@
 
 All notable changes to Hydroponicalcs by DAELMED® are documented here.
 
+## [1.3.0] - 2026-12-28
+
+### Added
+- **Graphiques interactifs sur les 11 calculateurs** : 17 vues Chart.js 4.5.1 embarquées localement (`assets/vendor/chart.umd.js`, licence MIT dans `assets/vendor/CHARTJS-LICENSE.md`) et pilotées par `assets/charts.js` — capacité du réservoir, autonomie CO₂, échelle A70–A320, jauge et pertes de pression de ventilation, plan coté et répartition sol/murs, lampes 30/50 W/pi² et grille de distribution, projection 12 mois, charge 80 % et calibres IEC/NFPA, équivalence Watts→BTU + marge A/C 125 %, score de conformité et matrice des contrôles, synthèse et courbe de coût de la Fiche Projet.
+- **Mises à jour en direct** : chaque saisie, changement FR/AR, US/EU, thème clair/sombre ou paramètre avancé rafraîchit les graphiques visibles ; lecture détaillée au survol, au toucher et au clavier, nombres isolés en RTL en arabe, impression A4 et `prefers-reduced-motion` respectés.
+- **Interactions** : clic sur un calibre de disjoncteur → calcul inverse, sur un modèle A70–A320 → mise en évidence de la recommandation, sur un contrôle → accès direct au contrôle correspondant, sur le plan de la salle → focus du champ suivant.
+
+### Changed
+- Version affichée dans le pied de page, fenêtre « Nouveautés », `sw.js` (`VERSION = 1.3.0`, cache `hydroponicalcs-1.3.0-v8`) et `CHANGELOG.md` synchronisées ; les deux scripts Chart.js sont chargés après le premier affichage puis précachés pour le mode hors-ligne (Lighthouse ≥ 95 sur les 4 variantes FR/AR × clair/sombre).
+- Les anciennes barres CSS quantifiées des 3 graphiques (déshumidificateur, électricité, circuit) sont remplacées par les vues Chart.js ; les classes `.w-*` restent utilisées par les mini-jauges CSP-safe.
+- README et FAQ mis à jour (bibliothèque 100 % locale, aucun appel CDN, CSP `style-src 'self'` préservée).
+
+### Fixed
+- Aucune formule de calcul modifiée : `assets/calculators.js` reste identique à v1.2.0 (23 tests unitaires et property-based conservés).
+
+[1.3.0]: https://github.com/DAELMED/hydroponicalcs/releases/tag/v1.3.0
+
 ## [1.2.0] - 2026-12-25
 
 ### Added

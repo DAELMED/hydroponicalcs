@@ -39,6 +39,46 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8765/';
     assert.strictEqual(await active.locator('.field-error:visible').count(), 0, `validation error in ${tab}`);
   }
 
+  // Interactive Chart.js views — every tab's canvases render with a live readout
+  assert.strictEqual(await page.evaluate(() => typeof window.Chart === 'function' && !!window.HCCharts), true, 'local Chart.js not loaded');
+  const chartCounts = { wt: 1, co2: 1, humif: 1, air: 2, sup: 2, lum: 2, elec: 1, circuit: 2, watts: 1, check: 2, sheet: 2 };
+  for (const [tab, expected] of Object.entries(chartCounts)) {
+    await page.click(`#t-${tab}`);
+    const canvases = page.locator(`#s-${tab} canvas`);
+    assert.strictEqual(await canvases.count(), expected, `chart count in ${tab}`);
+    for (let i = 0; i < expected; i++) {
+      const c = canvases.nth(i);
+      const dims = await c.evaluate((el) => ({ w: el.width, h: el.height, cw: el.clientWidth, ch: el.clientHeight }));
+      assert.ok(dims.w > 0 && dims.h > 0 && dims.cw > 0 && dims.ch > 0, `chart canvas not rendered in ${tab}#${i}: ${JSON.stringify(dims)}`);
+      const ro = await c.evaluate((el) => (el.parentElement.querySelector('.chart-readout') || {}).textContent || '');
+      assert.ok(ro.trim() && ro.trim() !== '\u2014', `chart readout empty in ${tab}#${i}`);
+    }
+  }
+
+  // Charts react live to input changes
+  await page.click('#t-co2');
+  const co2Before = (await page.locator('#s-co2 .chart-readout').first().textContent()).trim();
+  await page.fill('#co2-res', '20');
+  const co2After = (await page.locator('#s-co2 .chart-readout').first().textContent()).trim();
+  assert.notStrictEqual(co2Before, co2After, 'CO2 chart did not react to input');
+  await page.fill('#co2-res', '5');
+  await page.locator('#co2-res').blur();
+
+  // Clicking a breaker rating bar applies it to the reverse calculator
+  await page.click('#t-circuit');
+  await page.locator('#ch-circuit-scale').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300); // let the compact-hero scroll transition settle before canvas hit-testing
+  const pick = await page.evaluate(() => {
+    const chart = window.Chart.getChart(document.getElementById('ch-circuit-scale'));
+    const meta = chart.getDatasetMeta(0);
+    const i = chart.data.labels.findIndex((l) => l !== '32 A');
+    const el = meta.data[Math.max(0, i)];
+    const r = chart.canvas.getBoundingClientRect();
+    return { x: r.left + el.x, y: r.top + el.y, label: chart.data.labels[Math.max(0, i)] };
+  });
+  await page.mouse.click(pick.x, pick.y);
+  assert.strictEqual(await page.inputValue('#rev-breaker'), String(parseInt(pick.label, 10)), 'breaker chart click did not set reverse breaker');
+
   // Compliance checks tab
   await page.click('#t-check');
   assert.ok(await page.locator('#chk-list .check-item').count() >= 6, 'expected >= 6 compliance checks');
@@ -110,11 +150,13 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8765/';
   assert.strictEqual(await page.getAttribute('html', 'dir'), 'rtl');
   await page.click('[data-action="theme"][data-theme="light"]').catch(() => {});
   assert.strictEqual(await page.locator('#t-check .tl').first().textContent(), 'فحص التوافق');
+  await page.click('#t-co2');
+  assert.ok((await page.locator('#s-co2 .chart-readout').first().textContent()).includes('\u2066'), 'Arabic chart readout lacks RTL numeric isolation');
 
   // Zero console errors and zero external requests
   assert.deepStrictEqual(errors, [], 'console/page errors: ' + errors.join(' | '));
   assert.deepStrictEqual(external, [], 'external requests: ' + external.join(' | '));
 
   await browser.close();
-  console.log('E2E PASSED (11 tabs, compliance, sheet, QR, export, help, advanced, FR/AR, zero errors/external requests)');
+  console.log('E2E PASSED (11 tabs, 17 live Chart.js views, compliance, sheet, QR, export, help, advanced, FR/AR, zero errors/external requests)');
 })().catch((e) => { console.error('E2E FAILED:', e); process.exit(1); });

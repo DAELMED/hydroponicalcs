@@ -298,24 +298,22 @@
     }
   };
   const WHATSNEW_I18N = {
-    fr: `<p><strong>Hydroponicalcs 1.2 — nouvelles fonctionnalités</strong></p>
+    fr: `<p><strong>Hydroponicalcs 1.3 — graphiques interactifs</strong></p>
       <ul class="modal-list">
-        <li><strong>Fiche Projet</strong> : une synthèse imprimable et copiable des 9 calculateurs avec en-tête DAELMED.</li>
-        <li><strong>Contrôles de conformité</strong> : circuit 80 %, ventilation, déshumidificateur, réservoir, éclairage, A/C et tarif (IEC 60364, NFPA 70, ONEE).</li>
-        <li><strong>Partage &amp; sauvegarde</strong> : export/import JSON et CSV, QR code généré localement pour le lien de partage.</li>
-        <li><strong>Paramètres avancés</strong> : 30/50 W/pi², 5 min, 1,75975 pt/L, 21 548 BTU/lb, facteur 1,25 + réinitialisation et calculs inverses.</li>
-        <li><strong>Aide contextuelle</strong> : boutons « ? » sur les champs clés, FAQ et lien de conseil DAELMED.</li>
+        <li><strong>17 vues Chart.js sur les 11 calculateurs</strong> : courbes, jauges, plans cotés, grilles de lampes et matrices de conformité qui réagissent en direct à chaque saisie.</li>
+        <li><strong>Lecture détaillée</strong> : survolez, touchez ou parcourez au clavier pour afficher les valeurs exactes, avec nombres isolés en RTL en arabe.</li>
+        <li><strong>Interactions</strong> : cliquez un calibre de disjoncteur pour l'appliquer au calcul inverse, un modèle A70–A320 ou un contrôle de conformité pour y accéder.</li>
+        <li><strong>100 % local &amp; hors-ligne</strong> : Chart.js 4.5.1 est embarqué dans <code>assets/vendor/</code> (licence MIT), sans CDN ni requête externe ; thèmes clair/sombre, impulsion réduite et impression A4 synchronisés.</li>
       </ul>`,
-    ar: `<p><strong>هيدروبونيكالكس 1.2 — ما الجديد</strong></p>
+    ar: `<p><strong>هيدروبونيكالكس 1.3 — رسوم بيانية تفاعلية</strong></p>
       <ul class="modal-list">
-        <li><strong>ملف المشروع</strong>: ملخص جاهز للطباعة والنسخ للحاسبات التسع مع ترويسة DAELMED.</li>
-        <li><strong>فحوصات التوافق</strong>: الدائرة 80%، التهوية، مزيل الرطوبة، الخزان، الإضاءة، التكييف والتعرفة (IEC 60364، NFPA 70، ONEE).</li>
-        <li><strong>المشاركة والحفظ</strong>: تصدير واستيراد JSON وCSV، ورمز QR يُولّد محلياً لرابط المشاركة.</li>
-        <li><strong>إعدادات متقدمة</strong>: 30/50 واط/قدم²، 5 دقائق، 1.75975 باينت/لتر، 21,548 BTU/رطل، معامل 1.25 + استعادة القيم والحسابات العكسية.</li>
-        <li><strong>مساعدة سياقية</strong>: أزرار «؟» بجانب الحقول الرئيسية، أسئلة شائعة ورابط استشارة DAELMED.</li>
+        <li><strong>17 عرضاً بـ Chart.js عبر الحاسبات الـ 11</strong>: منحنيات ومقاييس ومخططات بأبعاد وشبكات مصابيح ومصفوفات توافق تتحدث فورياً مع كل إدخال.</li>
+        <li><strong>قراءة تفصيلية</strong>: مرّر أو المس أو تنقّل بلوحة المفاتيح لعرض القيم الدقيقة، مع عزل الأرقام في الاتجاه RTL بالعربية.</li>
+        <li><strong>تفاعلات مباشرة</strong>: انقر على معايرة قاطع لتطبيقها في الحساب العكسي، أو على طراز A70–A320 أو فحص توافق للانتقال إليه.</li>
+        <li><strong>محلي بالكامل ودون اتصال</strong>: Chart.js 4.5.1 مضمّن في <code>assets/vendor/</code> بترخيص MIT، بلا CDN أو طلبات خارجية، ومتزامن مع الوضعين الفاتح والداكن والطباعة A4 وتقليل الحركة.</li>
       </ul>`
   };
-  const WHATSNEW_KEY = 'hc-whatsnew-v1.2.0';
+  const WHATSNEW_KEY = 'hc-whatsnew-v1.3.0';
   const FAQ_I18N = {
     fr: `<p><strong>Questions fréquentes</strong></p>
       <ul class="modal-list">
@@ -324,6 +322,7 @@
         <li><strong>Quelle tarif électrique choisir ?</strong> Le défaut est 0,0901 MAD/kWh (ONEE résidentiel). Le préréglage Maroc propose 0,90 MAD/kWh : ajustez-le à votre facture réelle ou utilisez les Paramètres avancés.</li>
         <li><strong>Les résultats sont-ils envoyés sur un serveur ?</strong> Non. Tous les calculs, exports, QR codes et sauvegardes s'exécutent localement dans votre navigateur, sans compte ni connexion externe.</li>
         <li><strong>Les contrôles remplacent-ils un électricien ?</strong> Non : ils servent au prédimensionnement. Faites valider le tableau électrique, la ventilation et le CO₂ par un professionnel agréé.</li>
+        <li><strong>Les graphiques chargent-ils une bibliothèque externe ?</strong> Non : Chart.js 4.5.1 (MIT) est servi depuis le même domaine dans <code>assets/vendor/</code> et mis en cache hors-ligne, sans aucun appel CDN.</li>
       </ul>
       <p><a class="modal-link" href="https://daelmed.ma/" target="_blank" rel="noopener noreferrer">Contacter DAELMED pour un conseil ou un devis ↗</a></p>`,
     ar: `<p><strong>الأسئلة الشائعة</strong></p>
@@ -333,6 +332,7 @@
         <li><strong>ما التعرفة الكهربائية المناسبة؟</strong> الافتراضي 0.0901 درهم/kWh (ONEE المنزلي)، وضبط المغرب يقترح 0.90 درهم: عدّلها وفق فاتورتك الفعلية أو من الإعدادات المتقدمة.</li>
         <li><strong>هل تُرسل النتائج إلى خادم؟</strong> لا. جميع الحسابات والتصديرات ورموز QR والحفظ تتم محلياً في متصفحك دون حساب أو اتصال خارجي.</li>
         <li><strong>هل تغني الفحوصات عن مهندس أو كهربائي؟</strong> لا، هي للتصميم المبدئي فقط؛ يُرجى اعتماد التركيب الكهربائي والتهوية وCO₂ من مختص مرخص.</li>
+        <li><strong>هل تُحمّل الرسوم البيانية مكتبة خارجية؟</strong> لا: Chart.js 4.5.1 (MIT) يُقدَّم من نفس النطاق داخل <code>assets/vendor/</code> ويُحفظ للتشغيل دون اتصال، بلا أي طلب إلى CDN.</li>
       </ul>
       <p><a class="modal-link" href="https://daelmed.ma/" target="_blank" rel="noopener noreferrer">اطلب استشارة أو عرض سعر من DAELMED ↗</a></p>`
   };
@@ -409,6 +409,7 @@
       b.setAttribute('aria-pressed', String(active));
     });
     if (persist && canStore) try { localStorage.setItem(THEME_KEY, themePref); } catch (_) {}
+    if (window.HCCharts) window.HCCharts.refresh();
   }
   function initTheme() {
     let pref = 'dark';
@@ -601,6 +602,68 @@
     set('adv-propane', defs.PROPANE_BTU_PER_LB); set('adv-safety', defs.BREAKER_SAFETY_FACTOR);
     recalcAll(); syncUrlState(); scheduleSave();
   }
+  /* ---------- Chart.js integration (v1.3.0) ---------- */
+  const CHART_INPUT_IDS = ['hum-plants', 'co2-res', 'co2-gen', 'sup-w', 'sup-l', 'sup-h',
+    'lum-trays', 'lum-w', 'lum-l', 'rev-budget', 'rev-breaker', 'rev-volt2', 'chk-ac-btu', 'el-rate'];
+  function chartContext() {
+    const inputs = {};
+    CHART_INPUT_IDS.forEach((id) => { const el = $(id); if (el) inputs[id] = el.value; });
+    return {
+      lang, unitSys, LAST, CFG, inputs,
+      compliance: LAST.compliance || currentCompliance(),
+      actions: {
+        showHumifModel(id) {
+          const rec = $('hum-rec');
+          if (rec) { rec.classList.remove('chart-pulse'); void rec.offsetWidth; rec.classList.add('chart-pulse'); }
+          showToolStatus(id + ' · ' + (lang === 'ar' ? 'طراز محدد' : 'modèle sélectionné'));
+        },
+        setRevBreaker(size) {
+          const el = $('rev-breaker');
+          if (!el) return;
+          el.value = String(size);
+          reverseCirc();
+          syncCharts();
+          syncUrlState();
+          scheduleSave();
+        },
+        jumpCheck(id) {
+          show('check');
+          const item = id && document.querySelector('.check-item[data-check="' + id + '"]');
+          if (item) item.classList.add('is-active');
+        },
+        cyclePlanField() {
+          const ids = ['sup-w', 'sup-l', 'sup-h'];
+          const idx = ids.findIndex((id) => document.activeElement && document.activeElement.id === id);
+          const el = $(ids[(idx + 1) % ids.length]);
+          if (el) el.focus();
+        }
+      }
+    };
+  }
+  function syncCharts() {
+    if (window.HCCharts) window.HCCharts.updateAll();
+  }
+  // Load the local Chart.js bundle after first paint so the core calculators stay fast.
+  function loadCharts() {
+    if (window.Chart && window.HCCharts) {
+      window.HCCharts.init(chartContext);
+      syncCharts();
+      return;
+    }
+    const vendor = document.createElement('script');
+    vendor.src = 'assets/vendor/chart.umd.js';
+    vendor.onload = () => {
+      const module = document.createElement('script');
+      module.src = 'assets/charts.js';
+      module.onload = () => { window.HCCharts.init(chartContext); syncCharts(); };
+      document.head.appendChild(module);
+    };
+    document.head.appendChild(vendor);
+  }
+  function scheduleCharts() {
+    if (window.requestIdleCallback) window.requestIdleCallback(loadCharts, { timeout: 400 });
+    else window.setTimeout(loadCharts, 0);
+  }
   function recalcAll() {
     applyAdvanced();
     recalcUnits();
@@ -699,6 +762,7 @@
       setGauge('btu', { visible: true, pct, label: d.gaugeCool, value: fmt(pct, 0) + '%',
         status: pct >= 100 ? 'pass' : pct >= 90 ? 'warn' : 'fail' });
     } else setGauge('btu', { visible: false });
+    syncCharts();
   }
 
   /* ---------- Tabs ---------- */
@@ -800,22 +864,6 @@
       if (pctEl) pctEl.textContent = fmt(Math.min(pctLoad, 999), 0) + '%';
       if (note) note.textContent = (lang === 'ar' ? 'السعة المرجعية: ' : 'Capacité de référence : ') + (r.recommended ? r.recommended.id : 'A320') + ' × ' + unitsNeeded + ' · ' + (pctLoad > 100 ? (lang === 'ar' ? 'تحتاج سعة أكبر' : 'Capacité insuffisante') : pctLoad >= 85 ? (lang === 'ar' ? 'قريب من الحد' : 'Proche de la limite') : (lang === 'ar' ? 'ضمن السعة' : 'Dans la capacité'));
     }
-    const models = [['A70',70],['A95',95],['A130',130],['A210',210],['A320',320]];
-    const need = Number(r.total) || 0;
-    renderBarChart('hum-chart', models.map(([name, capP]) => {
-      const units = Math.max(1, Math.ceil(need / capP));
-      const active = r.recommended ? r.recommended.id === name : name === 'A320';
-      return {
-        label: name,
-        value: capP,
-        tone: active ? (need > capP * units ? 'amber' : 'green') : 'muted',
-        active,
-        valueLabel: capP + ' pt/j',
-        markerPct: (need / 320) * 100,
-        markerLabel: (lang === 'ar' ? 'الحمل المطلوب: ' : 'Charge requise : ') + fmt(need, 2) + ' pt/j',
-        note: (lang === 'ar' ? 'عدد الوحدات المطلوبة: ' : 'Unités nécessaires : ') + units + ' · ' + (lang === 'ar' ? 'التغطية: ' : 'Couverture : ') + fmt(units * capP, 0) + ' pt/j'
-      };
-    }), { max: 320, digits: 0 });
   }
 
   function calcHumif() {
@@ -863,37 +911,9 @@
     });
   }
 
-  /* ---------- Charts (dependency-free horizontal bars) ---------- */
+  /* ---------- Quantized widths (CSP style-src 'self' — no inline styles) ---------- */
   function stepPct(pct) { return Math.max(0, Math.min(100, Math.round((Number(pct) || 0) / 5) * 5)); }
   function widthClass(pct) { return 'w-' + stepPct(pct); }
-  function markerClass(pct) { return 'm-' + stepPct(pct); }
-
-  function renderBarChart(id, items, opts = {}) {
-    const el = $(id);
-    if (!el) return;
-    const max = Math.max(1, ...items.map((it) => Number(it.value) || 0), Number(opts.max) || 0);
-    const unit = opts.unit || '';
-    el.innerHTML = items.map((it) => {
-      const v = Number(it.value) || 0;
-      const pct = Math.max(0, Math.min(100, (v / max) * 100));
-      const cls = it.tone ? ` chart-fill-${it.tone}` : '';
-      const marker = it.markerPct != null
-        ? `<span class="chart-marker ${markerClass(it.markerPct)}" title="${it.markerLabel || ''}"></span>`
-        : '';
-      const val = it.valueLabel != null ? it.valueLabel : (fmt(v, opts.digits ?? 1) + (unit ? ' ' + unit : ''));
-      return `<div class="chart-row${it.active ? ' is-active' : ''}">
-          <div class="chart-row-head">
-            <span class="chart-row-label">${it.label}</span>
-            <span class="chart-row-value">${val}</span>
-          </div>
-          <div class="chart-track" role="img" aria-label="${it.label} ${val}">
-            <div class="chart-fill${cls} ${widthClass(pct)}"></div>
-            ${marker}
-          </div>
-          ${it.note ? `<div class="chart-note">${it.note}</div>` : ''}
-        </div>`;
-    }).join('');
-  }
 
   /* ---------- 7. Electricity ---------- */
   function calcElec(showErrors = false) {
@@ -910,11 +930,6 @@
       setTxt('el-day', fmt(r.costDay, 2) + ' MAD');
       setTxt('el-month', fmt(r.costMonth, 2) + ' MAD');
       setTxt('el-year', fmt(r.costYear, 2) + ' MAD');
-      renderBarChart('el-chart', [
-        { label: lang === 'ar' ? 'يومي' : 'Jour', value: r.costDay, tone: 'green', valueLabel: fmt(r.costDay, 2) + ' MAD' },
-        { label: lang === 'ar' ? 'شهري' : 'Mois', value: r.costMonth, tone: 'blue', valueLabel: fmt(r.costMonth, 2) + ' MAD' },
-        { label: lang === 'ar' ? 'سنوي' : 'Année', value: r.costYear, tone: 'amber', valueLabel: fmt(r.costYear, 2) + ' MAD' }
-      ], { unit: 'MAD', digits: 2 });
     } catch (err) {
       delete LAST.elec;
       if (showErrors || err instanceof HC.ValidationError) showError('elec', err instanceof HC.ValidationError ? err : { code: 'generic' }, ids);
@@ -976,12 +991,6 @@
       if (fill) fill.className = 'load-meter-fill ' + widthClass(pct) + (pct > 100 ? ' danger' : pct >= 80 ? ' warn' : '');
       if (pctEl) pctEl.textContent = fmt(Math.min(pct, 999), 0) + '%';
       if (note) note.textContent = pct > 100 ? UI_I18N[lang].statusDanger : pct >= 80 ? UI_I18N[lang].statusWarn : UI_I18N[lang].statusSafe;
-      const scale = Math.max(r.breaker, r.ampMin, r.amp100, 1);
-      renderBarChart('circ-chart', [
-        { label: lang === 'ar' ? 'التيار الفعلي (100%)' : 'Courant réel (100%)', value: r.amp100, tone: pct > 100 ? 'red' : pct >= 80 ? 'amber' : 'green', valueLabel: fmt(r.amp100, 2) + ' A' },
-        { label: lang === 'ar' ? 'الحد الأدنى 125% (تصميم)' : 'Minimum 125% (design)', value: r.ampMin, tone: 'blue', valueLabel: fmt(r.ampMin, 2) + ' A' },
-        { label: lang === 'ar' ? 'القاطع المختار' : 'Disjoncteur retenu', value: r.breaker, tone: 'muted', valueLabel: fmt(r.breaker, 0) + ' A', markerPct: (r.breaker * 0.8 / scale) * 100, markerLabel: (lang === 'ar' ? 'حد 80%: ' : 'Limite 80% : ') + fmt(r.breaker * 0.8, 2) + ' A' }
-      ], { max: scale, digits: 2 });
     });
   }
 
@@ -1072,7 +1081,7 @@
       const name = t.names[ch.id] || ch.id;
       const val = fmt(ch.value, ch.id === 'circuit' || ch.id === 'reservoir' || ch.id === 'cooling' ? 1 : 2);
       const detail = `${lang === 'ar' ? 'المرجع' : 'Réf.'} ${ch.ref} · ${t.threshold} ≤ ${fmt(ch.threshold, 1)}`;
-      return `<div class="check-item check-${ch.status}">
+      return `<div class="check-item check-${ch.status}" data-check="${ch.id}">
         <span class="check-badge">${t.status[ch.status]}</span>
         <div class="check-body"><div class="check-name">${name}</div><div class="check-detail">${detail}</div></div>
         <span class="check-value">${val}</span>
@@ -1385,7 +1394,7 @@
   }
   function showWhatsNew(markSeen = true) {
     if (markSeen && canStore) try { localStorage.setItem(WHATSNEW_KEY, '1'); } catch (_) {}
-    openModal(lang === 'ar' ? 'ما الجديد في الإصدار 1.2' : 'Nouveautés — version 1.2', WHATSNEW_I18N[lang]);
+    openModal(lang === 'ar' ? 'ما الجديد في الإصدار 1.3' : 'Nouveautés — version 1.3', WHATSNEW_I18N[lang]);
   }
 
   function loadScenarios() { if (!canStore) return {}; try { return JSON.parse(localStorage.getItem(SCENARIO_KEY) || '{}') || {}; } catch (_) { return {}; } }
@@ -1610,4 +1619,6 @@
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
   INIT_DONE = true;
+  if (document.readyState === 'complete') scheduleCharts();
+  else window.addEventListener('load', scheduleCharts, { once: true });
 })();
