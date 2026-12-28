@@ -298,14 +298,14 @@
     }
   };
   const WHATSNEW_I18N = {
-    fr: `<p><strong>Hydroponicalcs 1.3 — graphiques interactifs</strong></p>
+    fr: `<p><strong>Hydroponicalcs 1.3.1 — graphiques interactifs</strong></p>
       <ul class="modal-list">
         <li><strong>17 vues Chart.js sur les 11 calculateurs</strong> : courbes, jauges, plans cotés, grilles de lampes et matrices de conformité qui réagissent en direct à chaque saisie.</li>
         <li><strong>Lecture détaillée</strong> : survolez, touchez ou parcourez au clavier pour afficher les valeurs exactes, avec nombres isolés en RTL en arabe.</li>
         <li><strong>Interactions</strong> : cliquez un calibre de disjoncteur pour l'appliquer au calcul inverse, un modèle A70–A320 ou un contrôle de conformité pour y accéder.</li>
         <li><strong>100 % local &amp; hors-ligne</strong> : Chart.js 4.5.1 est embarqué dans <code>assets/vendor/</code> (licence MIT), sans CDN ni requête externe ; thèmes clair/sombre, impulsion réduite et impression A4 synchronisés.</li>
       </ul>`,
-    ar: `<p><strong>هيدروبونيكالكس 1.3 — رسوم بيانية تفاعلية</strong></p>
+    ar: `<p><strong>هيدروبونيكالكس 1.3.1 — رسوم بيانية تفاعلية</strong></p>
       <ul class="modal-list">
         <li><strong>17 عرضاً بـ Chart.js عبر الحاسبات الـ 11</strong>: منحنيات ومقاييس ومخططات بأبعاد وشبكات مصابيح ومصفوفات توافق تتحدث فورياً مع كل إدخال.</li>
         <li><strong>قراءة تفصيلية</strong>: مرّر أو المس أو تنقّل بلوحة المفاتيح لعرض القيم الدقيقة، مع عزل الأرقام في الاتجاه RTL بالعربية.</li>
@@ -313,7 +313,7 @@
         <li><strong>محلي بالكامل ودون اتصال</strong>: Chart.js 4.5.1 مضمّن في <code>assets/vendor/</code> بترخيص MIT، بلا CDN أو طلبات خارجية، ومتزامن مع الوضعين الفاتح والداكن والطباعة A4 وتقليل الحركة.</li>
       </ul>`
   };
-  const WHATSNEW_KEY = 'hc-whatsnew-v1.3.0';
+  const WHATSNEW_KEY = 'hc-whatsnew-v1.3.1';
   const FAQ_I18N = {
     fr: `<p><strong>Questions fréquentes</strong></p>
       <ul class="modal-list">
@@ -602,7 +602,7 @@
     set('adv-propane', defs.PROPANE_BTU_PER_LB); set('adv-safety', defs.BREAKER_SAFETY_FACTOR);
     recalcAll(); syncUrlState(); scheduleSave();
   }
-  /* ---------- Chart.js integration (v1.3.0) ---------- */
+  /* ---------- Chart.js integration (v1.3.1) ---------- */
   const CHART_INPUT_IDS = ['hum-plants', 'co2-res', 'co2-gen', 'sup-w', 'sup-l', 'sup-h',
     'lum-trays', 'lum-w', 'lum-l', 'rev-budget', 'rev-breaker', 'rev-volt2', 'chk-ac-btu', 'el-rate'];
   function chartContext() {
@@ -1394,7 +1394,7 @@
   }
   function showWhatsNew(markSeen = true) {
     if (markSeen && canStore) try { localStorage.setItem(WHATSNEW_KEY, '1'); } catch (_) {}
-    openModal(lang === 'ar' ? 'ما الجديد في الإصدار 1.3' : 'Nouveautés — version 1.3', WHATSNEW_I18N[lang]);
+    openModal(lang === 'ar' ? 'ما الجديد في الإصدار 1.3.1' : 'Nouveautés — version 1.3.1', WHATSNEW_I18N[lang]);
   }
 
   function loadScenarios() { if (!canStore) return {}; try { return JSON.parse(localStorage.getItem(SCENARIO_KEY) || '{}') || {}; } catch (_) { return {}; } }
