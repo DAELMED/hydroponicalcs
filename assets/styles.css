@@ -398,7 +398,7 @@ footer span{color:var(--green-text);}
 .res-unit-note{font-size:14px;color:var(--muted);}
 
 /* ===== CLASSES (replacing inline styles) ===== */
-.logo-img{height:40px;width:auto;display:block;max-width:100%;}
+.logo-img{height:32px;width:auto;display:block;max-width:100%;}
 .logo-img-light{display:none;}
 [data-theme="light"] .logo-img-dark{display:none;}
 [data-theme="light"] .logo-img-light{display:block;}
@@ -595,7 +595,7 @@ body.ar .chip-pass { font-size: 11px; }
 .hc-chart-wrap{position:relative;width:100%;max-width:100%;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;overflow:hidden;contain:layout paint;}
 .hc-chart-sm{height:190px;}
 .hc-chart-md{height:230px;}
-.hc-chart-wrap canvas{position:absolute;top:8px;left:10px;right:10px;bottom:28px;width:calc(100% - 20px)!important;height:calc(100% - 36px)!important;display:block;}
+.hc-chart-wrap canvas{position:absolute;top:8px;left:10px;right:10px;bottom:28px;width:calc(100% - 20px);height:calc(100% - 36px);display:block;box-sizing:border-box;}
 .chart-readout{position:absolute;left:10px;right:10px;bottom:6px;font-size:10px;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:isolate;font-variant-numeric:tabular-nums;pointer-events:none;}
 .chart-readout.is-active{color:var(--green-text);font-weight:600;}
 .chart-pulse{animation:chartPulse .6s ease;}
@@ -721,8 +721,8 @@ body.ar .chip-pass { font-size: 11px; }
 @media(max-width:600px){.check-item{grid-template-columns:auto 1fr;}.check-value{grid-column:2;}}
 
 .sheet-header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border-lit);border-radius:12px;padding:18px 20px;margin-bottom:14px;}
-.sheet-logo-light{display:none;height:42px;width:auto;}
-.sheet-logo-dark{height:42px;width:auto;}
+.sheet-logo-light{display:none;height:34px;width:auto;}
+.sheet-logo-dark{height:34px;width:auto;}
 html[data-theme="light"] .sheet-logo-light{display:block;}
 html[data-theme="light"] .sheet-logo-dark{display:none;}
 .sheet-meta{flex:1 1 240px;}

@@ -2,6 +2,20 @@
 
 All notable changes to Hydroponicalcs by DAELMED® are documented here.
 
+## [1.3.2] - 2026-12-29
+
+### Changed
+- **Système européen par défaut** : cm, m, m²/m³, litres, m³/h et 220 V ; les valeurs initiales, le sélecteur de la table lumineuse, les libellés, les descriptions et la tension par défaut sont cohérents avec le mode EU dès le premier affichage (FR et AR).
+- **Logo** : réduit aux dimensions web standard 158 × 32 px dans l'en-tête et 168 × 34 px sur la Fiche Projet (ratio d'origine 242 × 49 préservé).
+
+### Fixed
+- **Unités synchronisées avec les réglages** : le passage US ↔ EU convertit les dimensions saisies (réservoir, salle, table lumineuse), met à jour les libellés/descriptions et recalcule l'ensemble des onglets, contrôles de conformité, graphiques et Fiche Projet ; la réinitialisation d'une section respecte le système actif.
+- **CSP `style-src 'self'`** : suppression des écritures de styles en ligne par Chart.js sur les `<canvas>` (plus aucun attribut `style` après rendu, survol ou redimensionnement) ; correction de la clé d'options du plugin de dessin `hcDraw` qui empêchait le plan coté, la grille de lampes et les annotations de se peindre.
+- **Aide contextuelle** : bouton « ? » (`data-help="hum-runoff"` etc.) intégré dans son `<label>` avec `aria-controls`, titre de popover sans le glyphe « ? », et `aria-label` FR/AR correct.
+- Version synchronisée dans `#app-version`, `sw.js` (`VERSION = 1.3.2`, cache `hydroponicalcs-1.3.2-v10`), fenêtre « Nouveautés » et `CHANGELOG.md`. Aucune formule de calcul modifiée : `assets/calculators.js` reste intact (23 tests conservés).
+
+[1.3.2]: https://github.com/DAELMED/hydroponicalcs/releases/tag/v1.3.2
+
 ## [1.3.1] - 2026-12-28
 
 ### Added

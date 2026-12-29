@@ -271,11 +271,11 @@
       plugins: {
         legend: { display: Boolean(spec.legend), labels: { color: p.muted, boxWidth: 10, boxHeight: 10, font: { size: 10, family: uiFont() } } },
         tooltip: { enabled: false },
-        hc: { hc: spec.hc || {} }
+        hcDraw: { hc: spec.hc || {} }
       },
       onHover(_ev, elements, chart) {
         const active = elements && elements.length ? elements[0] : null;
-        const hc = chart.options.plugins.hc.hc;
+        const hc = chart.options.plugins.hcDraw.hc;
         if (active && (chart.config.type === 'line' || chart.config.type === 'bar') && chart.options.indexAxis !== 'y') {
           const meta = chart.getDatasetMeta(active.datasetIndex);
           const pt = meta && meta.data[active.index];
@@ -285,7 +285,7 @@
         chart.draw();
       },
       onLeave(_ev, chart) {
-        chart.options.plugins.hc.hc.crosshair = null;
+        chart.options.plugins.hcDraw.hc.crosshair = null;
         setReadout(canvas, spec.summary || t.hover, false);
         chart.draw();
       },

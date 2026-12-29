@@ -3,13 +3,13 @@
 [![CI](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/ci.yml)
 [![Deploy](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml/badge.svg)](https://github.com/DAELMED/hydroponicalcs/actions/workflows/deploy.yml)
 
-`v1.3.1` · `Vanilla HTML/CSS/JS` · `Zéro CDN / build` · `Chart.js local (MIT)` · `FR / AR (RTL)` · `PWA hors-ligne` · `Lighthouse 100/100/100`
+`v1.3.2` · `Vanilla HTML/CSS/JS` · `Zéro CDN / build` · `Chart.js local (MIT)` · `FR / AR (RTL)` · `PWA hors-ligne` · `Lighthouse 100/100/100`
 
 **Production :** https://app.daelmed.ma/ · **Aperçu :** https://daelmed.github.io/hydroponicalcs/
 
 [Français](#français) · [العربية](#العربية) · [Changelog](CHANGELOG.md) · [Contribuer](CONTRIBUTING.md) · [Sécurité](SECURITY.md)
 
-### Aperçu de l'interface v1.3.1
+### Aperçu de l'interface v1.3.2
 
 | Tableau de bord · sombre (FR) | Interface arabe RTL (AR) |
 | :---: | :---: |
@@ -60,7 +60,7 @@ Paramètres d'URL pris en charge : `lang` (`fr`/`ar`), `tab` (`wt`, `co2`, `humi
 - **Bilingue & bidi** : FR/AR avec RTL complet, US/EU, calcul en direct et validation des entrées traduite.
 - **Expérience utilisateur** : thème Jour/Nuit/Auto (`prefers-color-scheme`) mémorisé, état synchronisé dans l'URL, lien de partage incluant les valeurs saisies (`s`), copie du résultat, 3 gabarits rapides, préréglage **Maroc** (220 V / tarif ONEE ajustable / EU).
 - **Productivité** : 3 scénarios locaux A/B/C (enregistrer / charger / renommer), sauvegarde auto désactivable, effacement complet des données locales, impression / PDF.
-- **Graphiques interactifs (v1.3.1)** : **17 vues Chart.js 4.5.1** embarquées localement (`assets/vendor/chart.umd.js`, licence MIT) couvrant les 11 onglets — courbes, jauges, plan coté, grille de lampes et matrices de conformité, mises à jour en direct à chaque saisie, avec lecture au survol/toucher/clavier, nombres isolés en RTL, thèmes clair/sombre et impression A4. Chargés après le premier affichage pour préserver la réactivité, sans aucun appel CDN.
+- **Graphiques interactifs (v1.3.2)** : **17 vues Chart.js 4.5.1** embarquées localement (`assets/vendor/chart.umd.js`, licence MIT) couvrant les 11 onglets — courbes, jauges, plan coté, grille de lampes et matrices de conformité, mises à jour en direct à chaque saisie, avec lecture au survol/toucher/clavier, nombres isolés en RTL, thèmes clair/sombre et impression A4. Chargés après le premier affichage pour préserver la réactivité, sans aucun appel CDN.
 - **Interface « tableau d'instruments » (v1.2)** : palette graphite & cuivre (vert réservé aux états « Conforme »), bandeau de lecture live du projet (réservoir / disjoncteur / ventilation / conformité), onglets regroupés en 3 familles, pastilles de statut et mini-jauges sur chaque résultat, tiroir repliable pour les outils secondaires, en-tête compact au défilement, typographie arabe ajustée, animations `prefers-reduced-motion`, et **fiche A4 imprimable** avec en-tête DAELMED et zone de validation.
 - **Mobile & accessibilité** : onglets fixes avec défilement `scroll-snap`, `inputmode="decimal"`, contrastes conformes, **Lighthouse ≥ 95 Performance et 100/100/100** (Accessibilité / Bonnes pratiques / SEO) sur FR/AR × sombre/clair.
 - **Version 1.2** : **Fiche Projet** imprimable/copiable réunissant les 9 calculateurs, **contrôles de conformité** (IEC 60364-5-52, NFPA 70 210.20(A), ONEE, DAELMED A70–A320), export/import **JSON/CSV**, **QR code** local pour le lien de partage, **paramètres avancés** (constantes ajustables + réinitialisation), **calculs inverses** (budget → lampes, disjoncteur → watts), aide contextuelle « ? », FAQ et lien de conseil/devis vers `https://daelmed.ma/`.
@@ -125,7 +125,7 @@ La CI (`test`) bloque toute fusion si un test échoue ; `main` est protégée (p
 
 ## العربية
 
-### معاينة الواجهة (الإصدار 1.3.1)
+### معاينة الواجهة (الإصدار 1.3.2)
 
 | لوحة التحكم · الوضع الداكن (FR) | الواجهة العربية RTL |
 | :---: | :---: |
@@ -172,7 +172,7 @@ python -m http.server 8000
 - **ثنائية اللغة واتجاه RTL** كامل: فرنسية/عربية، US/EU، حساب فوري، وتحقق من المدخلات بلغة المستخدم.
 - **تجربة استخدام**: وضع نهار/ليل/تلقائي محفوظ، مزامنة الحالة مع الرابط، مشاركة رابط تتضمن القيم المدخلة، نسخ النتيجة، 3 قوالب سريعة، وإعداد **المغرب** (220 فولت / تعرفة ONEE قابلة للتعديل / EU).
 - **الإنتاجية**: 3 سيناريوهات محلية A/B/C (حفظ/استرجاع/إعادة تسمية)، إيقاف الحفظ التلقائي، مسح البيانات المحلية، وطباعة / PDF.
-- **رسوم بيانية تفاعلية (1.3.1)**: **17 عرضاً بـ Chart.js 4.5.1** مضمّنة محلياً (`assets/vendor/chart.umd.js`، ترخيص MIT) تغطي التبويبات الـ 11 — منحنيات ومقاييس ومخطط بأبعاد وشبكة مصابيح ومصفوفات توافق، تتحدث فورياً مع كل إدخال، مع قراءة بالتمرير أو اللمس أو لوحة المفاتيح وعزل الأرقام في RTL والوضعين الفاتح/الداكن وطباعة A4. تُحمّل بعد أول عرض للحفاظ على سرعة الواجهة، بلا أي طلب إلى CDN.
+- **رسوم بيانية تفاعلية (1.3.2)**: **17 عرضاً بـ Chart.js 4.5.1** مضمّنة محلياً (`assets/vendor/chart.umd.js`، ترخيص MIT) تغطي التبويبات الـ 11 — منحنيات ومقاييس ومخطط بأبعاد وشبكة مصابيح ومصفوفات توافق، تتحدث فورياً مع كل إدخال، مع قراءة بالتمرير أو اللمس أو لوحة المفاتيح وعزل الأرقام في RTL والوضعين الفاتح/الداكن وطباعة A4. تُحمّل بعد أول عرض للحفاظ على سرعة الواجهة، بلا أي طلب إلى CDN.
 - **واجهة « لوحة أدوات » (1.2)**: لوحة ألوان غرافيت ونحاس (الأخضر محجوز لحالة « مطابق »)، شريط قراءة حيّة للمشروع (الخزان / القاطع / التهوية / التوافق)، تبويبات مجمّعة في 3 مجموعات، شارات حالة ومقاييس مصغّرة لكل نتيجة، درج قابل للطي للأدوات الثانوية، ترويسة مدمجة عند التمرير، خط عربي محسّن، احترام `prefers-reduced-motion`، و**ورقة طباعة A4** بترويسة DAELMED ومنطقة اعتماد.
 - **الهاتف والإتاحة**: تبويبات ثابتة بتمرير `scroll-snap`، لوحة أرقام `inputmode="decimal"`، تباين مطابق، و**Lighthouse ≥ 95 أداء و100/100/100** (إتاحة / أفضل ممارسات / SEO) عبر FR/AR × داكن/فاتح.
 - **الإصدار 1.2**: **ملف المشروع** جاهز للطباعة والنسخ يجمع الحاسبات التسع، **فحوصات التوافق** (IEC 60364-5-52، NFPA 70 210.20(A)، ONEE، DAELMED A70–A320)، تصدير/استيراد **JSON/CSV**، **رمز QR محلي** لرابط المشاركة، **إعدادات متقدمة** (ثوابت قابلة للتعديل + استعادة القيم)، **حسابات عكسية** (الميزانية ← المصابيح، القاطع ← القدرة)، مساعدة سياقية «؟»، أسئلة شائعة ورابط استشارة/عرض سعر عبر `https://daelmed.ma/`.

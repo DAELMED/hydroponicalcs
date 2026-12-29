@@ -153,6 +153,32 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8765/';
   await page.click('#t-co2');
   assert.ok((await page.locator('#s-co2 .chart-readout').first().textContent()).includes('\u2066'), 'Arabic chart readout lacks RTL numeric isolation');
 
+  // EU is the default unit system; switching converts values and labels together
+  await page.click('[data-action="lang"][data-lang="fr"]').catch(() => {});
+  await page.click('[data-action="unit"][data-unit="eu"]');
+  assert.strictEqual(await page.locator('.unit-btn.active').getAttribute('data-unit'), 'eu', 'EU is not the default unit system');
+  assert.strictEqual(await page.locator('.wt-unit-lbl').first().textContent(), 'cm');
+  assert.strictEqual(await page.inputValue('#wt-l'), '120');
+  await page.click('[data-action="unit"][data-unit="us"]');
+  assert.strictEqual(await page.locator('.wt-unit-lbl').first().textContent(), 'po');
+  assert.ok(Math.abs(Number(await page.inputValue('#wt-l')) - 47.2) < 0.5, 'WT dimensions did not convert to inches');
+  await page.click('[data-action="unit"][data-unit="eu"]');
+  assert.ok(Math.abs(Number(await page.inputValue('#wt-l')) - 120) < 0.5, 'WT dimensions did not convert back to cm');
+
+  // Contextual help button lives inside its label, with a clean title
+  await page.click('#t-humif');
+  const helpBtn = page.locator('button.help-btn[data-help="hum-runoff"]');
+  assert.strictEqual(await helpBtn.evaluate((b) => b.parentElement.tagName === 'LABEL' && b.parentElement.getAttribute('for') === 'hum-runoff'), true, 'hum-runoff help button outside label');
+  await helpBtn.click();
+  assert.strictEqual((await page.textContent('#help-title')).trim().endsWith('?'), false, 'help title includes button glyph');
+  await page.click('[data-action="help-close"]');
+
+  // Standard header logo height (32px) and zero inline styles on Chart.js canvases
+  assert.strictEqual(Math.round(await page.locator('.logo-img:visible').evaluate((img) => img.getBoundingClientRect().height)), 32, 'header logo is not 32px tall');
+  await page.click('#t-sup');
+  await page.locator('#ch-sup-plan').hover();
+  assert.strictEqual(await page.locator('canvas[style]').count(), 0, 'Chart.js wrote inline styles on canvas');
+
   // Zero console errors and zero external requests
   assert.deepStrictEqual(errors, [], 'console/page errors: ' + errors.join(' | '));
   assert.deepStrictEqual(external, [], 'external requests: ' + external.join(' | '));

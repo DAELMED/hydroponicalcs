@@ -25,7 +25,7 @@
 
   /* ---------- State ---------- */
   let lang = 'fr';
-  let unitSys = 'us';
+  let unitSys = 'eu';
   let currentTab = 'wt';
   let themePref = 'dark';
   let circCount = 1;
@@ -107,24 +107,26 @@
   };
 
   const WT_LABELS = {
-    fr: { us: { lbl: 'po', head: 'DIMENSIONS (POUCES)', res: 'Gallons US', alt: 'En litres', dim: 'Volume (po\u00b3)', formula: 'Volume = L \u00d7 l \u00d7 h (po\u00b3) \u00f7 231 = Gallons US \u00d7 3.785 = Litres' },
-          eu: { lbl: 'cm', head: 'DIMENSIONS (CM)', res: 'Litres', alt: 'En gallons US', dim: 'Volume (cm\u00b3)', formula: 'Volume = L \u00d7 l \u00d7 h (cm\u00b3) \u00f7 1000 = Litres \u00f7 3.785 = Gallons US' } },
-    ar: { us: { lbl: '\u0628\u0648\u0635\u0629', head: '\u0627\u0644\u0623\u0628\u0639\u0627\u062f (\u0628\u0648\u0635\u0629)', res: '\u063a\u0627\u0644\u0648\u0646 \u0623\u0645\u0631\u064a\u0643\u064a', alt: '\u0628\u0627\u0644\u0644\u062a\u0631', dim: '\u0627\u0644\u062d\u062c\u0645 (\u0628\u0648\u0635\u0629\u00b3)', formula: '\u0627\u0644\u062d\u062c\u0645 = \u0627\u0644\u0637\u0648\u0644 \u00d7 \u0627\u0644\u0639\u0631\u0636 \u00d7 \u0627\u0644\u0627\u0631\u062a\u0641\u0627\u0639 (\u0628\u0648\u0635\u0629\u00b3) \u00f7 231 = \u063a\u0627\u0644\u0648\u0646 \u00d7 3.785 = \u0644\u062a\u0631' },
-          eu: { lbl: '\u0633\u0645', head: '\u0627\u0644\u0623\u0628\u0639\u0627\u062f (\u0633\u0645)', res: '\u0644\u062a\u0631', alt: '\u0628\u0627\u0644\u063a\u0627\u0644\u0648\u0646 \u0627\u0644\u0623\u0645\u0631\u064a\u0643\u064a', dim: '\u0627\u0644\u062d\u062c\u0645 (\u0633\u0645\u00b3)', formula: '\u0627\u0644\u062d\u062c\u0645 = \u0627\u0644\u0637\u0648\u0644 \u00d7 \u0627\u0644\u0639\u0631\u0636 \u00d7 \u0627\u0644\u0627\u0631\u062a\u0641\u0627\u0639 (\u0633\u0645\u00b3) \u00f7 1000 = \u0644\u062a\u0631 \u00f7 3.785 = \u063a\u0627\u0644\u0648\u0646' } }
+    fr: { us: { lbl: 'po', head: 'DIMENSIONS (POUCES)', res: 'Gallons US', alt: 'En litres', dim: 'Volume (po\u00b3)', formula: 'Volume = L \u00d7 l \u00d7 h (po\u00b3) \u00f7 231 = Gallons US \u00d7 3.785 = Litres', intro: 'Trouvez la capacit\u00e9 totale de votre r\u00e9servoir en gallons US.' },
+          eu: { lbl: 'cm', head: 'DIMENSIONS (CM)', res: 'Litres', alt: 'En gallons US', dim: 'Volume (cm\u00b3)', formula: 'Volume = L \u00d7 l \u00d7 h (cm\u00b3) \u00f7 1000 = Litres \u00f7 3.785 = Gallons US', intro: 'Trouvez la capacit\u00e9 totale de votre r\u00e9servoir en litres.' } },
+    ar: { us: { lbl: '\u0628\u0648\u0635\u0629', head: '\u0627\u0644\u0623\u0628\u0639\u0627\u062f (\u0628\u0648\u0635\u0629)', res: '\u063a\u0627\u0644\u0648\u0646 \u0623\u0645\u0631\u064a\u0643\u064a', alt: '\u0628\u0627\u0644\u0644\u062a\u0631', dim: '\u0627\u0644\u062d\u062c\u0645 (\u0628\u0648\u0635\u0629\u00b3)', formula: '\u0627\u0644\u062d\u062c\u0645 = \u0627\u0644\u0637\u0648\u0644 \u00d7 \u0627\u0644\u0639\u0631\u0636 \u00d7 \u0627\u0644\u0627\u0631\u062a\u0641\u0627\u0639 (\u0628\u0648\u0635\u0629\u00b3) \u00f7 231 = \u063a\u0627\u0644\u0648\u0646 \u00d7 3.785 = \u0644\u062a\u0631', intro: '\u0627\u062d\u0633\u0628 \u0627\u0644\u0633\u0639\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0644\u062e\u0632\u0627\u0646\u0643 \u0628\u0627\u0644\u063a\u0627\u0644\u0648\u0646 \u0627\u0644\u0623\u0645\u0631\u064a\u0643\u064a.' },
+          eu: { lbl: '\u0633\u0645', head: '\u0627\u0644\u0623\u0628\u0639\u0627\u062f (\u0633\u0645)', res: '\u0644\u062a\u0631', alt: '\u0628\u0627\u0644\u063a\u0627\u0644\u0648\u0646 \u0627\u0644\u0623\u0645\u0631\u064a\u0643\u064a', dim: '\u0627\u0644\u062d\u062c\u0645 (\u0633\u0645\u00b3)', formula: '\u0627\u0644\u062d\u062c\u0645 = \u0627\u0644\u0637\u0648\u0644 \u00d7 \u0627\u0644\u0639\u0631\u0636 \u00d7 \u0627\u0644\u0627\u0631\u062a\u0641\u0627\u0639 (\u0633\u0645\u00b3) \u00f7 1000 = \u0644\u062a\u0631 \u00f7 3.785 = \u063a\u0627\u0644\u0648\u0646', intro: '\u0627\u062d\u0633\u0628 \u0627\u0644\u0633\u0639\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0644\u062e\u0632\u0627\u0646\u0643 \u0628\u0627\u0644\u0644\u064a\u062a\u0631\u0627\u062a.' } }
   };
 
   const AIR_LABELS = {
-    fr: { us: { vol: 'Volume salle (pi\u00b3)', code: 'CFM' }, eu: { vol: 'Volume salle (m\u00b3)', code: 'm\u00b3/h' } },
-    ar: { us: { vol: '\u062d\u062c\u0645 \u0627\u0644\u063a\u0631\u0641\u0629 (\u0642\u062f\u0645\u00b3)', code: 'CFM' }, eu: { vol: '\u062d\u062c\u0645 \u0627\u0644\u063a\u0631\u0641\u0629 (\u0645\u00b3)', code: 'm\u00b3/h' } }
+    fr: { us: { vol: 'Volume salle (pi\u00b3)', code: 'CFM', intro: 'Calculez les pieds cubes par minute (CFM) n\u00e9cessaires pour renouveler l\u2019air de votre salle de culture.' },
+          eu: { vol: 'Volume salle (m\u00b3)', code: 'm\u00b3/h', intro: 'Calculez les m\u00e8tres cubes par heure (m\u00b3/h) n\u00e9cessaires pour renouveler l\u2019air de votre salle de culture.' } },
+    ar: { us: { vol: '\u062d\u062c\u0645 \u0627\u0644\u063a\u0631\u0641\u0629 (\u0642\u062f\u0645\u00b3)', code: 'CFM', intro: '\u0627\u062d\u0633\u0628 \u0627\u0644\u0623\u0642\u062f\u0627\u0645 \u0627\u0644\u0645\u0643\u0639\u0628\u0629 \u0641\u064a \u0627\u0644\u062f\u0642\u064a\u0642\u0629 (CFM) \u0627\u0644\u0644\u0627\u0632\u0645\u0629 \u0644\u062a\u062c\u062f\u064a\u062f \u0647\u0648\u0627\u0621 \u063a\u0631\u0641\u0629 \u0627\u0644\u0646\u0645\u0648.' },
+          eu: { vol: '\u062d\u062c\u0645 \u0627\u0644\u063a\u0631\u0641\u0629 (\u0645\u00b3)', code: 'm\u00b3/h', intro: '\u0627\u062d\u0633\u0628 \u0627\u0644\u0645\u062a\u0631\u0627\u062a \u0627\u0644\u0645\u0643\u0639\u0628\u0629 \u0641\u064a \u0627\u0644\u0633\u0627\u0639\u0629 (m\u00b3/h) \u0627\u0644\u0644\u0627\u0632\u0645\u0629 \u0644\u062a\u062c\u062f\u064a\u062f \u0647\u0648\u0627\u0621 \u063a\u0631\u0641\u0629 \u0627\u0644\u0646\u0645\u0648.' } }
   };
   const SUP_LABELS = {
     fr: {
-      us: { len: 'ft', area: 'Surface (pi\u00b2)', vol: 'Volume salle (pi\u00b3)', peri: 'P\u00e9rim\u00e8tre base (ft)', walls: 'Surface murs + sol (pi\u00b2)' },
-      eu: { len: 'm', area: 'Surface (m\u00b2)', vol: 'Volume salle (m\u00b3)', peri: 'P\u00e9rim\u00e8tre base (m)', walls: 'Surface murs + sol (m\u00b2)' }
+      us: { len: 'ft', area: 'Surface (pi\u00b2)', vol: 'Volume salle (pi\u00b3)', peri: 'P\u00e9rim\u00e8tre base (ft)', walls: 'Surface murs + sol (pi\u00b2)', desc: 'Utilisez la m\u00eame unit\u00e9 pour toutes les dimensions (pieds). Les r\u00e9sultats seront en pi\u00b2 et pi\u00b3.' },
+      eu: { len: 'm', area: 'Surface (m\u00b2)', vol: 'Volume salle (m\u00b3)', peri: 'P\u00e9rim\u00e8tre base (m)', walls: 'Surface murs + sol (m\u00b2)', desc: 'Utilisez la m\u00eame unit\u00e9 pour toutes les dimensions (m\u00e8tres). Les r\u00e9sultats seront en m\u00b2 et m\u00b3.' }
     },
     ar: {
-      us: { len: '\u0642\u062f\u0645', area: '\u0627\u0644\u0645\u0633\u0627\u062d\u0629 (\u0642\u062f\u0645\u00b2)', vol: '\u062d\u062c\u0645 \u0627\u0644\u063a\u0631\u0641\u0629 (\u0642\u062f\u0645\u00b3)', peri: '\u0645\u062d\u064a\u0637 \u0627\u0644\u0642\u0627\u0639\u062f\u0629 (\u0642\u062f\u0645)', walls: '\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u062c\u062f\u0631\u0627\u0646 + \u0627\u0644\u0623\u0631\u0636 (\u0642\u062f\u0645\u00b2)' },
-      eu: { len: '\u0645', area: '\u0627\u0644\u0645\u0633\u0627\u062d\u0629 (\u0645\u00b2)', vol: '\u062d\u062c\u0645 \u0627\u0644\u063a\u0631\u0641\u0629 (\u0645\u00b3)', peri: '\u0645\u062d\u064a\u0637 \u0627\u0644\u0642\u0627\u0639\u062f\u0629 (\u0645)', walls: '\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u062c\u062f\u0631\u0627\u0646 + \u0627\u0644\u0623\u0631\u0636 (\u0645\u00b2)' }
+      us: { len: '\u0642\u062f\u0645', area: '\u0627\u0644\u0645\u0633\u0627\u062d\u0629 (\u0642\u062f\u0645\u00b2)', vol: '\u062d\u062c\u0645 \u0627\u0644\u063a\u0631\u0641\u0629 (\u0642\u062f\u0645\u00b3)', peri: '\u0645\u062d\u064a\u0637 \u0627\u0644\u0642\u0627\u0639\u062f\u0629 (\u0642\u062f\u0645)', walls: '\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u062c\u062f\u0631\u0627\u0646 + \u0627\u0644\u0623\u0631\u0636 (\u0642\u062f\u0645\u00b2)', desc: '\u0627\u0633\u062a\u062e\u062f\u0645 \u0646\u0641\u0633 \u0627\u0644\u0648\u062d\u062f\u0629 (\u0627\u0644\u0642\u062f\u0645) \u0644\u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u0628\u0639\u0627\u062f. \u062a\u0643\u0648\u0646 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0628\u0627\u0644\u0642\u062f\u0645\u00b2 \u0648\u0627\u0644\u0642\u062f\u0645\u00b3.' },
+      eu: { len: '\u0645', area: '\u0627\u0644\u0645\u0633\u0627\u062d\u0629 (\u0645\u00b2)', vol: '\u062d\u062c\u0645 \u0627\u0644\u063a\u0631\u0641\u0629 (\u0645\u00b3)', peri: '\u0645\u062d\u064a\u0637 \u0627\u0644\u0642\u0627\u0639\u062f\u0629 (\u0645)', walls: '\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u062c\u062f\u0631\u0627\u0646 + \u0627\u0644\u0623\u0631\u0636 (\u0645\u00b2)', desc: '\u0627\u0633\u062a\u062e\u062f\u0645 \u0646\u0641\u0633 \u0627\u0644\u0648\u062d\u062f\u0629 (\u0627\u0644\u0645\u062a\u0631) \u0644\u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u0628\u0639\u0627\u062f. \u062a\u0643\u0648\u0646 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0628\u0627\u0644\u0645\u062a\u0631\u00b2 \u0648\u0627\u0644\u0645\u062a\u0631\u00b3.' }
     }
   };
   const CIRCUIT_I18N = {
@@ -298,22 +300,20 @@
     }
   };
   const WHATSNEW_I18N = {
-    fr: `<p><strong>Hydroponicalcs 1.3.1 — graphiques interactifs</strong></p>
+    fr: `<p><strong>Hydroponicalcs 1.3.2 — unités EU &amp; conformité CSP</strong></p>
       <ul class="modal-list">
-        <li><strong>17 vues Chart.js sur les 11 calculateurs</strong> : courbes, jauges, plans cotés, grilles de lampes et matrices de conformité qui réagissent en direct à chaque saisie.</li>
-        <li><strong>Lecture détaillée</strong> : survolez, touchez ou parcourez au clavier pour afficher les valeurs exactes, avec nombres isolés en RTL en arabe.</li>
-        <li><strong>Interactions</strong> : cliquez un calibre de disjoncteur pour l'appliquer au calcul inverse, un modèle A70–A320 ou un contrôle de conformité pour y accéder.</li>
-        <li><strong>100 % local &amp; hors-ligne</strong> : Chart.js 4.5.1 est embarqué dans <code>assets/vendor/</code> (licence MIT), sans CDN ni requête externe ; thèmes clair/sombre, impulsion réduite et impression A4 synchronisés.</li>
+        <li><strong>Système européen par défaut</strong> : cm, m, m²/m³, litres et m³/h ; le passage US ↔ EU convertit désormais les dimensions saisies et met à jour tous les libellés, résultats, contrôles et la Fiche Projet.</li>
+        <li><strong>Zéro style en ligne</strong> : les graphiques Chart.js respectent strictement <code>style-src 'self'</code> et n'écrivent plus d'attribut <code>style</code> sur les <code>&lt;canvas&gt;</code>.</li>
+        <li><strong>Aide &amp; logo</strong> : bouton « ? » intégré à son champ (dont « Écoulement »), titre d'aide nettoyé et logo réduit aux dimensions standard 158 × 32 px.</li>
       </ul>`,
-    ar: `<p><strong>هيدروبونيكالكس 1.3.1 — رسوم بيانية تفاعلية</strong></p>
+    ar: `<p><strong>هيدروبونيكالكس 1.3.2 — الوحدات الأوروبية وامتثال CSP</strong></p>
       <ul class="modal-list">
-        <li><strong>17 عرضاً بـ Chart.js عبر الحاسبات الـ 11</strong>: منحنيات ومقاييس ومخططات بأبعاد وشبكات مصابيح ومصفوفات توافق تتحدث فورياً مع كل إدخال.</li>
-        <li><strong>قراءة تفصيلية</strong>: مرّر أو المس أو تنقّل بلوحة المفاتيح لعرض القيم الدقيقة، مع عزل الأرقام في الاتجاه RTL بالعربية.</li>
-        <li><strong>تفاعلات مباشرة</strong>: انقر على معايرة قاطع لتطبيقها في الحساب العكسي، أو على طراز A70–A320 أو فحص توافق للانتقال إليه.</li>
-        <li><strong>محلي بالكامل ودون اتصال</strong>: Chart.js 4.5.1 مضمّن في <code>assets/vendor/</code> بترخيص MIT، بلا CDN أو طلبات خارجية، ومتزامن مع الوضعين الفاتح والداكن والطباعة A4 وتقليل الحركة.</li>
+        <li><strong>النظام الأوروبي افتراضياً</strong>: سم، م، م²/م³، ليتر وm³/h؛ ويحوّل التبديل US ↔ EU الأبعاد المدخلة ويحدّث كل التسميات والنتائج وفحوص التوافق وملف المشروع.</li>
+        <li><strong>صفر أنماط مضمّنة</strong>: رسوم Chart.js تلتزم تماماً بـ <code>style-src 'self'</code> ولا تكتب أي سمة <code>style</code> على عناصر <code>&lt;canvas&gt;</code>.</li>
+        <li><strong>المساعدة والشعار</strong>: زر «?» مدمج داخل حقه (بما فيه «الجريان»)، وتنظيف عنوان المساعدة، وتصغير الشعار إلى الأبعاد القياسية 158 × 32 بكسل.</li>
       </ul>`
   };
-  const WHATSNEW_KEY = 'hc-whatsnew-v1.3.1';
+  const WHATSNEW_KEY = 'hc-whatsnew-v1.3.2';
   const FAQ_I18N = {
     fr: `<p><strong>Questions fréquentes</strong></p>
       <ul class="modal-list">
@@ -539,8 +539,10 @@
     setTxt('wt-alt-label', wt.alt);
     setTxt('wt-dim-label', wt.dim);
     setTxt('wt-formula-code', wt.formula);
+    setTxt('wt-intro', wt.intro);
 
     const air = AIR_LABELS[lang][unitSys];
+    setTxt('air-intro', air.intro);
     qsa('.air-unit-lbl').forEach((el) => { el.textContent = unitSys === 'us' ? 'ft' : 'm'; });
     setTxt('air-dim-label', lang === 'ar'
       ? (unitSys === 'us' ? '\u0623\u0628\u0639\u0627\u062f \u0627\u0644\u063a\u0631\u0641\u0629 (\u0642\u062f\u0645)' : '\u0623\u0628\u0639\u0627\u062f \u0627\u0644\u063a\u0631\u0641\u0629 (\u0645\u062a\u0631)')
@@ -554,6 +556,7 @@
     setTxt('sup-vol-label', s.vol);
     setTxt('sup-peri-label', s.peri);
     setTxt('sup-walls-label', s.walls);
+    setTxt('sup-formula-desc', s.desc);
   }
 
   function setLang(l, updateUrl = true) {
@@ -566,8 +569,34 @@
     scheduleSave();
   }
 
+  function convertDimInputs(from, to) {
+    if (from === to) return;
+    const conv = (ids, factor, dec) => ids.forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      const v = Number(el.value);
+      if (!Number.isFinite(v) || v <= 0) return;
+      el.value = String(Number((v * factor).toFixed(dec)));
+    });
+    const toMetric = to === 'eu';
+    conv(['wt-l', 'wt-w', 'wt-h'], toMetric ? 2.54 : 1 / 2.54, toMetric ? 0 : 1);
+    conv(['air-l', 'air-w', 'air-h', 'sup-w', 'sup-l', 'sup-h'], toMetric ? 0.3048 : 1 / 0.3048, 2);
+    const lumUnit = $('lum-unit');
+    if (lumUnit) {
+      const cur = lumUnit.value;
+      const target = toMetric ? 'm' : 'po';
+      const toM = { po: 0.0254, pi: 0.3048, m: 1 };
+      const fromM = { po: 1 / 0.0254, pi: 1 / 0.3048, m: 1 };
+      if (cur !== target && toM[cur] && fromM[target]) {
+        const factor = toM[cur] * fromM[target];
+        conv(['lum-w', 'lum-l'], factor, toMetric ? 2 : 1);
+        lumUnit.value = target;
+      }
+    }
+  }
   function setUnits(sys) {
     if (sys !== 'us' && sys !== 'eu') return;
+    if (sys !== unitSys) convertDimInputs(unitSys, sys);
     unitSys = sys;
     qsa('.unit-btn').forEach((b) => {
       const active = b.dataset.unit === sys;
@@ -575,7 +604,7 @@
       b.setAttribute('aria-pressed', String(active));
     });
     applyUnitLabels();
-    recalcUnits();
+    recalcAll();
     syncUrlState();
     scheduleSave();
   }
@@ -602,7 +631,7 @@
     set('adv-propane', defs.PROPANE_BTU_PER_LB); set('adv-safety', defs.BREAKER_SAFETY_FACTOR);
     recalcAll(); syncUrlState(); scheduleSave();
   }
-  /* ---------- Chart.js integration (v1.3.1) ---------- */
+  /* ---------- Chart.js integration (v1.3.2) ---------- */
   const CHART_INPUT_IDS = ['hum-plants', 'co2-res', 'co2-gen', 'sup-w', 'sup-l', 'sup-h',
     'lum-trays', 'lum-w', 'lum-l', 'rev-budget', 'rev-breaker', 'rev-volt2', 'chk-ac-btu', 'el-rate'];
   function chartContext() {
@@ -792,15 +821,29 @@
   }
 
   /* ---------- Helpers ---------- */
+  const UNIT_DEFAULTS = {
+    eu: { 'wt-l': 120, 'wt-w': 60, 'wt-h': 45, 'air-l': 3, 'air-w': 3, 'air-h': 2.4,
+          'sup-w': 3, 'sup-l': 3, 'sup-h': 2.4, 'lum-w': 1.2, 'lum-l': 0.6 },
+    us: { 'wt-l': 48, 'wt-w': 24, 'wt-h': 18, 'air-l': 10, 'air-w': 10, 'air-h': 8,
+          'sup-w': 10, 'sup-l': 10, 'sup-h': 8, 'lum-w': 36, 'lum-l': 36 }
+  };
   function resetSection(id) {
     const el = $('s-' + id);
     if (!el) return;
-    el.querySelectorAll('input[type=number]:not([readonly])').forEach((i) => { i.value = i.defaultValue || ''; });
+    const defs = UNIT_DEFAULTS[unitSys] || UNIT_DEFAULTS.eu;
+    el.querySelectorAll('input[type=number]:not([readonly])').forEach((i) => {
+      i.value = defs[i.id] !== undefined ? String(defs[i.id]) : (i.defaultValue || '');
+    });
+    const lumU = $('lum-unit');
+    if (lumU && el.contains(lumU)) lumU.value = unitSys === 'eu' ? 'm' : 'po';
     qsa('input,select', el).forEach((i) => i.removeAttribute('aria-invalid'));
     const box = el.querySelector('.field-error');
     if (box) { box.textContent = ''; box.hidden = true; }
-    const map = { wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup, elec: () => calcElec(false), watts: calcBTU, check: recalcChecks, 'rev-elec': reverseElec, 'rev-circuit': reverseCirc };
+    const map = { wt: calcWT, co2: calcCO2, humif: calcHumif, air: calcAir, sup: calcSup,
+      lum: lumCalc, elec: () => calcElec(false), watts: calcBTU, check: recalcChecks,
+      'rev-elec': reverseElec, 'rev-circuit': reverseCirc };
     if (map[id]) map[id]();
+    scheduleSave();
   }
 
   /* ---------- 1. Reservoir ---------- */
@@ -1374,8 +1417,9 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'help-btn'; b.dataset.action = 'help'; b.dataset.help = id;
       b.textContent = '?'; b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-controls', 'help-popover');
       b.setAttribute('aria-label', lang === 'ar' ? 'مساعدة' : 'Aide');
-      label.parentNode.appendChild(b);
+      label.appendChild(b);
     });
   }
   function closeHelp() {
@@ -1387,14 +1431,20 @@
     const p = $('help-popover');
     if (!text || !p) return;
     const label = document.querySelector(`label[for="${id}"]`);
-    setTxt('help-title', (label ? label.textContent.replace(/\s+/g, ' ').trim() : id));
+    let title = id;
+    if (label) {
+      const clone = label.cloneNode(true);
+      qsa('.help-btn', clone).forEach((b) => b.remove());
+      title = clone.textContent.replace(/\s+/g, ' ').trim();
+    }
+    setTxt('help-title', title);
     setTxt('help-text', text);
     p.hidden = false;
     qsa('.help-btn').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.help === id)));
   }
   function showWhatsNew(markSeen = true) {
     if (markSeen && canStore) try { localStorage.setItem(WHATSNEW_KEY, '1'); } catch (_) {}
-    openModal(lang === 'ar' ? 'ما الجديد في الإصدار 1.3.1' : 'Nouveautés — version 1.3.1', WHATSNEW_I18N[lang]);
+    openModal(lang === 'ar' ? 'ما الجديد في الإصدار 1.3.2' : 'Nouveautés — version 1.3.2', WHATSNEW_I18N[lang]);
   }
 
   function loadScenarios() { if (!canStore) return {}; try { return JSON.parse(localStorage.getItem(SCENARIO_KEY) || '{}') || {}; } catch (_) { return {}; } }
