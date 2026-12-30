@@ -2,6 +2,18 @@
 
 All notable changes to Hydroponicalcs by DAELMED® are documented here.
 
+## [1.3.3] - 2026-12-30
+
+### Fixed
+- **Unités EU sur tous les champs et résultats** : en mode EU (défaut), plus aucune unité impériale figée dans les 11 onglets, FR et AR — réservoir (`L`, `m³`, `cm³`, `1,9 / 5,7 / 9,5 L` par plante), CO₂ (`kg`, `kW`, `MJ`), déshumidificateur (`L/j`, modèles A70 → A320 en L/j), ventilation (`m³/h`, `m³`), surface salle (`m²`, `m³`), luminaires (`m²`, `323 / 538 W/m²`), Watts → chaleur (`kW`, `kJ/h`), contrôles de conformité (`5,7 L/plante`, `323/538 W/m²`), Fiche Projet, aide contextuelle, FAQ et les 17 graphiques Chart.js.
+- **Bascule US ↔ EU complète** : les valeurs par défaut EU sont converties lors d'un chargement `?unit=us`, les liens de partage compacts v2 appliquent désormais tous les champs, et les convertisseurs de dimensions, propane, générateur, climatisation et densité lumineuse suivent le système actif.
+- **Libellés arabes** : les unités issues du moteur (`pi²`, `pi³`, `po³`, `gal`, `pt/j`, `BTU/h`) sont traduites à l'affichage en FR/AR et en US/EU.
+
+### Changed
+- Version synchronisée dans `#app-version`, `sw.js` (`VERSION = 1.3.3`, cache `hydroponicalcs-1.3.3-v11`), fenêtre « Nouveautés » (`WHATSNEW_I18N` / `WHATSNEW_KEY`) et `README.md`. `assets/calculators.js` reste intact (23 tests conservés) : seules les conversions et les libellés à la frontière UI ont changé.
+
+[1.3.3]: https://github.com/DAELMED/hydroponicalcs/releases/tag/v1.3.3
+
 ## [1.3.2] - 2026-12-29
 
 ### Changed

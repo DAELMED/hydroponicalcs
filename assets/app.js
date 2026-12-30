@@ -108,9 +108,9 @@
 
   const WT_LABELS = {
     fr: { us: { lbl: 'po', head: 'DIMENSIONS (POUCES)', res: 'Gallons US', alt: 'En litres', dim: 'Volume (po\u00b3)', formula: 'Volume = L \u00d7 l \u00d7 h (po\u00b3) \u00f7 231 = Gallons US \u00d7 3.785 = Litres', intro: 'Trouvez la capacit\u00e9 totale de votre r\u00e9servoir en gallons US.' },
-          eu: { lbl: 'cm', head: 'DIMENSIONS (CM)', res: 'Litres', alt: 'En gallons US', dim: 'Volume (cm\u00b3)', formula: 'Volume = L \u00d7 l \u00d7 h (cm\u00b3) \u00f7 1000 = Litres \u00f7 3.785 = Gallons US', intro: 'Trouvez la capacit\u00e9 totale de votre r\u00e9servoir en litres.' } },
+          eu: { lbl: 'cm', head: 'DIMENSIONS (CM)', res: 'Litres', alt: '\u00c9quivalent (m\u00b3)', dim: 'Volume (cm\u00b3)', formula: 'Volume = L \u00d7 l \u00d7 h (cm\u00b3) \u00f7 1000 = Litres', intro: 'Trouvez la capacit\u00e9 totale de votre r\u00e9servoir en litres.' } },
     ar: { us: { lbl: '\u0628\u0648\u0635\u0629', head: '\u0627\u0644\u0623\u0628\u0639\u0627\u062f (\u0628\u0648\u0635\u0629)', res: '\u063a\u0627\u0644\u0648\u0646 \u0623\u0645\u0631\u064a\u0643\u064a', alt: '\u0628\u0627\u0644\u0644\u062a\u0631', dim: '\u0627\u0644\u062d\u062c\u0645 (\u0628\u0648\u0635\u0629\u00b3)', formula: '\u0627\u0644\u062d\u062c\u0645 = \u0627\u0644\u0637\u0648\u0644 \u00d7 \u0627\u0644\u0639\u0631\u0636 \u00d7 \u0627\u0644\u0627\u0631\u062a\u0641\u0627\u0639 (\u0628\u0648\u0635\u0629\u00b3) \u00f7 231 = \u063a\u0627\u0644\u0648\u0646 \u00d7 3.785 = \u0644\u062a\u0631', intro: '\u0627\u062d\u0633\u0628 \u0627\u0644\u0633\u0639\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0644\u062e\u0632\u0627\u0646\u0643 \u0628\u0627\u0644\u063a\u0627\u0644\u0648\u0646 \u0627\u0644\u0623\u0645\u0631\u064a\u0643\u064a.' },
-          eu: { lbl: '\u0633\u0645', head: '\u0627\u0644\u0623\u0628\u0639\u0627\u062f (\u0633\u0645)', res: '\u0644\u062a\u0631', alt: '\u0628\u0627\u0644\u063a\u0627\u0644\u0648\u0646 \u0627\u0644\u0623\u0645\u0631\u064a\u0643\u064a', dim: '\u0627\u0644\u062d\u062c\u0645 (\u0633\u0645\u00b3)', formula: '\u0627\u0644\u062d\u062c\u0645 = \u0627\u0644\u0637\u0648\u0644 \u00d7 \u0627\u0644\u0639\u0631\u0636 \u00d7 \u0627\u0644\u0627\u0631\u062a\u0641\u0627\u0639 (\u0633\u0645\u00b3) \u00f7 1000 = \u0644\u062a\u0631 \u00f7 3.785 = \u063a\u0627\u0644\u0648\u0646', intro: '\u0627\u062d\u0633\u0628 \u0627\u0644\u0633\u0639\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0644\u062e\u0632\u0627\u0646\u0643 \u0628\u0627\u0644\u0644\u064a\u062a\u0631\u0627\u062a.' } }
+          eu: { lbl: '\u0633\u0645', head: '\u0627\u0644\u0623\u0628\u0639\u0627\u062f (\u0633\u0645)', res: '\u0644\u062a\u0631', alt: '\u0645\u0643\u0627\u0641\u0626 (\u0645\u00b3)', dim: '\u0627\u0644\u062d\u062c\u0645 (\u0633\u0645\u00b3)', formula: '\u0627\u0644\u062d\u062c\u0645 = \u0627\u0644\u0637\u0648\u0644 \u00d7 \u0627\u0644\u0639\u0631\u0636 \u00d7 \u0627\u0644\u0627\u0631\u062a\u0641\u0627\u0639 (\u0633\u0645\u00b3) \u00f7 1000 = \u0644\u062a\u0631', intro: '\u0627\u062d\u0633\u0628 \u0627\u0644\u0633\u0639\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u0644\u062e\u0632\u0627\u0646\u0643 \u0628\u0627\u0644\u0644\u064a\u062a\u0631\u0627\u062a.' } }
   };
 
   const AIR_LABELS = {
@@ -129,13 +129,159 @@
       eu: { len: '\u0645', area: '\u0627\u0644\u0645\u0633\u0627\u062d\u0629 (\u0645\u00b2)', vol: '\u062d\u062c\u0645 \u0627\u0644\u063a\u0631\u0641\u0629 (\u0645\u00b3)', peri: '\u0645\u062d\u064a\u0637 \u0627\u0644\u0642\u0627\u0639\u062f\u0629 (\u0645)', walls: '\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u062c\u062f\u0631\u0627\u0646 + \u0627\u0644\u0623\u0631\u0636 (\u0645\u00b2)', desc: '\u0627\u0633\u062a\u062e\u062f\u0645 \u0646\u0641\u0633 \u0627\u0644\u0648\u062d\u062f\u0629 (\u0627\u0644\u0645\u062a\u0631) \u0644\u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u0628\u0639\u0627\u062f. \u062a\u0643\u0648\u0646 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0628\u0627\u0644\u0645\u062a\u0631\u00b2 \u0648\u0627\u0644\u0645\u062a\u0631\u00b3.' }
     }
   };
+  /* Unit-conversion constants (UI boundary only — core formulas stay inch/lb-based) */
+  const KG_PER_LB = 0.45359237;
+  const LB_PER_KG = 1 / KG_PER_LB;
+  const BTU_PER_KW = 3412.141633;
+  const MJ_PER_KBTU = 1.05505585;
+  const SQM_PER_SQFT = 0.09290304;
+  const SQFT_PER_SQM = 1 / SQM_PER_SQFT;
+  const pintToL = () => 1 / (CFG.PINTS_PER_LITRE || 1.75975);
+  const acBtuValue = () => num('chk-ac-btu') * (unitSys === 'eu' ? BTU_PER_KW : 1);
+
+  /* Unit-aware display strings for every label that embeds a measurement unit */
+  const UNIT_TEXT = {
+    fr: {
+      us: {
+        wtAltUnit: 'L',
+        wtPs: 'Plantes (petites, ½ gal)', wtPm: 'Plantes (moyennes, 1.5 gal)', wtPl: 'Plantes (grandes, 2.5 gal)',
+        wtRule: 'Règle hydroponique : petites plantes ½ gal, moyennes 1½ gal, grandes 2½ gal par plante.',
+        co2Tank: 'lbs', co2Gen: 'BTU', co2Energy: 'Propane utilisé (lbs/BTU)', co2EnergyUnit: 'kBTU',
+        co2Intens: 'Intensité (BTU/h)', co2IntensUnit: 'BTU/h',
+        co2Formula: 'Temps (h) = (Réservoir_lbs × 21 548) ÷ BTU_générateur',
+        co2Desc: '1 lb de propane ≈ 21 548 BTU. Évitez de manquer de propane : calculez toujours avant de remplir votre salle.',
+        humifRes: 'pintes/jour à retirer', humifShort: 'pt/j', humifChart: 'Modèles A70 → A320 vs charge (pintes/jour)',
+        airTab: 'Ventilation CFM', airHead: "Changements d'Air CFM", airDesc: 'Ventilation',
+        airFormula: 'CFM_min = Volume (pi³) ÷ 5 min  |  +25% gaine  |  +50% filtre + coudes',
+        lumArea: 'pi²', lumDensityMin: '30W/pi²', lumDensityOpt: '50W/pi²',
+        lumFormula: 'Minimum = Superficie × 30W/pi²  |  Optimal = Superficie × 50W/pi²',
+        lumDesc: 'Ampoule horizontale. 30W/pi² = croissance minimum, 50W/pi² = rendement optimal en floraison.',
+        advWUnit: 'W/pi²', acUnit: 'BTU/h',
+        chkReservoirRef: '1,5 gal/plante', chkLightingRef: '30/50 W/pi²',
+        sheetLightingMin: 'Mini (30 W/pi²)', sheetLightingOpt: 'Optimal (50 W/pi²)',
+        sheetArea: 'Surface (pi²)', sheetHumif: 'pt/j', sheetHeat: 'BTU/h',
+        helpCo2: 'Poids de propane disponible (lbs). 1 lb = 21 548 BTU ; la durée dépend de la puissance du générateur.',
+        helpLum: 'Surface de culture par table. La règle 30 / 50 W par pi² s’applique toujours en pieds carrés, même si vous saisissez en pouces ou en mètres.',
+        faqDensity: '<li><strong>Pourquoi la règle 30 / 50 W/pi² en pieds carrés ?</strong> La densité lumineuse de référence est définie par pied carré ; même en saisissant en mètres, la surface est convertie en pi² avant calcul.</li>',
+        wattsTitle: 'Convertisseur Watts → BTU/h',
+        wattsIntro: 'Convertissez la puissance de vos ampoules de culture en BTU/heure pour dimensionner votre climatisation.',
+        wattsFormula: 'BTU/h = Watts × 3.41214  |  Tonne réfrig. = BTU/h ÷ 12 000',
+        wattsDesc: '1 Watt = 3.41214 BTU/h. Dimensionnez toujours votre A/C à 125 % des BTU générés par vos lampes pour tenir compte de la chaleur de l’air et des équipements.',
+        wattsKwhLbl: 'En kWh (par heure)', wattsTonsLbl: 'Tonnes de réfrigération requises',
+        wattsHeroDesc: 'Convertissez la puissance de vos lampes en BTU/h pour dimensionner correctement votre système de climatisation.'
+      },
+      eu: {
+        wtAltUnit: 'm³',
+        wtPs: 'Plantes (petites, 1,9 L)', wtPm: 'Plantes (moyennes, 5,7 L)', wtPl: 'Plantes (grandes, 9,5 L)',
+        wtRule: 'Règle hydroponique : petites plantes 1,9 L, moyennes 5,7 L, grandes 9,5 L par plante.',
+        co2Tank: 'kg', co2Gen: 'kW', co2Energy: 'Énergie propane (MJ)', co2EnergyUnit: 'MJ',
+        co2Intens: 'Puissance (kW)', co2IntensUnit: 'kW',
+        co2Formula: 'Temps (h) = (Réservoir_kg × 50,1 MJ/kg) ÷ (Générateur_kW × 3,6 MJ/h)',
+        co2Desc: '1 kg de propane ≈ 50,1 MJ ; la durée dépend de la puissance du générateur en kW. Calculez toujours avant de remplir votre salle.',
+        humifRes: 'L/jour à retirer', humifShort: 'L/j', humifChart: 'Modèles A70 → A320 vs charge (L/jour)',
+        airTab: 'Ventilation (m³/h)', airHead: "Renouvellement d'Air (m³/h)", airDesc: 'Ventilation',
+        airFormula: 'Débit_min (m³/h) = Volume (m³) ÷ 5 min × 60  |  +25% gaine  |  +50% filtre + coudes',
+        lumArea: 'm²', lumDensityMin: '323 W/m²', lumDensityOpt: '538 W/m²',
+        lumFormula: 'Minimum = Superficie × 323 W/m²  |  Optimal = Superficie × 538 W/m²',
+        lumDesc: 'Ampoule horizontale. 323 W/m² = croissance minimum, 538 W/m² = rendement optimal en floraison.',
+        advWUnit: 'W/m²', acUnit: 'kW',
+        chkReservoirRef: '5,7 L/plante', chkLightingRef: '323/538 W/m²',
+        sheetLightingMin: 'Mini (323 W/m²)', sheetLightingOpt: 'Optimal (538 W/m²)',
+        sheetArea: 'Surface (m²)', sheetHumif: 'L/j', sheetHeat: 'kW',
+        helpCo2: 'Masse de propane disponible (kg). 1 kg ≈ 50,1 MJ ; la durée dépend de la puissance du générateur en kW.',
+        helpLum: 'Surface de culture par table. La règle 323 / 538 W par m² s’applique en mètres carrés (équivalent 30 / 50 W/pi²), quelle que soit l’unité de saisie.',
+        faqDensity: '<li><strong>Pourquoi la règle 323 / 538 W/m² ?</strong> La densité de référence (30 / 50 W/pi²) est convertie en mètres carrés pour l’affichage européen ; le dimensionnement des lampes reste inchangé.</li>',
+        wattsTitle: 'Convertisseur Watts → kW (chaleur)',
+        wattsIntro: 'Convertissez la puissance de vos ampoules de culture en kW et kJ/h pour dimensionner votre climatisation.',
+        wattsFormula: 'kW = Watts ÷ 1000  |  kJ/h = Watts × 3,6  |  A/C = kW × 1,25',
+        wattsDesc: '1 W = 0,001 kW = 3,6 kJ/h. Dimensionnez toujours votre A/C à 125 % de la charge thermique des lampes pour tenir compte de la chaleur de l’air et des équipements.',
+        wattsKwhLbl: 'Équivalent (kJ/h)', wattsTonsLbl: 'A/C recommandé (125 %)',
+        wattsHeroDesc: 'Convertissez la puissance de vos lampes en kW et kJ/h pour dimensionner correctement votre système de climatisation.'
+      }
+    },
+    ar: {
+      us: {
+        wtAltUnit: 'لتر',
+        wtPs: 'نباتات صغيرة (½ غالون)', wtPm: 'نباتات متوسطة (1.5 غالون)', wtPl: 'نباتات كبيرة (2.5 غالون)',
+        wtRule: 'قاعدة الزراعة المائية: نباتات صغيرة ½ غالون، متوسطة 1½، كبيرة 2½ غالون لكل نبتة.',
+        co2Tank: 'رطل', co2Gen: 'BTU', co2Energy: 'بروبان مستهلك (رطل/BTU)', co2EnergyUnit: 'كBTU',
+        co2Intens: 'كثافة الاستخدام (BTU/ساعة)', co2IntensUnit: 'BTU/ساعة',
+        co2Formula: 'الوقت (ساعة) = (الخزان_رطل × 21,548) ÷ مولّد_BTU',
+        co2Desc: '1 رطل بروبان ≈ 21,548 وحدة حرارية. احسب دائماً قبل بدء الدورة لتجنب نقص البروبان.',
+        humifRes: 'باينت/يوم للإزالة', humifShort: 'باينت/يوم', humifChart: 'طرازات A70 → A320 مقابل الحمل (باينت/يوم)',
+        airTab: 'تغيير الهواء CFM', airHead: 'تغيير الهواء CFM', airDesc: 'تهوية CFM',
+        airFormula: 'CFM = الحجم (قدم³) ÷ 5 دقائق  |  +25% قنوات  |  +50% فلتر + منعطفات',
+        lumArea: 'قدم²', lumDensityMin: '30 واط/قدم²', lumDensityOpt: '50 واط/قدم²',
+        lumFormula: 'الحد الأدنى = المساحة × 30 واط/قدم²  |  الأمثل = المساحة × 50 واط/قدم²',
+        lumDesc: 'المصباح في وضع أفقي. 30 واط/قدم² للحد الأدنى، 50 واط/قدم² لأمثل إنتاج في مرحلة الإزهار.',
+        advWUnit: 'واط/قدم²', acUnit: 'BTU/ساعة',
+        chkReservoirRef: '1,5 غالون/نبتة', chkLightingRef: '30/50 واط/قدم²',
+        sheetLightingMin: 'الحد الأدنى (30 واط/قدم²)', sheetLightingOpt: 'الأمثل (50 واط/قدم²)',
+        sheetArea: 'المساحة (قدم²)', sheetHumif: 'باينت/يوم', sheetHeat: 'BTU/ساعة',
+        helpCo2: 'وزن البروبان المتاح بالرطل. 1 رطل = 21,548 BTU؛ وتعتمد مدة التشغيل على قدرة مولّد CO₂.',
+        helpLum: 'مساحة الزراعة لكل طاولة. تُطبّق قاعدة 30 / 50 واط لكل قدم² دائماً بالأقدام المربعة حتى لو أدخلت القيم بالأمتار أو البوصات.',
+        faqDensity: '<li><strong>لماذا قاعدة 30 / 50 واط/قدم²؟</strong> كثافة الإضاءة المرجعية معرّفة لكل قدم مربع؛ حتى عند الإدخال بالأمتار تُحوّل المساحة إلى قدم² قبل الحساب.</li>',
+        wattsTitle: 'محول واط → وحدة حرارية/ساعة',
+        wattsIntro: 'حوّل قدرة مصابيح الزراعة من واط إلى BTU/ساعة لتحديد سعة تكييف الهواء المطلوبة.',
+        wattsFormula: 'BTU/ساعة = واط × 3.41214  |  طن تبريد = BTU/ساعة ÷ 12 000',
+        wattsDesc: '1 واط = 3.41214 وحدة حرارية/ساعة. قم دائماً بتصميم نظام التكييف بسعة 125% من الحرارة الناتجة لمراعاة حرارة الهواء والمعدات.',
+        wattsKwhLbl: 'كيلوواط·ساعة (في الساعة)', wattsTonsLbl: 'أطنان التبريد المطلوبة',
+        wattsHeroDesc: 'حوّل قدرة مصابيحك من واط إلى BTU/ساعة لتحديد سعة نظام التكييف بدقة.'
+      },
+      eu: {
+        wtAltUnit: 'م³',
+        wtPs: 'نباتات صغيرة (1,9 لتر)', wtPm: 'نباتات متوسطة (5,7 لتر)', wtPl: 'نباتات كبيرة (9,5 لتر)',
+        wtRule: 'قاعدة الزراعة المائية: نباتات صغيرة 1,9 لتر، متوسطة 5,7 لتر، كبيرة 9,5 لتر لكل نبتة.',
+        co2Tank: 'كغ', co2Gen: 'كيلوواط', co2Energy: 'طاقة البروبان (ميغاجول)', co2EnergyUnit: 'ميغاجول',
+        co2Intens: 'القدرة (كيلوواط)', co2IntensUnit: 'كيلوواط',
+        co2Formula: 'الوقت (ساعة) = (الخزان_كغ × 50.1 ميغاجول/كغ) ÷ (المولّد_كيلوواط × 3.6 ميغاجول/ساعة)',
+        co2Desc: '1 كغ بروبان ≈ 50.1 ميغاجول؛ وتعتمد مدة التشغيل على قدرة المولّد بالكيلوواط. احسب دائماً قبل بدء الدورة.',
+        humifRes: 'لتر/يوم للإزالة', humifShort: 'لتر/يوم', humifChart: 'طرازات A70 → A320 مقابل الحمل (لتر/يوم)',
+        airTab: 'تهوية (م³/ساعة)', airHead: 'تجديد الهواء (م³/ساعة)', airDesc: 'تهوية',
+        airFormula: 'التدفق (م³/ساعة) = الحجم (م³) ÷ 5 دقائق × 60  |  +25% قنوات  |  +50% فلتر + منعطفات',
+        lumArea: 'م²', lumDensityMin: '323 واط/م²', lumDensityOpt: '538 واط/م²',
+        lumFormula: 'الحد الأدنى = المساحة × 323 واط/م²  |  الأمثل = المساحة × 538 واط/م²',
+        lumDesc: 'المصباح في وضع أفقي. 323 واط/م² للحد الأدنى، 538 واط/م² لأمثل إنتاج في مرحلة الإزهار.',
+        advWUnit: 'واط/م²', acUnit: 'كيلوواط',
+        chkReservoirRef: '5,7 لتر/نبتة', chkLightingRef: '323/538 واط/م²',
+        sheetLightingMin: 'الحد الأدنى (323 واط/م²)', sheetLightingOpt: 'الأمثل (538 واط/م²)',
+        sheetArea: 'المساحة (م²)', sheetHumif: 'لتر/يوم', sheetHeat: 'كيلوواط',
+        helpCo2: 'كتلة البروبان المتاحة بالكيلوغرام. 1 كغ ≈ 50.1 ميغاجول؛ وتعتمد مدة التشغيل على قدرة المولّد بالكيلوواط.',
+        helpLum: 'مساحة الزراعة لكل طاولة. تُطبّق قاعدة 323 / 538 واط لكل م² (المكافئة 30 / 50 واط/قدم²)، بغض النظر عن وحدة الإدخال.',
+        faqDensity: '<li><strong>لماذا قاعدة 323 / 538 واط/م²؟</strong> الكثافة المرجعية (30 / 50 واط/قدم²) محوّلة إلى أمتار مربعة للعرض الأوروبي؛ ويبقى حساب عدد المصابيح كما هو.</li>',
+        wattsTitle: 'محول واط → كيلوواط (حرارة)',
+        wattsIntro: 'حوّل قدرة مصابيح الزراعة من واط إلى كيلوواط وكيلوجول/ساعة لتحديد سعة تكييف الهواء المطلوبة.',
+        wattsFormula: 'كيلوواط = واط ÷ 1000  |  كيلوجول/ساعة = واط × 3.6  |  التكييف = كيلوواط × 1.25',
+        wattsDesc: '1 واط = 0.001 كيلوواط = 3.6 كيلوجول/ساعة. صمّم التكييف دائماً بسعة 125% من الحمل الحراري للمصابيح لمراعاة حرارة الهواء والمعدات.',
+        wattsKwhLbl: 'ما يعادل (كيلوجول/ساعة)', wattsTonsLbl: 'التكييف الموصى به (125%)',
+        wattsHeroDesc: 'حوّل قدرة مصابيحك من واط إلى كيلوواط وكيلوجول/ساعة لتحديد سعة نظام التكييف بدقة.'
+      }
+    }
+  };
+  const ut = () => (UNIT_TEXT[lang] || UNIT_TEXT.fr)[unitSys];
+  WT_LABELS.fr.eu.formula = 'Volume = L × l × h (cm³) ÷ 1000 = Litres';
+  WT_LABELS.ar.eu.formula = 'الحجم = الطول × العرض × الارتفاع (سم³) ÷ 1000 = لتر';
+
+  /* Surface unit for the luminaire total follows the selected table-dimension unit */
+  function lumAreaInfo() {
+    const u = $('lum-unit') ? $('lum-unit').value : (unitSys === 'eu' ? 'm' : 'po');
+    if (u === 'm') return { label: 'm²', key: 'm2', factor: SQM_PER_SQFT, dec: 2 };
+    if (u === 'pi') return { label: lang === 'ar' ? '\u0642\u062f\u0645\u00b2' : 'pi\u00b2', key: 'ft2', factor: 1, dec: 1 };
+    return { label: lang === 'ar' ? '\u0628\u0648\u0635\u0629\u00b2' : 'po\u00b2', key: 'in2', factor: 144, dec: 1 };
+  }
+  function setLumAreaLabels() {
+    const info = lumAreaInfo();
+    qsa('.lum-ubft,.lum-ubft2').forEach((el) => { el.textContent = info.label; });
+    return info;
+  }
+
   const CIRCUIT_I18N = {
     fr: { device: 'Appareil', qty: 'Quantit\u00e9', watts: 'Watts max', remove: 'Supprimer cet appareil' },
     ar: { device: '\u062c\u0647\u0627\u0632', qty: '\u0627\u0644\u0643\u0645\u064a\u0629', watts: '\u0648\u0627\u0637 \u0623\u0642\u0635\u0649', remove: '\u062d\u0630\u0641 \u0647\u0630\u0627 \u0627\u0644\u062c\u0647\u0627\u0632' }
   };
   const BTU_I18N = {
-    fr: { unit: 'BTU/h', kwh: 'kWh/h', tons: 'tonnes r\u00e9frig.', ac: 'BTU/h ({t} T)', euUnit: 'kW (chaleur)', kjh: 'kJ/h', euAc: 'kW (A/C)', euAlt: 'BTU/h \u2261 {kw} kW' },
-    ar: { unit: 'BTU/\u0633\u0627\u0639\u0629', kwh: 'kWh/\u0633\u0627\u0639\u0629', tons: '\u0637\u0646 \u062a\u0628\u0631\u064a\u062f', ac: 'BTU/\u0633\u0627\u0639\u0629 ({t} \u0637\u0646)', euUnit: 'kW (\u062d\u0631\u0627\u0631\u0629)', kjh: 'kJ/\u0633\u0627\u0639\u0629', euAc: 'kW (\u062a\u0643\u064a\u064a\u0641)', euAlt: 'BTU/\u0633\u0627\u0639\u0629 \u2261 {kw} kW' }
+    fr: { unit: 'BTU/h', kwh: 'kWh/h', tons: 'tonnes r\u00e9frig.', ac: 'BTU/h ({t} T)', euUnit: 'kW (chaleur)', kjh: 'kJ/h', euAc: 'kW (A/C)', euAlt: '{kw} kW \u00d7 1,25 = {ac} kW' },
+    ar: { unit: 'BTU/\u0633\u0627\u0639\u0629', kwh: 'kWh/\u0633\u0627\u0639\u0629', tons: '\u0637\u0646 \u062a\u0628\u0631\u064a\u062f', ac: 'BTU/\u0633\u0627\u0639\u0629 ({t} \u0637\u0646)', euUnit: 'kW (\u062d\u0631\u0627\u0631\u0629)', kjh: 'kJ/\u0633\u0627\u0639\u0629', euAc: 'kW (\u062a\u0643\u064a\u064a\u0641)', euAlt: '{kw} \u0643\u064a\u0644\u0648\u0648\u0627\u0637 \u00d7 1.25 = {ac} \u0643\u064a\u0644\u0648\u0648\u0627\u0637' }
   };
   const COPY_I18N = {
     fr: { label: 'Copier le r\u00e9sultat', done: 'Copi\u00e9 !', fail: 'Copie impossible' },
@@ -300,20 +446,20 @@
     }
   };
   const WHATSNEW_I18N = {
-    fr: `<p><strong>Hydroponicalcs 1.3.2 — unités EU &amp; conformité CSP</strong></p>
+    fr: `<p><strong>Hydroponicalcs 1.3.3 — unités EU complètes</strong></p>
       <ul class="modal-list">
-        <li><strong>Système européen par défaut</strong> : cm, m, m²/m³, litres et m³/h ; le passage US ↔ EU convertit désormais les dimensions saisies et met à jour tous les libellés, résultats, contrôles et la Fiche Projet.</li>
-        <li><strong>Zéro style en ligne</strong> : les graphiques Chart.js respectent strictement <code>style-src 'self'</code> et n'écrivent plus d'attribut <code>style</code> sur les <code>&lt;canvas&gt;</code>.</li>
-        <li><strong>Aide &amp; logo</strong> : bouton « ? » intégré à son champ (dont « Écoulement »), titre d'aide nettoyé et logo réduit aux dimensions standard 158 × 32 px.</li>
+        <li><strong>Aucune unité US figée en mode EU</strong> : réservoir (L, m³, cm³), CO₂ (kg, kW, MJ), déshumidificateur (L/j), ventilation (m³/h), éclairage (m², W/m²), conformité, graphiques, aide et Fiche Projet basculent tous ensemble.</li>
+        <li><strong>Conversion cohérente US ↔ EU</strong> : dimensions, propane, générateur, climatisation et densités lumineuses sont convertis à chaque changement de système, sans toucher aux formules de calcul.</li>
+        <li><strong>CSP &amp; graphiques</strong> : 17 vues Chart.js locales, zéro style en ligne sur les <code>&lt;canvas&gt;</code>, aucune requête externe.</li>
       </ul>`,
-    ar: `<p><strong>هيدروبونيكالكس 1.3.2 — الوحدات الأوروبية وامتثال CSP</strong></p>
+    ar: `<p><strong>هيدروبونيكالكس 1.3.3 — الوحدات الأوروبية الكاملة</strong></p>
       <ul class="modal-list">
-        <li><strong>النظام الأوروبي افتراضياً</strong>: سم، م، م²/م³، ليتر وm³/h؛ ويحوّل التبديل US ↔ EU الأبعاد المدخلة ويحدّث كل التسميات والنتائج وفحوص التوافق وملف المشروع.</li>
-        <li><strong>صفر أنماط مضمّنة</strong>: رسوم Chart.js تلتزم تماماً بـ <code>style-src 'self'</code> ولا تكتب أي سمة <code>style</code> على عناصر <code>&lt;canvas&gt;</code>.</li>
-        <li><strong>المساعدة والشعار</strong>: زر «?» مدمج داخل حقه (بما فيه «الجريان»)، وتنظيف عنوان المساعدة، وتصغير الشعار إلى الأبعاد القياسية 158 × 32 بكسل.</li>
+        <li><strong>لا وحدات أمريكية ثابتة في الوضع الأوروبي</strong>: الخزان (لتر، م³، سم³)، CO₂ (كغ، كيلوواط، ميغاجول)، مزيل الرطوبة (لتر/يوم)، التهوية (م³/ساعة)، الإضاءة (م²، واط/م²)، فحوص التوافق والرسوم والمساعدة وملف المشروع تتبّع جميعها النظام النشط.</li>
+        <li><strong>تحويل متناسق US ↔ EU</strong>: تُحوّل الأبعاد والبروبان وقدرة المولّد والتكييف وكثافة الإضاءة عند كل تبديل، من دون تعديل معادلات الحساب.</li>
+        <li><strong>امتثال CSP والرسوم</strong>: 17 عرضاً بـ Chart.js محلياً، بلا أي نمط مضمّن على <code>&lt;canvas&gt;</code> أو طلب خارجي.</li>
       </ul>`
   };
-  const WHATSNEW_KEY = 'hc-whatsnew-v1.3.2';
+  const WHATSNEW_KEY = 'hc-whatsnew-v1.3.3';
   const FAQ_I18N = {
     fr: `<p><strong>Questions fréquentes</strong></p>
       <ul class="modal-list">
@@ -379,9 +525,24 @@
     ids.forEach((id) => { const el = $(id); if (el) el.removeAttribute('aria-invalid'); });
   }
 
+  const AR_UNITS = {
+    'pi²': '\u0642\u062f\u0645\u00b2', 'pi³': '\u0642\u062f\u0645\u00b3',
+    'po²': '\u0628\u0648\u0635\u0629\u00b2', 'po³': '\u0628\u0648\u0635\u0629\u00b3',
+    'cm³': '\u0633\u0645\u00b3', 'm²': '\u0645\u00b2', 'm³': '\u0645\u00b3',
+    'ft': '\u0642\u062f\u0645', 'L': '\u0644\u062a\u0631', 'gal': '\u063a\u0627\u0644\u0648\u0646',
+    'pt/j': '\u0628\u0627\u064a\u0646\u062a/\u064a\u0648\u0645',
+    'BTU/h': 'BTU/\u0633\u0627\u0639\u0629', 'kBTU/h': 'kBTU/\u0633\u0627\u0639\u0629'
+  };
+  const arUnit = (s) => (lang === 'ar' && AR_UNITS[s]) ? AR_UNITS[s] : s;
+
   function safe(key, ids, fn, render) {
     try {
       const result = fn();
+      if (lang === 'ar') {
+        ['volLabel', 'cfmLabel', 'aUnit', 'vUnit', 'volUnit', 'secLabel'].forEach((k) => {
+          if (typeof result[k] === 'string') result[k] = arUnit(result[k]);
+        });
+      }
       render(result);
       LAST[key] = result;
       clearError(key, ids);
@@ -500,7 +661,8 @@
     if (htitle) htitle.innerHTML = HERO_TITLES[lang];
     setTxt('hbadge', HERO_BADGES[lang]);
     const d = TAB_DESC[currentTab];
-    if (d) setTxt('hsub', d[lang] || d.fr);
+    if (currentTab === 'air') setTxt('hsub', AIR_LABELS[lang][unitSys].intro);
+    else if (d) setTxt('hsub', d[lang] || d.fr);
     qsa('.lang-btn').forEach((b) => {
       const active = b.dataset.lang === lang;
       b.classList.toggle('active', active);
@@ -532,6 +694,7 @@
   }
 
   function applyUnitLabels() {
+    const u = ut();
     const wt = WT_LABELS[lang][unitSys];
     qsa('.wt-unit-lbl').forEach((el) => { el.textContent = wt.lbl; });
     setTxt('wt-dim-head', wt.head);
@@ -539,7 +702,29 @@
     setTxt('wt-alt-label', wt.alt);
     setTxt('wt-dim-label', wt.dim);
     setTxt('wt-formula-code', wt.formula);
+    setTxt('wt-formula-desc', u.wtRule);
     setTxt('wt-intro', wt.intro);
+    setTxt('wt-ps-label', u.wtPs);
+    setTxt('wt-pm-label', u.wtPm);
+    setTxt('wt-pl-label', u.wtPl);
+
+    qsa('.co2-res-unit').forEach((el) => { el.textContent = u.co2Tank; });
+    qsa('.co2-gen-unit').forEach((el) => { el.textContent = u.co2Gen; });
+    setTxt('co2-kbtu-label', u.co2Energy);
+    setTxt('co2-intens-label', u.co2Intens);
+    setTxt('co2-formula-code', u.co2Formula);
+    setTxt('co2-formula-desc', u.co2Desc);
+    const co2Res = $('co2-res'), co2Gen = $('co2-gen');
+    if (co2Res) co2Res.placeholder = unitSys === 'eu' ? '2.27' : '5';
+    if (co2Gen) co2Gen.placeholder = unitSys === 'eu' ? '2.93' : '10000';
+
+    setTxt('hum-res-unit', u.humifRes);
+    setTxt('hum-chart-title', u.humifChart);
+    const numLbl = (n) => lang === 'fr' ? fmt(n, 1).replace('.', ',') : fmt(n, 1);
+    const models = (CFG.DEHUMIDIFIER_MODELS || []).map((m) => `${m.id}=${numLbl(unitSys === 'eu' ? m.capacity * pintToL() : m.capacity)}`).join(', ');
+    setTxt('hum-formula-desc', lang === 'ar'
+      ? `الطرازات: ${models} ${u.humifShort}. اختر حسب الحمل المحسوب.`
+      : `Modèles : ${models} ${u.humifShort}. Choisissez selon votre charge calculée.`);
 
     const air = AIR_LABELS[lang][unitSys];
     setTxt('air-intro', air.intro);
@@ -549,6 +734,10 @@
       : (unitSys === 'us' ? 'DIMENSIONS SALLE (pieds)' : 'DIMENSIONS SALLE (m\u00e8tres)'));
     setTxt('air-vol-label', air.vol);
     setTxt('air-res-code', air.code);
+    setTxt('air-tab-title', u.airTab);
+    setTxt('air-head-title', u.airHead);
+    setTxt('air-formula-code', u.airFormula);
+    if (currentTab === 'air') setTxt('hsub', air.intro);
 
     const s = SUP_LABELS[lang][unitSys];
     qsa('.sup-unit-lbl').forEach((el) => { el.textContent = s.len; });
@@ -557,6 +746,24 @@
     setTxt('sup-peri-label', s.peri);
     setTxt('sup-walls-label', s.walls);
     setTxt('sup-formula-desc', s.desc);
+
+    setLumAreaLabels();
+    setTxt('lum-formula-code', u.lumFormula);
+    setTxt('lum-formula-desc', u.lumDesc);
+    qsa('.adv-wmin-unit,.adv-wopt-unit').forEach((el) => { el.textContent = u.advWUnit; });
+    qsa('.ac-btu-unit').forEach((el) => { el.textContent = u.acUnit; });
+    const wMin = $('adv-wmin'), wOpt = $('adv-wopt'), ac = $('chk-ac-btu');
+    if (wMin) { wMin.min = unitSys === 'eu' ? '54' : '5'; wMin.max = unitSys === 'eu' ? '2152' : '200'; }
+    if (wOpt) { wOpt.min = unitSys === 'eu' ? '54' : '5'; wOpt.max = unitSys === 'eu' ? '3229' : '300'; }
+    if (ac) ac.step = unitSys === 'eu' ? '0.01' : '1';
+
+    qsa('.watts-title').forEach((el) => { el.textContent = u.wattsTitle; });
+    qsa('.watts-intro').forEach((el) => { el.textContent = u.wattsIntro; });
+    qsa('.watts-formula-code').forEach((el) => { el.textContent = u.wattsFormula; });
+    qsa('.watts-formula-desc').forEach((el) => { el.textContent = u.wattsDesc; });
+    qsa('.watts-kwh-lbl').forEach((el) => { el.textContent = u.wattsKwhLbl; });
+    qsa('.watts-tons-lbl').forEach((el) => { el.textContent = u.wattsTonsLbl; });
+    if (currentTab === 'watts') setTxt('hsub', u.wattsHeroDesc);
   }
 
   function setLang(l, updateUrl = true) {
@@ -593,6 +800,10 @@
         lumUnit.value = target;
       }
     }
+    // Propane tank, generator power, A/C capacity and lighting densities follow the system
+    conv(['co2-res'], toMetric ? KG_PER_LB : LB_PER_KG, 2);
+    conv(['co2-gen', 'chk-ac-btu'], toMetric ? 1 / BTU_PER_KW : BTU_PER_KW, 2);
+    conv(['adv-wmin', 'adv-wopt'], toMetric ? SQFT_PER_SQM : 1 / SQFT_PER_SQM, 0);
   }
   function setUnits(sys) {
     if (sys !== 'us' && sys !== 'eu') return;
@@ -614,9 +825,10 @@
   }
 
   function applyAdvanced() {
+    const wFactor = unitSys === 'eu' ? 1 / SQFT_PER_SQM : 1;
     CFG = HC.withConstants({
-      WATTS_MIN_PER_SQFT: num('adv-wmin'),
-      WATTS_OPT_PER_SQFT: num('adv-wopt'),
+      WATTS_MIN_PER_SQFT: num('adv-wmin') * wFactor,
+      WATTS_OPT_PER_SQFT: num('adv-wopt') * wFactor,
       AIR_CHANGE_MIN: num('adv-air'),
       PINTS_PER_LITRE: num('adv-pint'),
       PROPANE_BTU_PER_LB: num('adv-propane'),
@@ -625,13 +837,15 @@
   }
   function resetAdvanced() {
     const defs = HC.CONSTANTS;
+    const wFactor = unitSys === 'eu' ? SQFT_PER_SQM : 1;
     const set = (id, v) => { const el = $(id); if (el) el.value = String(v); };
-    set('adv-wmin', defs.WATTS_MIN_PER_SQFT); set('adv-wopt', defs.WATTS_OPT_PER_SQFT);
+    set('adv-wmin', Math.round(defs.WATTS_MIN_PER_SQFT * wFactor));
+    set('adv-wopt', Math.round(defs.WATTS_OPT_PER_SQFT * wFactor));
     set('adv-air', defs.AIR_CHANGE_MIN); set('adv-pint', defs.PINTS_PER_LITRE);
     set('adv-propane', defs.PROPANE_BTU_PER_LB); set('adv-safety', defs.BREAKER_SAFETY_FACTOR);
     recalcAll(); syncUrlState(); scheduleSave();
   }
-  /* ---------- Chart.js integration (v1.3.2) ---------- */
+  /* ---------- Chart.js integration (v1.3.3) ---------- */
   const CHART_INPUT_IDS = ['hum-plants', 'co2-res', 'co2-gen', 'sup-w', 'sup-l', 'sup-h',
     'lum-trays', 'lum-w', 'lum-l', 'rev-budget', 'rev-breaker', 'rev-volt2', 'chk-ac-btu', 'el-rate'];
   function chartContext() {
@@ -785,7 +999,7 @@
       setGauge('elec', { visible: true, pct, label: d.gaugeElec, value: fmt(el.costMonth, 2) + ' MAD',
         status: pct <= 100 ? 'pass' : pct <= 120 ? 'warn' : 'fail' });
     } else setGauge('elec', { visible: false });
-    const acBtu = num('chk-ac-btu');
+    const acBtu = acBtuValue();
     if (btu && acBtu > 0) {
       const pct = btu.btuAC > 0 ? (acBtu / btu.btuAC) * 100 : 0;
       setGauge('btu', { visible: true, pct, label: d.gaugeCool, value: fmt(pct, 0) + '%',
@@ -822,9 +1036,11 @@
 
   /* ---------- Helpers ---------- */
   const UNIT_DEFAULTS = {
-    eu: { 'wt-l': 120, 'wt-w': 60, 'wt-h': 45, 'air-l': 3, 'air-w': 3, 'air-h': 2.4,
+    eu: { 'wt-l': 120, 'wt-w': 60, 'wt-h': 45, 'co2-res': 2.27, 'co2-gen': 2.93,
+          'air-l': 3, 'air-w': 3, 'air-h': 2.4,
           'sup-w': 3, 'sup-l': 3, 'sup-h': 2.4, 'lum-w': 1.2, 'lum-l': 0.6 },
-    us: { 'wt-l': 48, 'wt-w': 24, 'wt-h': 18, 'air-l': 10, 'air-w': 10, 'air-h': 8,
+    us: { 'wt-l': 48, 'wt-w': 24, 'wt-h': 18, 'co2-res': 5, 'co2-gen': 10000,
+          'air-l': 10, 'air-w': 10, 'air-h': 8,
           'sup-w': 10, 'sup-l': 10, 'sup-h': 8, 'lum-w': 36, 'lum-l': 36 }
   };
   function resetSection(id) {
@@ -852,7 +1068,8 @@
     safe('wt', ids, () => HC.calculateReservoir({ l: num('wt-l'), w: num('wt-w'), h: num('wt-h'), unitSys }, CFG), (r) => {
       const wt = WT_LABELS[lang][unitSys];
       pop($('wt-res'), r.primary, 1);
-      setTxt('wt-gal', fmt(r.secondary, 1) + ' ' + r.secLabel);
+      const altVal = unitSys === 'eu' ? r.litres / 1000 : r.secondary;
+      setTxt('wt-gal', fmt(altVal, unitSys === 'eu' ? 3 : 1) + ' ' + ut().wtAltUnit);
       setTxt('wt-in3', fmt(r.volDisplay, 0) + ' ' + wt.dim.replace('Volume ', '').replace('\u0627\u0644\u062d\u062c\u0645 ', ''));
       const pl = lang === 'ar' ? '\u0646\u0628\u0627\u062a' : 'plantes';
       setTxt('wt-ps', r.plantsSmall + ' ' + pl);
@@ -864,17 +1081,25 @@
   /* ---------- 2. CO2 ---------- */
   function calcCO2() {
     const ids = ['co2-res', 'co2-gen'];
-    safe('co2', ids, () => HC.calculateCO2({ res: num('co2-res'), gen: num('co2-gen') }, CFG), (r) => {
+    const eu = unitSys === 'eu';
+    safe('co2', ids, () => HC.calculateCO2({
+      res: num('co2-res') * (eu ? LB_PER_KG : 1),
+      gen: num('co2-gen') * (eu ? BTU_PER_KW : 1)
+    }, CFG), (r) => {
+      const u = ut();
       pop($('co2-res-val'), r.hours, 0);
       setTxt('co2-days', fmt(r.days, 1) + ' ' + (lang === 'ar' ? '\u064a\u0648\u0645' : 'j'));
-      setTxt('co2-kbtu', fmt(r.kbtu, 0) + ' kBTU');
-      setTxt('co2-intens', fmt(r.intensity, 0) + ' BTU/h');
+      setTxt('co2-kbtu', fmt(eu ? r.kbtu * MJ_PER_KBTU : r.kbtu, eu ? 1 : 0) + ' ' + u.co2EnergyUnit);
+      setTxt('co2-intens', fmt(eu ? r.intensity / BTU_PER_KW : r.intensity, eu ? 2 : 0) + ' ' + u.co2IntensUnit);
     });
   }
 
   /* ---------- 3. Dehumidifier ---------- */
   function renderHumif(r) {
-    pop($('hum-res'), r.total, 2);
+    const eu = unitSys === 'eu';
+    const conv = (pints) => eu ? pints * pintToL() : pints;
+    const shortUnit = ut().humifShort;
+    pop($('hum-res'), conv(r.total), 2);
     const boxes = qsa('.model-box');
     ['hum-a70', 'hum-a95', 'hum-a130', 'hum-a210', 'hum-a320'].forEach((id) => setTxt(id, fmt(r.ratios[id.replace('hum-', '').toUpperCase()], 2)));
     setTxt('hum-total-water', fmt(r.totalWater, 2) + ' L');
@@ -889,13 +1114,14 @@
       if (r.recommended) {
         const units = Math.ceil(r.ratios[r.recommended.id]);
         rec.innerHTML = lang === 'ar'
-          ? `الطراز الموصى به: <strong>${r.recommended.id}</strong> (وحدة ${units}) لتحمل رطوبة ${fmt(r.total, 2)} باينت/يوم.`
-          : `Modèle recommandé : <strong>${r.recommended.id}</strong> (${units} unité${units > 1 ? 's' : ''}) pour ${fmt(r.total, 2)} pintes/jour.`;
+          ? `الطراز الموصى به: <strong>${r.recommended.id}</strong> (وحدة ${units}) لتحمل رطوبة ${fmt(conv(r.total), 2)} ${shortUnit}.`
+          : `Modèle recommandé : <strong>${r.recommended.id}</strong> (${units} unité${units > 1 ? 's' : ''}) pour ${fmt(conv(r.total), 2)} ${shortUnit}.`;
       } else {
         const n320 = Math.ceil(r.ratios.A320);
+        const topCap = fmt(conv(320), eu ? 1 : 0) + ' ' + shortUnit;
         rec.innerHTML = lang === 'ar'
-          ? `الرطوبة تتجاوز سعة أكبر طراز (320): يلزم <strong>${n320}× A320</strong> أو تكثيف التهوية.`
-          : `Charge supérieure au plus grand modèle (320 pt/j) : prévoir <strong>${n320}× A320</strong> ou renforcer la ventilation.`;
+          ? `الرطوبة تتجاوز سعة أكبر طراز (${topCap}): يلزم <strong>${n320}× A320</strong> أو تكثيف التهوية.`
+          : `Charge supérieure au plus grand modèle (${topCap}) : prévoir <strong>${n320}× A320</strong> ou renforcer la ventilation.`;
       }
     }
     const fill = $('hum-load-fill'); const note = $('hum-load-note'); const pctEl = $('hum-load-pct');
@@ -944,8 +1170,9 @@
   function lumCalc() {
     const ids = ['lum-w', 'lum-l', 'lum-trays'];
     safe('lum', ids, () => HC.calculateLuminaire({ unit: $('lum-unit').value, w: num('lum-w'), l: num('lum-l'), trays: num('lum-trays') }, CFG), (r) => {
-      $('lum-total').value = r.areaSqFt.toFixed(3);
-      setTxt('lum-sqft', r.areaSqFt.toFixed(1));
+      const info = setLumAreaLabels();
+      $('lum-total').value = (r.areaSqFt * info.factor).toFixed(info.dec === 2 ? 3 : 2);
+      setTxt('lum-sqft', fmt(r.areaSqFt * info.factor, info.dec));
       qsa('.lum-ubl').forEach((el) => { el.textContent = $('lum-unit').value; });
       CFG.LUMINAIRE_WATTS.forEach((watt) => {
         setTxt('l' + watt, String(r.byWatt[watt].min));
@@ -1056,7 +1283,7 @@
         setTxt('btu-watts', fmt(r.totalW, 0) + ' W');
         setTxt('btu-kwh', fmt(r.kj, 0) + ' ' + t.kjh);
         setTxt('btu-tons', fmt(r.acKw, 3) + ' ' + t.euAc);
-        setTxt('btu-ac', t.euAlt.replace('{kw}', fmt(r.kw, 2)));
+        setTxt('btu-ac', t.euAlt.replace('{kw}', fmt(r.kw, 2)).replace('{ac}', fmt(r.acKw, 3)));
       }
     });
   }
@@ -1103,7 +1330,7 @@
     return {
       roomDimensions: `${num('sup-w')} × ${num('sup-l')} × ${num('sup-h')} ${len}`,
       lampWatt: num('btus-watt'), lamps: num('el-lamps'),
-      humifPlants: num('hum-plants'), acBtu: num('chk-ac-btu'),
+      humifPlants: num('hum-plants'), acBtu: acBtuValue(),
       tariff: num('el-rate'), volt: num('circ-volt')
     };
   }
@@ -1111,6 +1338,24 @@
     return HC.assessCompliance(collectInputs(), collectResults(), CFG);
   }
 
+  function localizedCheck(ch) {
+    const eu = unitSys === 'eu';
+    const c = { ...ch };
+    if (ch.id === 'dehumidifier' && eu) { const f = pintToL(); c.value *= f; c.threshold *= f; }
+    else if (ch.id === 'reservoir') {
+      c.ref = eu
+        ? fmt(1.5 * CFG.LITRES_PER_GALLON, 1) + (lang === 'ar' ? ' لتر/نبتة' : ' L/plante')
+        : (lang === 'ar' ? '1,5 غالون/نبتة' : '1,5 gal/plante');
+    } else if (ch.id === 'lighting') {
+      const factor = eu ? SQFT_PER_SQM : 1;
+      c.value *= factor; c.threshold *= factor;
+      const dMin = Math.round(CFG.WATTS_MIN_PER_SQFT * factor);
+      const dOpt = Math.round(CFG.WATTS_OPT_PER_SQFT * factor);
+      const wUnit = eu ? (lang === 'ar' ? 'واط/م²' : 'W/m²') : (lang === 'ar' ? 'واط/قدم²' : 'W/pi²');
+      c.ref = `${dMin}/${dOpt} ${wUnit}`;
+    }
+    return c;
+  }
   function recalcChecks() {
     const c = currentCompliance();
     LAST.compliance = c;
@@ -1120,9 +1365,9 @@
     setTxt('chk-count', `${c.passed} OK · ${c.warnings} ${lang === 'ar' ? 'تحذير' : 'alerte(s)'} · ${c.failures} ${lang === 'ar' ? 'خطأ' : 'échec(s)'}`);
     const list = $('chk-list');
     if (!list) return;
-    list.innerHTML = c.checks.map((ch) => {
+    list.innerHTML = c.checks.map(localizedCheck).map((ch) => {
       const name = t.names[ch.id] || ch.id;
-      const val = fmt(ch.value, ch.id === 'circuit' || ch.id === 'reservoir' || ch.id === 'cooling' ? 1 : 2);
+      const val = fmt(ch.value, ch.id === 'circuit' || ch.id === 'reservoir' || ch.id === 'cooling' || (unitSys === 'eu' && (ch.id === 'dehumidifier' || ch.id === 'lighting')) ? 1 : 2);
       const detail = `${lang === 'ar' ? 'المرجع' : 'Réf.'} ${ch.ref} · ${t.threshold} ≤ ${fmt(ch.threshold, 1)}`;
       return `<div class="check-item check-${ch.status}" data-check="${ch.id}">
         <span class="check-badge">${t.status[ch.status]}</span>
@@ -1136,13 +1381,58 @@
   function formatSheetValue(key, value) {
     if (value === null || value === undefined || value === '') return SHEET_I18N[lang].empty;
     if (typeof value === 'string') return value;
-    const decimals = /cost|kwh|litres|resVolume|air|humidifierLoad|heatBtu|acRequired|acInstalled|co2Hours|co2Days|amp100/.test(key) ? 1 : 0;
+    const decimals = /cost|kwh|litres|resVolume|air|areaSqFt|humidifierLoad|heatBtu|acRequired|acInstalled|co2Hours|co2Days|amp100/.test(key) ? 1 : 0;
     return fmt(value, decimals);
+  }
+  function sheetRowLabels() {
+    const t = SHEET_I18N[lang];
+    const area = lumAreaInfo();
+    const wFactor = unitSys === 'eu' ? SQFT_PER_SQM : 1;
+    const dMin = Math.round(CFG.WATTS_MIN_PER_SQFT * wFactor);
+    const dOpt = Math.round(CFG.WATTS_OPT_PER_SQFT * wFactor);
+    const wUnit = unitSys === 'eu' ? (lang === 'ar' ? '\u0648\u0627\u0637/\u0645\u00b2' : 'W/m\u00b2') : (lang === 'ar' ? '\u0648\u0627\u0637/\u0642\u062f\u0645\u00b2' : 'W/pi\u00b2');
+    return {
+      ...t.rows,
+      areaSqFt: `${lang === 'ar' ? '\u0627\u0644\u0645\u0633\u0627\u062d\u0629' : 'Surface'} (${area.label})`,
+      lumMin: `${lang === 'ar' ? '\u0627\u0644\u062d\u062f \u0627\u0644\u0623\u062f\u0646\u0649' : 'Mini'} (${dMin} ${wUnit})`,
+      lumOpt: `${lang === 'ar' ? '\u0627\u0644\u0623\u0645\u062b\u0644' : 'Optimal'} (${dOpt} ${wUnit})`
+    };
+  }
+  function localizeSheet(sheet) {
+    const u = ut();
+    const area = lumAreaInfo();
+    const eu = unitSys === 'eu';
+    const groups = sheet.groups.map((grp) => ({
+      ...grp,
+      rows: grp.rows.map((r) => {
+        let value = r.value, unit = arUnit(r.unit);
+        const hasVal = value != null && value !== '';
+        if (r.key === 'areaSqFt') {
+          if (hasVal) value = Number(value) * area.factor;
+          unit = area.label;
+        } else if (eu && r.key === 'humidifierLoad') {
+          if (hasVal) value = Number(value) * pintToL();
+          unit = u.sheetHumif;
+        } else if (eu && /^(heatBtu|acRequired|acInstalled)$/.test(r.key)) {
+          if (hasVal) value = Number(value) / BTU_PER_KW;
+          unit = u.sheetHeat;
+        }
+        return unit === r.unit && value === r.value ? r : { ...r, value, unit };
+      })
+    }));
+    return {
+      ...sheet,
+      groups,
+      flat: groups.reduce((acc, grp) => {
+        grp.rows.forEach((r) => { acc[r.key] = { value: r.value, unit: r.unit }; });
+        return acc;
+      }, {})
+    };
   }
   function buildSheet() {
     const inputs = collectInputs();
     const compliance = currentCompliance();
-    return HC.buildProjectSheet({ unitSys, inputs, results: collectResults(), compliance });
+    return localizeSheet(HC.buildProjectSheet({ unitSys, inputs, results: collectResults(), compliance }));
   }
   function recalcSheet() {
     const sheet = buildSheet();
@@ -1154,11 +1444,7 @@
     setTxt('sheet-print-date', new Date().toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-MA'));
     const grid = $('sheet-grid');
     if (!grid) return;
-    const rows = {
-      ...t.rows,
-      lumMin: `${lang === 'ar' ? 'الحد الأدنى' : 'Mini'} (${CFG.WATTS_MIN_PER_SQFT} W/pi²)`,
-      lumOpt: `${lang === 'ar' ? 'الأمثل' : 'Optimal'} (${CFG.WATTS_OPT_PER_SQFT} W/pi²)`
-    };
+    const rows = sheetRowLabels();
     grid.innerHTML = sheet.groups.map((grp) => `
       <div class="sheet-group">
         <div class="sheet-group-title">${t.groups[grp.key] || grp.key}</div>
@@ -1169,10 +1455,11 @@
   function copySheet() {
     const sheet = LAST.sheet || buildSheet();
     const t = SHEET_I18N[lang];
+    const rows = sheetRowLabels();
     const lines = ['Hydroponicalcs DAELMED® — ' + t.groups.room + ' / ' + t.groups.energy];
     sheet.groups.forEach((grp) => {
       lines.push('[' + (t.groups[grp.key] || grp.key) + ']');
-      grp.rows.forEach((r) => lines.push('  ' + (t.rows[r.key] || r.key) + ': ' + formatSheetValue(r.key, r.value) + (r.unit ? ' ' + r.unit : '')));
+      grp.rows.forEach((r) => lines.push('  ' + (rows[r.key] || r.key) + ': ' + formatSheetValue(r.key, r.value) + (r.unit ? ' ' + r.unit : '')));
     });
     lines.push(t.status[complianceStatus(sheet)]);
     const text = lines.join('\n');
@@ -1185,17 +1472,24 @@
   function copyResult(key) {
     const r = LAST[key];
     if (!r) return;
+    const u = ut();
+    const eu = unitSys === 'eu';
+    const area = lumAreaInfo();
     const lines = {
-      wt: [`${WT_LABELS[lang][unitSys].res}: ${fmt(r.primary, 1)}`, `${r.secLabel}: ${fmt(r.secondary, 1)}`, `${lang === 'ar' ? 'نباتات' : 'plantes'}: ${r.plantsSmall}/${r.plantsMedium}/${r.plantsLarge}`],
-      co2: [`${lang === 'ar' ? 'ساعات التشغيل' : 'Heures'}: ${fmt(r.hours, 0)}`, `${lang === 'ar' ? 'أيام' : 'Jours'}: ${fmt(r.days, 1)}`, `kBTU: ${fmt(r.kbtu, 0)}`],
-      humif: [`${lang === 'ar' ? 'باينت/يوم' : 'Pintes/jour'}: ${fmt(r.total, 2)}`, `${lang === 'ar' ? 'الطراز' : 'Mod\u00e8le'}: ${r.recommended ? r.recommended.id : 'A320 ×' + Math.ceil(r.total / 320)}`],
+      wt: [`${WT_LABELS[lang][unitSys].res}: ${fmt(r.primary, 1)}`, `${u.wtAltUnit}: ${fmt(eu ? r.litres / 1000 : r.secondary, eu ? 3 : 1)}`, `${lang === 'ar' ? 'نباتات' : 'plantes'}: ${r.plantsSmall}/${r.plantsMedium}/${r.plantsLarge}`],
+      co2: [`${lang === 'ar' ? 'ساعات التشغيل' : 'Heures'}: ${fmt(r.hours, 0)}`, `${lang === 'ar' ? 'أيام' : 'Jours'}: ${fmt(r.days, 1)}`,
+        `${u.co2EnergyUnit}: ${fmt(eu ? r.kbtu * MJ_PER_KBTU : r.kbtu, eu ? 1 : 0)}`,
+        `${u.co2IntensUnit}: ${fmt(eu ? r.intensity / BTU_PER_KW : r.intensity, eu ? 2 : 0)}`],
+      humif: [`${u.humifShort}: ${fmt(eu ? r.total * pintToL() : r.total, 2)}`, `${lang === 'ar' ? 'الطراز' : 'Mod\u00e8le'}: ${r.recommended ? r.recommended.id : 'A320 ×' + Math.ceil(r.total / 320)}`],
       air: [`${r.cfmLabel}: ${fmt(r.cfm, 0)}`, `+25%: ${fmt(r.cfm25, 0)}`, `+50%: ${fmt(r.cfm50, 0)}`],
       sup: [`${SUP_LABELS[lang][unitSys].area}: ${r.area}`, `${SUP_LABELS[lang][unitSys].vol}: ${fmt(r.vol, 0)}`, `${SUP_LABELS[lang][unitSys].walls}: ${fmt(r.walls, 0)}`],
-      lum: [`${lang === 'ar' ? 'المساحة (قدم²)' : 'Surface (pi\u00b2)'}: ${fmt(r.areaSqFt, 1)}`, ...HC.CONSTANTS.LUMINAIRE_WATTS.map((w) => `${w}W: ${r.byWatt[w].min}/${r.byWatt[w].opt}`)],
+      lum: [`${lang === 'ar' ? '\u0627\u0644\u0645\u0633\u0627\u062d\u0629' : 'Surface'} (${area.label}): ${fmt(r.areaSqFt * area.factor, area.dec)}`, ...HC.CONSTANTS.LUMINAIRE_WATTS.map((w) => `${w}W: ${r.byWatt[w].min}/${r.byWatt[w].opt}`)],
       elec: [`kWh: ${fmt(r.kwh, 2)}`, `MAD: ${fmt(r.cost, 2)}`, `${lang === 'ar' ? 'شهرياً' : 'Mois'}: ${fmt(r.costMonth, 2)} MAD`],
       circuit: [`${lang === 'ar' ? 'قاطع' : 'Disjoncteur'}: ${r.breaker} A`, `W: ${fmt(r.totalW, 0)}`, `A: ${fmt(r.amp100, 2)} (min ${r.ampMin} A)`],
-      btu: [`BTU/h: ${fmt(r.btu, 0)}`, `kW: ${fmt(r.kw, 3)}`, `${lang === 'ar' ? 'تكييف' : 'A/C'}: ${fmt(r.btuAC, 0)} BTU/h`],
-      check: (LAST.compliance ? LAST.compliance.checks : []).map((c) => `${c.id}: ${c.status} (${fmt(c.value, 1)})`)
+      btu: eu
+        ? [`kW: ${fmt(r.kw, 3)}`, `kJ/h: ${fmt(r.kj, 0)}`, `${lang === 'ar' ? 'تكييف' : 'A/C'}: ${fmt(r.acKw, 3)} kW`]
+        : [`BTU/h: ${fmt(r.btu, 0)}`, `kW: ${fmt(r.kw, 3)}`, `${lang === 'ar' ? 'تكييف' : 'A/C'}: ${fmt(r.btuAC, 0)} BTU/h`],
+      check: (LAST.compliance ? LAST.compliance.checks.map(localizedCheck) : []).map((c) => `${c.id}: ${c.status} (${fmt(c.value, 1)})`)
     };
     if (!lines[key]) return;
     const text = 'Hydroponicalcs DAELMED\u00ae — ' + lines[key].join(' | ');
@@ -1222,7 +1516,7 @@
     },
     medium: {
       unit: 'eu', tab: 'sup',
-      wt: [122, 122, 46], co2: [20, 40000], humif: [40, 2, 10, 25, 97],
+      wt: [122, 122, 46], co2: [9.07, 11.72], humif: [40, 2, 10, 25, 97],
       air: [3, 3, 2.4], sup: [3, 3, 2.4], lum: ['m', 3, 3, 1],
       elec: ['630', 4, 12, 30, 0.0901], circuit: ['220', [[4, 600]]], btu: ['600', 4]
     },
@@ -1265,7 +1559,8 @@
   }
   function applyValues(payload) {
     if (!payload || typeof payload !== 'object') return;
-    const values = payload.fields && typeof payload.fields === 'object' ? payload.fields : payload;
+    const values = payload.fields && typeof payload.fields === 'object'
+      ? payload.fields : (payload.values && typeof payload.values === 'object' ? payload.values : payload);
     if (Array.isArray(payload.devices) && payload.devices.length) { $('circ-devices').innerHTML = payload.devices.map((d, i) => deviceRow(i + 1, d[0] ?? 1, d[1] ?? 0)).join(''); circCount = payload.devices.length; }
     Object.entries(values).forEach(([id, val]) => { const el = $(id); if (el && !el.readOnly && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) el.value = String(val); });
   }
@@ -1427,7 +1722,8 @@
     qsa('.help-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
   }
   function showHelp(id) {
-    const text = (HELP_I18N[lang] || HELP_I18N.fr)[id];
+    const u = ut();
+    const text = id === 'co2-res' ? u.helpCo2 : id === 'lum-w' ? u.helpLum : (HELP_I18N[lang] || HELP_I18N.fr)[id];
     const p = $('help-popover');
     if (!text || !p) return;
     const label = document.querySelector(`label[for="${id}"]`);
@@ -1444,7 +1740,7 @@
   }
   function showWhatsNew(markSeen = true) {
     if (markSeen && canStore) try { localStorage.setItem(WHATSNEW_KEY, '1'); } catch (_) {}
-    openModal(lang === 'ar' ? 'ما الجديد في الإصدار 1.3.2' : 'Nouveautés — version 1.3.2', WHATSNEW_I18N[lang]);
+    openModal(lang === 'ar' ? 'ما الجديد في الإصدار 1.3.3' : 'Nouveautés — version 1.3.3', WHATSNEW_I18N[lang]);
   }
 
   function loadScenarios() { if (!canStore) return {}; try { return JSON.parse(localStorage.getItem(SCENARIO_KEY) || '{}') || {}; } catch (_) { return {}; } }
@@ -1511,7 +1807,8 @@
     help: (el) => { if ($('help-popover') && !$('help-popover').hidden && $('help-popover').dataset.id === el.dataset.help) closeHelp(); else { const p = $('help-popover'); if (p) p.dataset.id = el.dataset.help; showHelp(el.dataset.help); } },
     'help-close': () => closeHelp(),
     whatsnew: () => showWhatsNew(),
-    faq: () => openModal(lang === 'ar' ? 'الأسئلة الشائعة' : 'Questions fréquentes', FAQ_I18N[lang]),
+    faq: () => openModal(lang === 'ar' ? 'الأسئلة الشائعة' : 'Questions fréquentes',
+      FAQ_I18N[lang].replace(/<li><strong>[^<]*30 \/ 50 (?:W\/pi²|واط\/قدم²)[^<]*<\/strong>.*?<\/li>/, ut().faqDensity)),
     'copy-sheet': () => copySheet(),
     'adv-reset': () => resetAdvanced(),
     print: () => printPage(),
@@ -1633,18 +1930,22 @@
   const params = new URLSearchParams(window.location.search);
   if (canStore) { try { const se = localStorage.getItem(SAVE_KEY); if (se === '0') saveEnabled = false; } catch (_) {} }
   const prefs = readPrefs();
-  if (prefs && saveEnabled) restorePrefs(prefs);
+  const restored = Boolean(prefs && saveEnabled && (prefs.v === 1 || prefs.v === 2));
+  if (restored) restorePrefs(prefs);
   const qLang = params.get('lang');
   const qUnit = params.get('unit');
   const qTab = params.get('tab');
   const qTheme = params.get('theme');
   const qShare = params.get('s');
+  const shared = decodeShare(qShare);
   if (qLang === 'ar' || qLang === 'fr') lang = qLang;
-  if (qUnit === 'us' || qUnit === 'eu') unitSys = qUnit;
+  if (qUnit === 'us' || qUnit === 'eu') {
+    if (!shared && qUnit !== unitSys) convertDimInputs(restored ? unitSys : 'eu', qUnit);
+    unitSys = qUnit;
+  }
   if (qTab && $('s-' + qTab)) { currentTab = qTab; heroCompact = true; }
   if (qTheme === 'light' || qTheme === 'dark' || qTheme === 'auto') applyTheme(qTheme, false);
-  const shared = decodeShare(qShare);
-  if (shared && shared.values) applyValues(shared.values);
+  if (shared) applyValues(shared);
 
   initHelpButtons();
   applyStaticI18n(false);

@@ -136,13 +136,14 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8765/';
   assert.strictEqual(await page.locator('#help-popover').isVisible(), true, 'help popover not shown');
   await page.click('[data-action="help-close"]');
 
-  // Advanced constants + reset
+  // Advanced constants + reset (labels follow the active US/EU system)
+  const startUnit = await page.locator('.unit-btn.active').getAttribute('data-unit');
   await page.click('#advanced-panel summary');
-  await page.fill('#adv-wmin', '40');
+  await page.fill('#adv-wmin', startUnit === 'eu' ? '323' : '40');
   await page.click('#t-sheet');
-  assert.ok((await page.textContent('#sheet-grid')).includes('40 W/pi²'), 'advanced constant did not propagate to sheet');
+  assert.ok((await page.textContent('#sheet-grid')).includes(startUnit === 'eu' ? '323 W/m²' : '40 W/pi²'), 'advanced constant did not propagate to sheet');
   await page.click('[data-action="adv-reset"]');
-  assert.strictEqual(await page.inputValue('#adv-wmin'), '30');
+  assert.strictEqual(await page.inputValue('#adv-wmin'), startUnit === 'eu' ? '323' : '30');
 
   // Arabic RTL + theme toggle
   await page.click('[data-action="lang"][data-lang="ar"]').catch(() => page.click('#btn-ar'));
@@ -164,6 +165,29 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8765/';
   assert.ok(Math.abs(Number(await page.inputValue('#wt-l')) - 47.2) < 0.5, 'WT dimensions did not convert to inches');
   await page.click('[data-action="unit"][data-unit="eu"]');
   assert.ok(Math.abs(Number(await page.inputValue('#wt-l')) - 120) < 0.5, 'WT dimensions did not convert back to cm');
+
+  // EU mode shows metric units in every tab, in both languages (no stuck US strings)
+  const usUnitRe = /(?:\bCFM\b|\bpi[²³]\b|\bpo[²³]\b|\blbs?\b|\bgal(?:ons)?\b|\bkBTU\b|\bBTU\/h\b|\bpt\/j\b|\bpintes?\/jour\b|30\s*W\/pi²|50\s*W\/pi²|1,5\s*gal\/plante)/i;
+  for (const l of ['fr', 'ar']) {
+    await page.click(`[data-action="lang"][data-lang="${l}"]`).catch(() => {});
+    await page.click('[data-action="unit"][data-unit="eu"]');
+    for (const tab of Object.keys(chartCounts)) {
+      await page.click('#t-' + tab);
+      const hits = await page.evaluate(({ id, re }) => {
+        const root = document.getElementById('s-' + id), out = [];
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const rx = new RegExp(re, 'i');
+        let n;
+        while ((n = w.nextNode())) {
+          const s = n.nodeValue.trim();
+          if (rx.test(s)) out.push(s.slice(0, 120));
+        }
+        return out;
+      }, { id: tab, re: usUnitRe.source });
+      assert.deepStrictEqual(hits, [], `stuck US units in EU mode (${l}/${tab}): ${hits.join(' | ')}`);
+    }
+  }
+  await page.click('[data-action="lang"][data-lang="fr"]').catch(() => {});
 
   // Contextual help button lives inside its label, with a clean title
   await page.click('#t-humif');

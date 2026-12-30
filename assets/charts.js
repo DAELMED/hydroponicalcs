@@ -14,6 +14,15 @@
   const specs = new Map();
   let getContext = () => ({});
   let lang = 'fr';
+  let unitSys = 'us';
+
+  /* UI-boundary conversions (core formulas stay inch/lb-based) */
+  const LB_PER_KG = 1 / 0.45359237;
+  const BTU_PER_KW = 3412.141633;
+  const MJ_PER_KBTU = 1.05505585;
+  const SQM_PER_SQFT = 0.09290304;
+  const SQFT_PER_SQM = 1 / SQM_PER_SQFT;
+  const pintToL = (cfg) => 1 / (cfg.PINTS_PER_LITRE || 1.75975);
   let motionOK = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- Palette from CSS variables (light/dark themes stay in sync) ---------- */
@@ -125,7 +134,43 @@
       monthShort: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر']
     }
   };
+  /* Unit-aware label overrides */
+  const TU = {
+    fr: {
+      us: {
+        tank: 'lb propane', kbtu: 'kBTU', pts: 'pt/j',
+        small: 'Petites (½ gal)', medium: 'Moyennes (1,5 gal)', large: 'Grandes (2,5 gal)',
+        min: 'Minimum 30 W/pi²', optimal: 'Optimal 50 W/pi²', areaUnit: 'pi²',
+        airStages: 'CFM — pertes de pression cumulées',
+        heatUnit: 'kBTU/h', heatLine: '12 kBTU/h (1 T)', heatVal: 12, heatDec: 2
+      },
+      eu: {
+        tank: 'kg propane', kbtu: 'MJ', pts: 'L/j',
+        small: 'Petites (1,9 L)', medium: 'Moyennes (5,7 L)', large: 'Grandes (9,5 L)',
+        min: 'Minimum 323 W/m²', optimal: 'Optimal 538 W/m²', areaUnit: 'm²',
+        airStages: 'm³/h — pertes de pression cumulées',
+        heatUnit: 'kW', heatLine: '3,52 kW (1 T)', heatVal: 12 / BTU_PER_KW, heatDec: 2
+      }
+    },
+    ar: {
+      us: {
+        tank: 'رطل بروبان', kbtu: 'كBTU', pts: 'باينت/يوم',
+        small: 'صغيرة (½ غالون)', medium: 'متوسطة (1.5 غالون)', large: 'كبيرة (2.5 غالون)',
+        min: 'الحد الأدنى 30 واط/قدم²', optimal: 'الأمثل 50 واط/قدم²', areaUnit: 'قدم²',
+        airStages: 'CFM — فقدان الضغط التراكمي',
+        heatUnit: 'kBTU/ساعة', heatLine: '12 kBTU/ساعة (1 طن)', heatVal: 12, heatDec: 2
+      },
+      eu: {
+        tank: 'كغ بروبان', kbtu: 'ميغاجول', pts: 'لتر/يوم',
+        small: 'صغيرة (1,9 لتر)', medium: 'متوسطة (5,7 لتر)', large: 'كبيرة (9,5 لتر)',
+        min: 'الحد الأدنى 323 واط/م²', optimal: 'الأمثل 538 واط/م²', areaUnit: 'م²',
+        airStages: 'م³/ساعة — فقدان الضغط التراكمي',
+        heatUnit: 'كيلوواط', heatLine: '3.52 كيلوواط (1 طن)', heatVal: 12 / BTU_PER_KW, heatDec: 2
+      }
+    }
+  };
   const tr = () => T[lang] || T.fr;
+  const tu = () => (TU[lang] || TU.fr)[unitSys];
   const f = (n, d = 1) => (n === null || n === undefined || !isFinite(Number(n))) ? '\u2014' : Number(n).toFixed(d);
   const isol = (s) => (lang === 'ar' ? String(s).replace(/(\d+(?:[.,]\d+)?%?)/g, '\u2066$1\u2069') : String(s));
 
@@ -326,7 +371,9 @@
   }
   function init(contextGetter) {
     getContext = contextGetter;
-    lang = (getContext() || {}).lang || 'fr';
+    const ctx = getContext() || {};
+    lang = ctx.lang || 'fr';
+    unitSys = ctx.unitSys === 'eu' ? 'eu' : 'us';
     Chart.defaults.font.family = uiFont();
     if (window.matchMedia) {
       const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -342,6 +389,7 @@
   function updateAll() {
     const ctx = getContext() || {};
     lang = ctx.lang || 'fr';
+    unitSys = ctx.unitSys === 'eu' ? 'eu' : 'us';
     Chart.defaults.font.family = uiFont();
     buildAll(ctx);
     flush();
@@ -351,8 +399,10 @@
      Chart specifications for all 11 calculators
      ===================================================================== */
   function buildAll(ctx) {
-    const { LAST = {}, CFG = {}, unitSys = 'us', inputs = {}, compliance = null, actions = {} } = ctx;
-    const t = tr();
+    const { LAST = {}, CFG = {}, unitSys: sys = 'us', inputs = {}, compliance = null, actions = {} } = ctx;
+    unitSys = sys === 'eu' ? 'eu' : 'us';
+    const t = tr(), u = tu();
+    const eu = unitSys === 'eu';
     const p = palette();
     const bk = (tone) => toneColor(tone, p);
     const chart = (id, spec) => render(id, spec);
@@ -363,13 +413,13 @@
       const r = LAST.wt;
       const demand = Number(inputs['hum-plants']) || 0;
       const rows = [
-        { label: t.small, val: r.plantsSmall, tone: demand <= r.plantsSmall ? 'pass' : 'copper' },
-        { label: t.medium, val: r.plantsMedium, tone: demand <= r.plantsMedium ? 'pass' : 'copper' },
-        { label: t.large, val: r.plantsLarge, tone: demand <= r.plantsLarge ? 'pass' : 'copper' }
+        { label: u.small, val: r.plantsSmall, tone: demand <= r.plantsSmall ? 'pass' : 'copper' },
+        { label: u.medium, val: r.plantsMedium, tone: demand <= r.plantsMedium ? 'pass' : 'copper' },
+        { label: u.large, val: r.plantsLarge, tone: demand <= r.plantsLarge ? 'pass' : 'copper' }
       ];
       chart('ch-wt', {
         type: 'bar',
-        summary: `${t.demand}: ${f(demand, 0)} · ${t.medium}: ${f(r.plantsMedium, 0)} · ${t.large}: ${f(r.plantsLarge, 0)}`,
+        summary: `${t.demand}: ${f(demand, 0)} · ${u.medium}: ${f(r.plantsMedium, 0)} · ${u.large}: ${f(r.plantsLarge, 0)}`,
         data: {
           labels: rows.map((x) => x.label),
           datasets: [{ data: rows.map((x) => x.val), backgroundColor: rows.map((x) => bk(x.tone)), borderRadius: 5, barThickness: 16 }]
@@ -393,17 +443,22 @@
 
     /* 2. CO₂ — runtime curve vs propane tank size at current generator power */
     if (LAST.co2) {
-      const r = LAST.co2, res = Number(inputs['co2-res']) || 5, gen = Number(inputs['co2-gen']) || 10000;
+      const r = LAST.co2;
+      const res = Number(inputs['co2-res']) || (eu ? 2.27 : 5);
+      const gen = Number(inputs['co2-gen']) || (eu ? 2.93 : 10000);
       const factor = CFG.PROPANE_BTU_PER_LB || 21548;
+      const toLb = eu ? LB_PER_KG : 1;
+      const genBtu = eu ? gen * BTU_PER_KW : gen;
       const pts = [0.25, 0.5, 0.75, 1, 1.25].map((k) => {
-        const lbs = Math.max(0.5, res * k), hrs = (lbs * factor) / gen;
-        return { x: lbs, y: hrs, days: hrs / 24, kbtu: (lbs * factor) / 1000, cur: k === 1 };
+        const shown = Math.max(eu ? 0.25 : 0.5, res * k), lbs = shown * toLb, hrs = (lbs * factor) / genBtu;
+        const kbtu = (lbs * factor) / 1000;
+        return { x: shown, y: hrs, days: hrs / 24, energy: eu ? kbtu * MJ_PER_KBTU : kbtu, cur: k === 1 };
       });
       chart('ch-co2', {
         type: 'line',
-        summary: `${t.activePoint}: ${f(res, 1)} ${t.lbs} → ${f(r.hours, 1)} ${t.hours} · ${f(r.days, 2)} ${t.days}`,
+        summary: `${t.activePoint}: ${f(res, eu ? 2 : 1)} ${u.tank} → ${f(r.hours, 1)} ${t.hours} · ${f(r.days, 2)} ${t.days}`,
         data: {
-          labels: pts.map((q) => `${f(q.x, q.x < 10 ? 1 : 0)} lb`),
+          labels: pts.map((q) => `${f(q.x, q.x < 10 ? (eu ? 2 : 1) : 0)} ${eu ? 'kg' : 'lb'}`),
           datasets: [{
             data: pts.map((q) => q.y),
             borderColor: p.copper, backgroundColor: rgba(p.copper, 0.16), fill: true,
@@ -414,7 +469,7 @@
         },
         options: {
           scales: {
-            x: axis({ title: { display: true, text: t.lbs, color: p.muted, font: { size: 10, family: uiFont() } } }),
+            x: axis({ title: { display: true, text: u.tank, color: p.muted, font: { size: 10, family: uiFont() } } }),
             y: axis({ beginAtZero: true, title: { display: true, text: t.hours, color: p.muted, font: { size: 10, family: uiFont() } } })
           }
         },
@@ -422,22 +477,24 @@
         onHover(els) {
           if (!els.length) return null;
           const q = pts[els[0].index];
-          return `${f(q.x, 1)} ${t.lbs} → ${f(q.y, 1)} ${t.hours} · ${f(q.days, 2)} ${t.days} · ${f(q.kbtu, 0)} ${t.kbtu}`;
+          return `${f(q.x, eu ? 2 : 1)} ${u.tank} → ${f(q.y, 1)} ${t.hours} · ${f(q.days, 2)} ${t.days} · ${f(q.energy, eu ? 1 : 0)} ${u.kbtu}`;
         }
       });
     }
 
     /* 3. Déshumidificateur — A70…A320 models vs humidity load */
     if (LAST.humif) {
-      const r = LAST.humif, need = Number(r.total) || 0;
+      const r = LAST.humif;
+      const scale = eu ? pintToL(CFG) : 1;
+      const need = (Number(r.total) || 0) * scale, maxCap = 320 * scale;
       const models = CFG.DEHUMIDIFIER_MODELS || [];
       chart('ch-humif', {
         type: 'bar',
-        summary: `${t.demand}: ${f(need, 2)} ${t.pts} · ${t.activePoint}: ${r.recommended ? r.recommended.id : 'A320 ×' + Math.ceil(need / 320)}`,
+        summary: `${t.demand}: ${f(need, 2)} ${u.pts} · ${t.activePoint}: ${r.recommended ? r.recommended.id : 'A320 ×' + Math.ceil(need / maxCap)}`,
         data: {
           labels: models.map((m) => m.id),
           datasets: [{
-            data: models.map((m) => m.capacity),
+            data: models.map((m) => m.capacity * scale),
             backgroundColor: models.map((m) => (r.recommended ? r.recommended.id === m.id : m.id === 'A320')
               ? bk('pass') : rgba(p.muted, 0.45)),
             borderRadius: 5, barThickness: 18
@@ -446,16 +503,17 @@
         options: {
           indexAxis: 'y',
           scales: {
-            x: axis({ beginAtZero: true, max: Math.max(320, need * 1.12),
-              title: { display: true, text: t.pts, color: p.muted, font: { size: 10, family: uiFont() } } }),
+            x: axis({ beginAtZero: true, max: Math.max(maxCap, need * 1.12),
+              title: { display: true, text: u.pts, color: p.muted, font: { size: 10, family: uiFont() } } }),
             y: axis({ grid: { display: false } })
           }
         },
         hc: { line: { axis: 'x', value: need, color: p.copperText, label: `${t.demand}: ${f(need, 1)}` } },
         onHover(els) {
           if (!els.length) return null;
-          const m = models[els[0].index], units = Math.max(1, Math.ceil(need / m.capacity));
-          return `${m.id}: ${f(m.capacity, 0)} ${t.pts} · ${units} ${t.units} → ${f(units * m.capacity, 0)} ${t.cover}`;
+          const m = models[els[0].index], cap = m.capacity * scale;
+          const units = Math.max(1, Math.ceil(need / cap));
+          return `${m.id}: ${f(cap, eu ? 1 : 0)} ${u.pts} · ${units} ${t.units} → ${f(units * cap, eu ? 1 : 0)} ${t.cover}`;
         },
         onClick(els) {
           if (!els.length || !actions.showHumifModel) return;
@@ -481,7 +539,7 @@
       });
       chart('ch-air-stages', {
         type: 'bar',
-        summary: `${t.direct}: ${f(r.cfm, 0)} · ${t.duct}: ${f(r.cfm25, 0)} · ${t.filter}: ${f(r.cfm50, 0)} ${r.cfmLabel}`,
+        summary: `${u.airStages} · ${t.direct}: ${f(r.cfm, 0)} · ${t.duct}: ${f(r.cfm25, 0)} · ${t.filter}: ${f(r.cfm50, 0)} ${r.cfmLabel}`,
         data: {
           labels: [t.direct, t.duct, t.filter],
           datasets: [{ data: [r.cfm, r.cfm25, r.cfm50], backgroundColor: [rgba(p.blue, 0.8), rgba(p.copper, 0.85), bk('pass')], borderRadius: 5, barThickness: 18 }]
@@ -540,22 +598,26 @@
     if (LAST.lum) {
       const r = LAST.lum, watts = CFG.LUMINAIRE_WATTS || [315, 400, 600, 630, 750, 1000];
       const optW = 630;
+      const areaShown = r.areaSqFt * (eu ? SQM_PER_SQFT : 1);
+      const dMin = Math.round(CFG.WATTS_MIN_PER_SQFT * (eu ? SQFT_PER_SQM : 1));
+      const dOpt = Math.round(CFG.WATTS_OPT_PER_SQFT * (eu ? SQFT_PER_SQM : 1));
+      const dUnit = eu ? (lang === 'ar' ? 'واط/م²' : 'W/m²') : (lang === 'ar' ? 'واط/قدم²' : 'W/pi²');
       const rows = watts.map((w) => ({ w, min: r.byWatt[w].min, opt: r.byWatt[w].opt }));
       chart('ch-lum', {
         type: 'bar', legend: true,
-        summary: `${t.area}: ${f(r.areaSqFt, 1)} pi² · ${optW}W: ${f(r.byWatt[optW] ? r.byWatt[optW].opt : 0, 0)} ${t.lamps} (${t.optimal})`,
+        summary: `${t.area}: ${f(areaShown, eu ? 2 : 1)} ${u.areaUnit} · ${optW}W: ${f(r.byWatt[optW] ? r.byWatt[optW].opt : 0, 0)} ${t.lamps} (${u.optimal})`,
         data: {
           labels: rows.map((x) => x.w + ' W'),
           datasets: [
-            { label: t.min, data: rows.map((x) => x.min), backgroundColor: rgba(p.blue, 0.85), borderRadius: 4 },
-            { label: t.optimal, data: rows.map((x) => x.opt), backgroundColor: p.copper, borderRadius: 4 }
+            { label: u.min, data: rows.map((x) => x.min), backgroundColor: rgba(p.blue, 0.85), borderRadius: 4 },
+            { label: u.optimal, data: rows.map((x) => x.opt), backgroundColor: p.copper, borderRadius: 4 }
           ]
         },
         options: { scales: { x: axis({ beginAtZero: true, ticks: Object.assign(axis().ticks, { stepSize: 1 }) }), y: axis({ grid: { display: false } }) } },
         onHover(els) {
           if (!els.length) return null;
           const x = rows[els[0].index];
-          return `${x.w}W · ${t.min}: ${x.min} ${t.lamps} (${CFG.WATTS_MIN_PER_SQFT} W/pi²) · ${t.optimal}: ${x.opt} ${t.lamps} (${CFG.WATTS_OPT_PER_SQFT} W/pi²)`;
+          return `${x.w}W · ${u.min}: ${x.min} ${t.lamps} (${dMin} ${dUnit}) · ${u.optimal}: ${x.opt} ${t.lamps} (${dOpt} ${dUnit})`;
         }
       });
       const trays = Math.max(1, Number(inputs['lum-trays']) || 1);
@@ -566,9 +628,9 @@
         summary: `${t.grid}: ${f(r.byWatt[optW] ? r.byWatt[optW].opt : 0, 0)} × ${optW}W · ${trays} ${lang === 'ar' ? 'طاولة' : 'table(s)'}`,
         data: { datasets: [] },
         options: { scales: { x: { display: false, min: 0, max: 1 }, y: { display: false, min: 0, max: 1 } } },
-        hc: { lampgrid: { cols, rows: Math.max(1, Math.ceil(perTray / cols)), total: r.byWatt[optW] ? r.byWatt[optW].opt : 0, watt: optW, area: r.areaSqFt, areaUnit: 'pi²' } },
+        hc: { lampgrid: { cols, rows: Math.max(1, Math.ceil(perTray / cols)), total: r.byWatt[optW] ? r.byWatt[optW].opt : 0, watt: optW, area: areaShown, areaUnit: u.areaUnit } },
         onHover() {
-          return `${t.grid}: ${f(r.byWatt[optW] ? r.byWatt[optW].opt : 0, 0)} × ${optW}W · ${CFG.WATTS_OPT_PER_SQFT} W/pi² · ${f(r.areaSqFt, 1)} pi²`;
+          return `${t.grid}: ${f(r.byWatt[optW] ? r.byWatt[optW].opt : 0, 0)} × ${optW}W · ${dOpt} ${dUnit} · ${f(areaShown, eu ? 2 : 1)} ${u.areaUnit}`;
         }
       });
     }
@@ -660,15 +722,19 @@
 
     /* 9. Watts → BTU — thermal ladder + 125% A/C margin */
     if (LAST.btu) {
-      const r = LAST.btu, kbtu = r.btu / 1000, ac = r.btuAC / 1000;
+      const r = LAST.btu;
+      const heat = eu ? r.btu / BTU_PER_KW : r.btu / 1000;
+      const ac = eu ? r.btuAC / BTU_PER_KW : r.btuAC / 1000;
       const rows = [
-        { label: t.heat, val: kbtu, tone: 'blue' },
+        { label: t.heat, val: heat, tone: 'blue' },
         { label: t.ac, val: ac, tone: 'pass' },
-        { label: t.ton, val: 12, tone: 'copper' }
+        { label: t.ton, val: u.heatVal, tone: 'copper' }
       ];
       chart('ch-watts', {
         type: 'bar',
-        summary: `${f(r.totalW, 0)} W = ${f(r.btu, 0)} BTU/h · ${f(r.kw, 3)} kW · ${f(r.kj, 0)} kJ/h · ${f(r.btuAC, 0)} BTU/h A/C`,
+        summary: eu
+          ? `${f(r.totalW, 0)} W = ${f(r.kw, 3)} kW · ${f(r.kj, 0)} kJ/h · ${lang === 'ar' ? 'تكييف' : 'A/C'} ${f(r.acKw, 3)} kW`
+          : `${f(r.totalW, 0)} W = ${f(r.btu, 0)} BTU/h · ${f(r.kw, 3)} kW · ${f(r.kj, 0)} kJ/h · ${f(r.btuAC, 0)} BTU/h A/C`,
         data: {
           labels: rows.map((x) => x.label),
           datasets: [{ data: rows.map((x) => x.val), backgroundColor: rows.map((x) => bk(x.tone)), borderRadius: 5, barThickness: 18 }]
@@ -676,15 +742,17 @@
         options: {
           indexAxis: 'y',
           scales: {
-            x: axis({ beginAtZero: true, title: { display: true, text: 'kBTU/h', color: p.muted, font: { size: 10 } } }),
+            x: axis({ beginAtZero: true, title: { display: true, text: u.heatUnit, color: p.muted, font: { size: 10 } } }),
             y: axis({ grid: { display: false } })
           }
         },
-        hc: { line: { axis: 'x', value: 12, color: rgba(p.copperText, 0.7), label: '12 kBTU/h (1 T)' } },
+        hc: { line: { axis: 'x', value: u.heatVal, color: rgba(p.copperText, 0.7), label: u.heatLine } },
         onHover(els) {
           if (!els.length) return null;
           const x = rows[els[0].index];
-          return `${x.label}: ${f(x.val, 2)} kBTU/h · ${f(r.totalW, 0)} W · ${f(r.kw, 3)} kW · ${f(r.kj, 0)} kJ/h · ${f(r.tons, 2)} T`;
+          return eu
+            ? `${x.label}: ${f(x.val, u.heatDec)} ${u.heatUnit} · ${f(r.totalW, 0)} W · ${f(r.kj, 0)} kJ/h · ${f(r.tons, 2)} T`
+            : `${x.label}: ${f(x.val, u.heatDec)} ${u.heatUnit} · ${f(r.totalW, 0)} W · ${f(r.kw, 3)} kW · ${f(r.kj, 0)} kJ/h · ${f(r.tons, 2)} T`;
         }
       });
     }
@@ -745,7 +813,8 @@
       if (LAST.wt) ratios.push({ label: t.plants, val: (Number(inputs['hum-plants']) / Math.max(1, LAST.wt.plantsMedium)) * 100, tone: 'copper' });
       if (LAST.humif) ratios.push({ label: t.humLoad, val: (LAST.humif.total / 320) * 100, tone: 'blue' });
       if (LAST.circuit) ratios.push({ label: t.load, val: (LAST.circuit.amp100 / Math.max(1, LAST.circuit.breaker)) * 100, tone: 'pass' });
-      if (LAST.btu && Number(inputs['chk-ac-btu']) > 0) ratios.push({ label: t.ac, val: (Number(inputs['chk-ac-btu']) / Math.max(1, LAST.btu.btuAC)) * 100, tone: 'pass' });
+      const acInput = (Number(inputs['chk-ac-btu']) || 0) * (eu ? BTU_PER_KW : 1);
+      if (LAST.btu && acInput > 0) ratios.push({ label: t.ac, val: (acInput / Math.max(1, LAST.btu.btuAC)) * 100, tone: 'pass' });
       chart('ch-sheet-ratios', {
         type: 'bar',
         summary: `${t.ratios}: ` + ratios.map((x) => `${x.label} ${f(x.val, 0)}%`).join(' · '),
