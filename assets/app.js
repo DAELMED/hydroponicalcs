@@ -1381,6 +1381,7 @@
   function formatSheetValue(key, value) {
     if (value === null || value === undefined || value === '') return SHEET_I18N[lang].empty;
     if (typeof value === 'string') return value;
+    if (key === 'areaSqFt' && unitSys === 'eu') return fmt(value, 2);
     const decimals = /cost|kwh|litres|resVolume|air|areaSqFt|humidifierLoad|heatBtu|acRequired|acInstalled|co2Hours|co2Days|amp100/.test(key) ? 1 : 0;
     return fmt(value, decimals);
   }
